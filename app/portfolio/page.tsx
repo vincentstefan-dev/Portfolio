@@ -6,7 +6,6 @@ import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 import PortfolioHeroSection from "@/app/components/sections/Portfolio/PortfolioHeroSection";
 import PortfolioNavSection from "@/app/components/sections/Portfolio/PortfolioNavSection";
 import PortfolioExplanation from "@/app/components/sections/Portfolio/PortfolioExplanation";
-import PortfolioPaletteSection from "@/app/components/sections/Portfolio/PortfolioPaletteSection";
 import PortfolioProjectDescription from "@/app/components/sections/Portfolio/PortfolioProjectDescription";
 import PortfolioLogoSection from "@/app/components/sections/Portfolio/PortfolioLogoSection";
 import PortfolioSelectedProjectsSection from "@/app/components/sections/Portfolio/PortfolioSelectedProjectsSection";
@@ -39,11 +38,6 @@ export default function PortfolioPage() {
             PROJECT DESCRIPTION
         ======================================== */}
         <PortfolioProjectDescription />
-
-        {/* ========================================
-            COLOR PALETTE
-        ======================================== */}
-        <PortfolioPaletteSection />
 
         {/* ========================================
             LOGO SECTION

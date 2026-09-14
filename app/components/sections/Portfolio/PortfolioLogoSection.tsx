@@ -1,10 +1,44 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import Image from "next/image";
+import {
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
-import { portfolioRc as rc } from "./portfolioResponsiveConfig";
-import "./rotating-logo-showcase.css";
+import Image from "next/image";
+import { Bungee } from "next/font/google";
+
+import {
+  portfolioLogoStyles as rc,
+} from "./Styles/portfolio-logo.styles";
+
+/* ========================================
+   FONT
+======================================== */
+
+const bungee = Bungee({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+/* ========================================
+   MULTICOLOR TITLE PALETTE
+======================================== */
+
+const TITLE_COLORS = [
+  "#2688FF",
+  "#FF2A8A",
+  "#FF3048",
+  "#31E626",
+  "#FFD22E",
+  "#FF9F1C",
+  "#39D2E6",
+] as const;
+
+/* ========================================
+   ROTATING LOGOS
+======================================== */
 
 const rotatingLogos = [
   {
@@ -93,117 +127,394 @@ const rotatingLogos = [
   },
 ];
 
-export default function RotatingLogoShowcase() {
-  const [activeIndex, setActiveIndex] = useState(0);
+/* ========================================
+   MULTICOLOR BUNGEE TITLE
+======================================== */
+
+function MulticolorTitle({
+  title,
+}: {
+  title: string;
+}) {
+  let letterIndex = 0;
+
+  return (
+    <span aria-label={title}>
+      {title.split(" ").map(
+        (
+          word,
+          wordIndex,
+          words
+        ) => (
+          <span
+            key={`${word}-${wordIndex}`}
+            className="inline-block whitespace-nowrap"
+          >
+            {word.split("").map(
+              (
+                letter,
+                index
+              ) => {
+                const color =
+                  TITLE_COLORS[
+                    letterIndex %
+                      TITLE_COLORS.length
+                  ];
+
+                letterIndex += 1;
+
+                return (
+                  <span
+                    key={`${letter}-${index}`}
+                    className={
+                      rc.titleLetter
+                    }
+                    style={{
+                      color,
+                    }}
+                  >
+                    {letter}
+                  </span>
+                );
+              }
+            )}
+
+            {wordIndex <
+              words.length - 1 && (
+              <span>
+                &nbsp;
+              </span>
+            )}
+          </span>
+        )
+      )}
+    </span>
+  );
+}
+
+/* ========================================
+   MAIN COMPONENT
+======================================== */
+
+export default function PortfolioLogoSection() {
+  const [
+    activeIndex,
+    setActiveIndex,
+  ] = useState(0);
+
+  /* ========================================
+     AUTOMATIC LOGO ROTATION
+  ======================================== */
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveIndex((currentIndex) => {
-        return (currentIndex + 1) % rotatingLogos.length;
-      });
-    }, 600);
+    const interval =
+      window.setInterval(() => {
+        setActiveIndex(
+          (currentIndex) =>
+            (currentIndex + 1) %
+            rotatingLogos.length
+        );
+      }, 600);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(
+        interval
+      );
+    };
   }, []);
 
-  const activeLogo = rotatingLogos[activeIndex];
+  const activeLogo =
+    rotatingLogos[activeIndex];
 
   return (
     <section
-      className={`${rc.rotatingLogo.section} relative isolate overflow-hidden`}
+      className={rc.section}
     >
       {/* ========================================
-          TOP DECORATIVE PNG
+          TOP DECORATIVE IMAGE
       ======================================== */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[12%] top-[13%] z-[5] hidden w-[58px] md:block lg:w-[72px] xl:w-[88px]"
+        className={
+          rc.decorativeImageWrap
+        }
       >
-        <div className="rotating-logo-decorative-png">
-          <Image
-            src="/website-icons/paperairplane.png"
-            alt=""
-            width={180}
-            height={180}
-            sizes="(min-width: 1280px) 88px, (min-width: 1024px) 72px, 50px"
-            className="rotating-logo-decorative-png__image"
-          />
-        </div>
+        <Image
+          src="/website-icons/paperairplane.webp"
+          alt=""
+          width={180}
+          height={180}
+          sizes="(min-width: 1280px) 88px, (min-width: 1024px) 72px, 58px"
+          className={
+            rc.decorativeImage
+          }
+        />
       </div>
 
-      <div className={`${rc.rotatingLogo.grid} relative z-10`}>
-        <div className={rc.rotatingLogo.textColumn}>
-          <div className={rc.rotatingLogo.leftDecorLine} />
-          <div className={rc.rotatingLogo.leftDecorDotTop} />
-          <div className={rc.rotatingLogo.leftDecorDotMiddle} />
-          <div className={rc.rotatingLogo.leftDecorDotBottom} />
+      {/* ========================================
+          MAIN GRID
+      ======================================== */}
 
-          <div className={rc.rotatingLogo.kickerRow}>
-            <p className={rc.rotatingLogo.kicker}>Logo Meaning</p>
+      <div
+        className={rc.grid}
+      >
+        {/* ========================================
+            LEFT TEXT COLUMN
+        ======================================== */}
 
-            <div className={rc.rotatingLogo.kickerLine} />
+        <div
+          className={
+            rc.textColumn
+          }
+        >
+          {/* ========================================
+              LEFT DECORATIVE RAIL
+          ======================================== */}
+
+          <div
+            className={
+              rc.leftDecorLine
+            }
+          />
+
+          <div
+            className={
+              rc.leftDecorDotTop
+            }
+          />
+
+          <div
+            className={
+              rc.leftDecorDotMiddle
+            }
+          />
+
+          <div
+            className={
+              rc.leftDecorDotBottom
+            }
+          />
+
+          {/* ========================================
+              KICKER
+          ======================================== */}
+
+          <div
+            className={
+              rc.kickerRow
+            }
+          >
+            <p
+              className={
+                rc.kicker
+              }
+            >
+              Logo Meaning
+            </p>
+
+            <div
+              className={
+                rc.kickerLine
+              }
+            />
           </div>
 
-          <h2 className={rc.rotatingLogo.title}>Logo</h2>
+          {/* ========================================
+              MULTICOLOR TITLE
+          ======================================== */}
 
-          <div className={rc.rotatingLogo.titleDivider}>
-            <div className={rc.rotatingLogo.titleDividerLine} />
-            <span className={rc.rotatingLogo.titleDividerDot} />
+          <h2
+            className={`${rc.title} ${bungee.className}`}
+          >
+            <MulticolorTitle
+              title="Logo"
+            />
+          </h2>
+
+          {/* ========================================
+              TITLE DIVIDER
+          ======================================== */}
+
+          <div
+            className={
+              rc.titleDivider
+            }
+          >
+            <div
+              className={
+                rc.titleDividerLine
+              }
+            />
+
+            <span
+              className={
+                rc.titleDividerDot
+              }
+            />
           </div>
 
-          <div className={rc.rotatingLogo.tags}>
-            <MiniTag>Help</MiniTag>
-            <MiniTag>Growth</MiniTag>
-            <MiniTag>Movement</MiniTag>
+          {/* ========================================
+              TAGS
+          ======================================== */}
+
+          <div
+            className={
+              rc.tags
+            }
+          >
+            <MiniTag>
+              Help
+            </MiniTag>
+
+            <MiniTag>
+              Growth
+            </MiniTag>
+
+            <MiniTag>
+              Movement
+            </MiniTag>
           </div>
 
-          <p className={rc.rotatingLogo.paragraph}>
-            The KOYOTE logo represents help as the foundation of growth. Its
-            three human silhouettes show a person moving forward through
-            different phases of development. Each step symbolizes progress,
-            transformation, and evolution.
+          {/* ========================================
+              PARAGRAPH ONE
+          ======================================== */}
+
+          <p
+            className={
+              rc.paragraph
+            }
+          >
+            The KOYOTE logo
+            represents help as the
+            foundation of growth.
+            Its three human
+            silhouettes show a
+            person moving forward
+            through different
+            phases of development.
+            Each step symbolizes
+            progress,
+            transformation, and
+            evolution.
           </p>
 
-          <p className={rc.rotatingLogo.paragraphSecond}>
-            The core idea is that growth does not happen alone. We move forward
-            by helping others, and through helping others, we also help
-            ourselves.
+          {/* ========================================
+              PARAGRAPH TWO
+          ======================================== */}
+
+          <p
+            className={
+              rc.paragraphSecond
+            }
+          >
+            The core idea is that
+            growth does not happen
+            alone. We move forward
+            by helping others, and
+            through helping others,
+            we also help ourselves.
           </p>
 
-          <div className={rc.rotatingLogo.coreBox}>
-            <p className={rc.rotatingLogo.coreKicker}>Core Message</p>
+          {/* ========================================
+              CORE MESSAGE
+          ======================================== */}
 
-            <p className={rc.rotatingLogo.coreText}>
-              KOYOTE stands for the belief that goals are achieved collectively,
-              not individually. Each silhouette marks a phase of movement,
-              showing that personal and creative growth is a process. The final
-              message is simple: we grow when we help, and we help because
-              growth is shared.
+          <div
+            className={
+              rc.coreBox
+            }
+          >
+            <p
+              className={
+                rc.coreKicker
+              }
+            >
+              Core Message
+            </p>
+
+            <p
+              className={
+                rc.coreText
+              }
+            >
+              KOYOTE stands for
+              the belief that goals
+              are achieved
+              collectively, not
+              individually. Each
+              silhouette marks a
+              phase of movement,
+              showing that personal
+              and creative growth
+              is a process. The
+              final message is
+              simple: we grow when
+              we help, and we help
+              because growth is
+              shared.
             </p>
           </div>
         </div>
 
-        <div className={rc.rotatingLogo.logoColumn}>
-          <div className={rc.rotatingLogo.logoFrame}>
+        {/* ========================================
+            RIGHT LOGO COLUMN
+        ======================================== */}
+
+        <div
+          className={
+            rc.logoColumn
+          }
+        >
+          {/* ========================================
+              ROTATING LOGO
+          ======================================== */}
+
+          <div
+            className={
+              rc.logoFrame
+            }
+          >
             <img
-              key={activeLogo.src}
-              src={activeLogo.src}
-              alt={activeLogo.alt}
-              className={rc.rotatingLogo.logoImage}
+              key={
+                activeLogo.src
+              }
+              src={
+                activeLogo.src
+              }
+              alt={
+                activeLogo.alt
+              }
+              className={
+                rc.logoImage
+              }
               onError={() => {
-                console.error("Logo failed to load:", activeLogo.src);
+                console.error(
+                  "Logo failed to load:",
+                  activeLogo.src
+                );
               }}
             />
           </div>
 
-          <div className={rc.rotatingLogo.wordmarkFrame}>
+          {/* ========================================
+              WORDMARK
+          ======================================== */}
+
+          <div
+            className={
+              rc.wordmarkFrame
+            }
+          >
             <img
               src="/OSnames/16bit.webp"
               alt="Koyote 16-bit wordmark"
-              className={rc.rotatingLogo.wordmarkImage}
+              className={
+                rc.wordmarkImage
+              }
               onError={() => {
                 console.error(
-                  "Wordmark failed to load: /OSnames/16bit.webp",
+                  "Wordmark failed to load: /OSnames/16bit.webp"
                 );
               }}
             />
@@ -214,6 +525,22 @@ export default function RotatingLogoShowcase() {
   );
 }
 
-function MiniTag({ children }: { children: ReactNode }) {
-  return <span className={rc.rotatingLogo.miniTag}>{children}</span>;
+/* ========================================
+   MINI TAG
+======================================== */
+
+function MiniTag({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={
+        rc.miniTag
+      }
+    >
+      {children}
+    </span>
+  );
 }

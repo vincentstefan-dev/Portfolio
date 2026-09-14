@@ -1,197 +1,504 @@
 "use client";
 
+import {
+  useEffect,
+  useState,
+} from "react";
 import Image from "next/image";
+import { Bungee } from "next/font/google";
 
-import { portfolioRc as rc } from "./portfolioResponsiveConfig";
+import { portfolioExplanationStyles as rc } from "./Styles/portfolio-explanation.styles";
 import "./portfolio-explanation-section.css";
 
-type DecorativePng = {
+const bungee = Bungee({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+type DecorativeWebp = {
   id: string;
   src: string;
   positionClass: string;
   animationClass: string;
 };
 
-const decorativePngs: DecorativePng[] = [
+const TITLE_COLORS = [
+  "#2688FF",
+  "#FF2A8A",
+  "#FF3048",
+  "#31E626",
+  "#FFD22E",
+  "#FF9F1C",
+  "#39D2E6",
+] as const;
+
+const SECTION_TITLE =
+  "The making of Koyote, Concept to Identity.";
+
+/* ========================================
+   DECORATIVE WEBP ASSETS
+
+   Sizes now use clamp():
+   clamp(MINIMUM, FLUID SIZE, MAXIMUM)
+
+   Example:
+   w-[clamp(155px,12vw,225px)]
+
+   This means:
+   - never smaller than 155px
+   - scales dynamically with viewport
+   - never larger than 225px
+======================================== */
+
+const decorativeWebps: DecorativeWebp[] = [
   {
     id: "top-large-sparkle",
-    src: "/website-icons/castle.png",
+    src: "/website-icons/castle.webp",
     positionClass:
-      "left-[25.5%] top-[19%] w-[44px] lg:w-[54px] xl:w-[62px]",
-    animationClass: "portfolio-explanation-png--one",
+      "left-[20%] top-[10%] w-[clamp(90px,3.3vw,88px)]",
+    animationClass:
+      "portfolio-explanation-png--one",
   },
+
   {
     id: "top-small-sparkle",
-    src: "/website-icons/pc.png",
+    src: "/website-icons/pc.webp",
     positionClass:
-      "left-[28%] top-[23%] w-[20px] lg:w-[25px] xl:w-[29px]",
-    animationClass: "portfolio-explanation-png--two",
+      "left-[120%] top-[23%] w-[clamp(120px,1.6vw,120px)]",
+    animationClass:
+      "portfolio-explanation-png--two",
   },
+
   {
     id: "left-middle-accent",
-    src: "/website-icons/paperairplane.png",
+    src: "/website-icons/paperairplane.webp",
     positionClass:
-      "left-[8.5%] top-[45%] w-[34px] lg:w-[43px] xl:w-[50px]",
-    animationClass: "portfolio-explanation-png--three",
+      "left-[50%] top-[35%] w-[clamp(80px,2.7vw,80px)]",
+    animationClass:
+      "portfolio-explanation-png--three",
   },
+
   {
     id: "center-glow",
-    src: "/website-icons/pcstar.png",
+    src: "/website-icons/pcstar.webp",
     positionClass:
-      "left-[53.5%] top-[44%] w-[54px] lg:w-[68px] xl:w-[78px]",
-    animationClass: "portfolio-explanation-png--four",
+      "left-[53.5%] top-[44%] w-[clamp(180px,4.2vw,180px)]",
+    animationClass:
+      "portfolio-explanation-png--four",
   },
+
   {
     id: "lower-planet",
-    src: "/website-icons/moon.png",
+    src: "/website-icons/moon.webp",
     positionClass:
-      "bottom-[17%] left-[33.5%] w-[105px] lg:w-[132px] xl:w-[150px]",
-    animationClass: "portfolio-explanation-png--five",
+      "bottom-[0%] left-[40%] w-[clamp(105px,8vw,150px)]",
+    animationClass:
+      "portfolio-explanation-png--five",
   },
+
   {
     id: "center-cursor",
-    src: "/website-icons/sun.png",
+    src: "/website-icons/sun.webp",
     positionClass:
-      "bottom-[23%] left-[47%] w-[82px] lg:w-[104px] xl:w-[120px]",
-    animationClass: "portfolio-explanation-png--six",
+      "bottom-[23%] left-[47%] w-[clamp(82px,6.4vw,120px)]",
+    animationClass:
+      "portfolio-explanation-png--six",
   },
+
   {
     id: "bottom-small-accent",
-    src: "/website-icons/ufo2.png",
+    src: "/website-icons/ufo2.webp",
     positionClass:
-      "bottom-[12%] left-[55%] w-[34px] lg:w-[43px] xl:w-[50px]",
-    animationClass: "portfolio-explanation-png--seven",
+      "bottom-[12%] left-[55%] w-[clamp(80px,2.7vw,80px)]",
+    animationClass:
+      "portfolio-explanation-png--seven",
   },
+
   {
     id: "upper-right-graphic",
-    src: "/website-icons/ufo.png",
+    src: "/website-icons/ufo.webp",
     positionClass:
-      "right-[20%] top-[25%] w-[155px] lg:w-[195px] xl:w-[225px]",
-    animationClass: "portfolio-explanation-png--eight",
+      "right-[10%] top-[10%] w-[clamp(155px,12vw,225px)]",
+    animationClass:
+      "portfolio-explanation-png--eight",
   },
 
-  /* ========================================
-     NEW RIGHT-SIDE PNG
-  ======================================== */
   {
     id: "middle-right-graphic",
-    src: "/website-icons/books.png",
+    src: "/website-icons/books.webp",
     positionClass:
-      "right-[3.5%] top-[45%] w-[155px] lg:w-[195px] xl:w-[225px]",
-    animationClass: "portfolio-explanation-png--nine",
+      "right-[3.5%] top-[45%] w-[clamp(155px,12vw,225px)]",
+    animationClass:
+      "portfolio-explanation-png--nine",
   },
 
-  /* ========================================
-     NEW LOWER-RIGHT PNG
-  ======================================== */
   {
     id: "lower-right-graphic",
-    src: "/website-icons/lab.png",
+    src: "/website-icons/lab.webp",
     positionClass:
-      "bottom-[3%] right-[12%] w-[155px] lg:w-[195px] xl:w-[225px]",
-    animationClass: "portfolio-explanation-png--ten",
+      "bottom-[3%] right-[12%] w-[clamp(155px,12vw,225px)]",
+    animationClass:
+      "portfolio-explanation-png--ten",
   },
 ];
 
+function createDefaultTitleColors(
+  length: number
+) {
+  return Array.from(
+    { length },
+    (_, index) =>
+      TITLE_COLORS[
+        index % TITLE_COLORS.length
+      ]
+  );
+}
+
+function createRandomTitleColors(
+  length: number
+) {
+  const colors: string[] = [];
+
+  for (
+    let index = 0;
+    index < length;
+    index += 1
+  ) {
+    const previousColor =
+      colors[index - 1];
+
+    const availableColors =
+      TITLE_COLORS.filter(
+        (color) =>
+          color !== previousColor
+      );
+
+    const randomIndex = Math.floor(
+      Math.random() *
+        availableColors.length
+    );
+
+    colors.push(
+      availableColors[randomIndex]
+    );
+  }
+
+  return colors;
+}
+
+function MulticolorLine({
+  text,
+  offset,
+  colors,
+}: {
+  text: string;
+  offset: number;
+  colors: string[];
+}) {
+  let runningIndex = offset;
+
+  return (
+    <>
+      {text
+        .split(" ")
+        .map(
+          (
+            word,
+            wordIndex,
+            words
+          ) => {
+            const wordStart =
+              runningIndex;
+
+            runningIndex +=
+              word.length + 1;
+
+            return (
+              <span
+                key={`${word}-${wordIndex}`}
+                className="inline-block whitespace-nowrap"
+              >
+                {word
+                  .split("")
+                  .map(
+                    (
+                      letter,
+                      letterIndex
+                    ) => {
+                      const colorIndex =
+                        wordStart +
+                        letterIndex;
+
+                      return (
+                        <span
+                          key={`${letter}-${letterIndex}`}
+                          className={
+                            rc.titleLetter
+                          }
+                          style={{
+                            color:
+                              colors[
+                                colorIndex
+                              ] ??
+                              TITLE_COLORS[
+                                colorIndex %
+                                  TITLE_COLORS.length
+                              ],
+                          }}
+                        >
+                          {letter}
+                        </span>
+                      );
+                    }
+                  )}
+
+                {wordIndex <
+                  words.length - 1 && (
+                  <span>
+                    &nbsp;
+                  </span>
+                )}
+              </span>
+            );
+          }
+        )}
+    </>
+  );
+}
+
 export default function PortfolioExplanation() {
+  const [
+    titleColors,
+    setTitleColors,
+  ] = useState<string[]>(
+    createDefaultTitleColors(
+      SECTION_TITLE.length
+    )
+  );
+
+  useEffect(() => {
+    setTitleColors(
+      createRandomTitleColors(
+        SECTION_TITLE.length
+      )
+    );
+  }, []);
+
+  /* ========================================
+     MANUAL TITLE LINES
+
+     Change these if you want to control
+     exactly where each line breaks.
+  ======================================== */
+
+  const lineOne =
+    "The making of Koyote.";
+
+  const lineTwo =
+    "Concept to";
+
+  const lineThree =
+    "Identity.";
+
+  const lineTwoOffset =
+    lineOne.length + 1;
+
+  const lineThreeOffset =
+    lineOne.length +
+    lineTwo.length +
+    2;
+
   return (
     <section
-      className={`${rc.identity.section} relative isolate overflow-hidden`}
+      className={rc.section}
     >
       {/* ========================================
           LEFT RAIL
       ======================================== */}
-      <div className={`${rc.identity.rail} z-30`}>
-        <div className={rc.identity.railDotTop} />
-        <div className={rc.identity.railDotBottom} />
 
-        <div className={rc.identity.railDots}>
-          <span className={rc.identity.railDotOne} />
-          <span className={rc.identity.railDotTwo} />
-          <span className={rc.identity.railDotThree} />
-          <span className={rc.identity.railDotFour} />
+      <div className={rc.rail}>
+        <div
+          className={rc.railDotTop}
+        />
+
+        <div
+          className={rc.railDotBottom}
+        />
+
+        <div
+          className={rc.railDots}
+        >
+          <span
+            className={
+              rc.railDotOne
+            }
+          />
+
+          <span
+            className={
+              rc.railDotTwo
+            }
+          />
+
+          <span
+            className={
+              rc.railDotThree
+            }
+          />
+
+          <span
+            className={
+              rc.railDotFour
+            }
+          />
         </div>
       </div>
 
       {/* ========================================
-          DECORATIVE PNGS
+          DECORATIVE WEBP ASSETS
       ======================================== */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5] hidden overflow-hidden md:block"
+        className={rc.decorations}
       >
-        {decorativePngs.map((png) => (
-          <div
-            key={png.id}
-            className={`absolute ${png.positionClass}`}
-          >
+        {decorativeWebps.map(
+          (asset) => (
             <div
-              className={`portfolio-explanation-png ${png.animationClass}`}
+              key={asset.id}
+              className={`absolute ${asset.positionClass}`}
             >
-              <Image
-                src={png.src}
-                alt=""
-                width={300}
-                height={300}
-                sizes="(min-width: 1280px) 225px, (min-width: 1024px) 195px, 150px"
-                className="portfolio-explanation-png__image"
-              />
+              <div
+                className={`portfolio-explanation-png ${asset.animationClass}`}
+              >
+                <Image
+                  src={asset.src}
+                  alt=""
+                  width={300}
+                  height={300}
+                  sizes="(min-width: 1280px) 12vw, (min-width: 768px) 10vw, 150px"
+                  className="portfolio-explanation-png__image"
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        )}
       </div>
 
       {/* ========================================
           SECTION CONTENT
       ======================================== */}
-      <div className={`${rc.identity.inner} relative z-20`}>
-        <div className={rc.identity.grid}>
-          <div>
-            <p className={rc.identity.kicker}>
+
+      <div className={rc.inner}>
+        <div className={rc.grid}>
+          {/* ========================================
+              TITLE
+          ======================================== */}
+
+          <div className={rc.titleWrap}>
+            <p className={rc.kicker}>
               Project 001
             </p>
 
-            <h1 className={rc.identity.title}>
-              <span className={rc.identity.titleLineOne}>
-                <span className={rc.identity.titleGradientOne}>
-                  The making of{" "}
-                </span>
-
-                <span className={rc.identity.rainbowWord}>
-                  Koyote
-                </span>
-
-                <span className={rc.identity.titleGradientOne}>
-                  ,
-                </span>
+            <h1
+              className={`${rc.title} ${bungee.className}`}
+              aria-label={
+                SECTION_TITLE
+              }
+            >
+              <span
+                className={
+                  rc.titleLineOne
+                }
+              >
+                <MulticolorLine
+                  text={lineOne}
+                  offset={0}
+                  colors={
+                    titleColors
+                  }
+                />
               </span>
 
-              <span className={rc.identity.titleLineTwo}>
-                From Concept to
+              <span
+                className={
+                  rc.titleLineTwo
+                }
+              >
+                <MulticolorLine
+                  text={lineTwo}
+                  offset={
+                    lineTwoOffset
+                  }
+                  colors={
+                    titleColors
+                  }
+                />
               </span>
 
-              <span className={rc.identity.titleLineThree}>
-                Identity.
+              <span
+                className={
+                  rc.titleLineThree
+                }
+              >
+                <MulticolorLine
+                  text={lineThree}
+                  offset={
+                    lineThreeOffset
+                  }
+                  colors={
+                    titleColors
+                  }
+                />
               </span>
             </h1>
           </div>
 
-          <div className={rc.identity.listWrap}>
-            <div className={rc.identity.listGlow} />
+          {/* ========================================
+              SECTION INDEX
+          ======================================== */}
 
-            <ul className={rc.identity.list}>
-              <li className={rc.identity.listItem}>
-                <span className={rc.identity.listDot} />
+          <div
+            className={rc.listWrap}
+          >
+            <div
+              className={rc.listGlow}
+            />
+
+            <ul className={rc.list}>
+              <li
+                className={
+                  rc.listItem
+                }
+              >
+                <span
+                  className={`${rc.listDot} bg-[#FF2A8A]`}
+                />
+
                 Our concept
               </li>
 
-              <li className={rc.identity.listItem}>
-                <span className={rc.identity.listDot} />
+              <li
+                className={
+                  rc.listItem
+                }
+              >
+                <span
+                  className={`${rc.listDot} bg-[#FFD22E]`}
+                />
+
                 Color Palette
               </li>
 
-              <li className={rc.identity.listItem}>
-                <span className={rc.identity.listDot} />
+              <li
+                className={
+                  rc.listItem
+                }
+              >
+                <span
+                  className={`${rc.listDot} bg-[#31E626]`}
+                />
+
                 Logo
               </li>
             </ul>

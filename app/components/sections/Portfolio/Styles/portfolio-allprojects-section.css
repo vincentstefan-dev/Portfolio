@@ -1,0 +1,491 @@
+/* ========================================
+   ALL PROJECTS — TITLE BASE
+======================================== */
+
+.portfolio-allprojects-block-title {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  width: 100%;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+
+  text-align: center;
+
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+
+  user-select: none;
+}
+
+
+/* ========================================
+   TITLE LINES
+======================================== */
+
+.portfolio-allprojects-block-title__line {
+  display: flex;
+  width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+}
+
+.portfolio-allprojects-block-title__top {
+  margin-bottom: 0.02em;
+}
+
+.portfolio-allprojects-block-title__bottom {
+  margin-top: 0;
+}
+
+
+/* ========================================
+   INDIVIDUAL BLOCK LETTERS
+======================================== */
+
+.portfolio-allprojects-block-letter {
+  position: relative;
+  display: inline-block;
+
+  color: var(--block-letter-color);
+
+  font-size: clamp(3.8rem, 10vw, 9rem);
+  font-weight: 900;
+  line-height: 0.82;
+
+  transform:
+    translateY(var(--block-letter-offset))
+    rotate(var(--block-letter-rotation));
+
+  transform-origin: center center;
+
+  text-shadow:
+    0.045em 0.045em 0 var(--block-letter-shadow),
+    0.08em 0.08em 0 rgba(0, 0, 0, 0.24),
+    0 0 0.18em var(--block-letter-color);
+
+  filter:
+    drop-shadow(
+      0 0 0.08em
+      color-mix(
+        in srgb,
+        var(--block-letter-color) 55%,
+        transparent
+      )
+    );
+}
+
+
+/* ========================================
+   PERSISTENT ALL PROJECTS BOUNCE
+
+   This animates the OUTER wrapper.
+
+   It uses "translate", NOT "transform",
+   so it does not interfere with the
+   individual letter transforms.
+======================================== */
+
+.portfolio-allprojects-title-float {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  translate: 0 0;
+
+  animation-name:
+    portfolio-allprojects-persistent-bounce !important;
+
+  animation-duration:
+    1.8s !important;
+
+  animation-timing-function:
+    ease-in-out !important;
+
+  animation-delay:
+    0s !important;
+
+  animation-iteration-count:
+    infinite !important;
+
+  animation-direction:
+    alternate !important;
+
+  animation-fill-mode:
+    both !important;
+
+  animation-play-state:
+    running !important;
+
+  will-change: translate;
+}
+
+
+/* ========================================
+   PERSISTENT TITLE BOUNCE
+======================================== */
+
+@keyframes portfolio-allprojects-persistent-bounce {
+  0% {
+    translate: 0 14px;
+  }
+
+  100% {
+    translate: 0 -24px;
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBPS — BASE
+======================================== */
+
+.portfolio-allprojects-png {
+  position: relative;
+
+  display: block;
+  width: 100%;
+
+  will-change: transform;
+}
+
+.portfolio-allprojects-png__image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* ========================================
+   DECORATIVE WEBP ANIMATIONS
+======================================== */
+
+.portfolio-allprojects-png--one {
+  animation:
+    portfolio-allprojects-png-float-one
+    6s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--two {
+  animation:
+    portfolio-allprojects-png-float-two
+    7.2s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--three {
+  animation:
+    portfolio-allprojects-png-float-three
+    6.6s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--four {
+  animation:
+    portfolio-allprojects-png-float-four
+    7.8s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--five {
+  animation:
+    portfolio-allprojects-png-float-five
+    6.9s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--six {
+  animation:
+    portfolio-allprojects-png-float-six
+    8s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--seven {
+  animation:
+    portfolio-allprojects-png-float-seven
+    7.4s
+    ease-in-out
+    infinite;
+}
+
+.portfolio-allprojects-png--eight {
+  animation:
+    portfolio-allprojects-png-float-eight
+    6.5s
+    ease-in-out
+    infinite;
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME ONE
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-one {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-3deg);
+  }
+
+  50% {
+    transform:
+      translate3d(0, -14px, 0)
+      rotate(3deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME TWO
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-two {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(2deg);
+  }
+
+  50% {
+    transform:
+      translate3d(8px, -12px, 0)
+      rotate(-3deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME THREE
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-three {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-2deg);
+  }
+
+  50% {
+    transform:
+      translate3d(-8px, -16px, 0)
+      rotate(3deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME FOUR
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-four {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(3deg);
+  }
+
+  50% {
+    transform:
+      translate3d(6px, -10px, 0)
+      rotate(-2deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME FIVE
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-five {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-4deg);
+  }
+
+  50% {
+    transform:
+      translate3d(-7px, -14px, 0)
+      rotate(2deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME SIX
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-six {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(2deg);
+  }
+
+  50% {
+    transform:
+      translate3d(5px, -11px, 0)
+      rotate(-3deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME SEVEN
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-seven {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-2deg);
+  }
+
+  50% {
+    transform:
+      translate3d(-5px, -15px, 0)
+      rotate(2deg);
+  }
+}
+
+
+/* ========================================
+   DECORATIVE WEBP KEYFRAME EIGHT
+======================================== */
+
+@keyframes portfolio-allprojects-png-float-eight {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(3deg);
+  }
+
+  50% {
+    transform:
+      translate3d(9px, -13px, 0)
+      rotate(-3deg);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — TABLET
+======================================== */
+
+@media (max-width: 1023px) {
+  .portfolio-allprojects-block-letter {
+    font-size: clamp(
+      3.4rem,
+      12vw,
+      7rem
+    );
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .portfolio-allprojects-block-title {
+    letter-spacing: -0.06em;
+  }
+
+  .portfolio-allprojects-block-letter {
+    font-size: clamp(
+      3rem,
+      14vw,
+      5.5rem
+    );
+  }
+
+  .portfolio-allprojects-block-title__top {
+    margin-bottom: 0.06em;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+
+   Decorative WebPs stop.
+
+   ALL PROJECTS is explicitly forced
+   to continue bouncing.
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-allprojects-png--one,
+  .portfolio-allprojects-png--two,
+  .portfolio-allprojects-png--three,
+  .portfolio-allprojects-png--four,
+  .portfolio-allprojects-png--five,
+  .portfolio-allprojects-png--six,
+  .portfolio-allprojects-png--seven,
+  .portfolio-allprojects-png--eight {
+    animation: none;
+  }
+
+  .portfolio-allprojects-title-float {
+    animation-name:
+      portfolio-allprojects-persistent-bounce !important;
+
+    animation-duration:
+      1.8s !important;
+
+    animation-timing-function:
+      ease-in-out !important;
+
+    animation-delay:
+      0s !important;
+
+    animation-iteration-count:
+      infinite !important;
+
+    animation-direction:
+      alternate !important;
+
+    animation-fill-mode:
+      both !important;
+
+    animation-play-state:
+      running !important;
+  }
+}

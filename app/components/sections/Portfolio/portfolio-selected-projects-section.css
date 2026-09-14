@@ -1,104 +1,73 @@
 /* ========================================
-   SELECTED PROJECTS FLOATING PNGS
+   SELECTED PROJECTS FLOATING WEBP ASSETS
 ======================================== */
 
 .selected-projects-png-float {
   width: 100%;
+
+  transform: translate3d(0, 0, 0);
   transform-origin: center;
-  animation-name: selected-projects-png-pixel-float;
-  animation-timing-function: steps(8, end);
+
+  animation-name: selected-projects-png-smooth-float;
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+
   will-change: transform;
+  backface-visibility: hidden;
+
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ========================================
-   INDIVIDUAL ANIMATION SETTINGS
+   INDIVIDUAL FLOAT SETTINGS
 ======================================== */
 
 .selected-projects-png-float--one {
   animation-duration: 6.4s;
   animation-delay: -1.2s;
+  transform-origin: 48% 52%;
 }
 
 .selected-projects-png-float--two {
   animation-duration: 7.2s;
   animation-delay: -3.1s;
   animation-direction: reverse;
+  transform-origin: 52% 48%;
 }
 
 .selected-projects-png-float--three {
   animation-duration: 5.8s;
   animation-delay: -2.2s;
+  transform-origin: 48% 52%;
 }
 
 .selected-projects-png-float--four {
   animation-duration: 7.8s;
   animation-delay: -4.1s;
   animation-direction: reverse;
-}
-
-.selected-projects-png-float--five {
-  animation-duration: 6.9s;
-  animation-delay: -2.8s;
-}
-
-.selected-projects-png-float--six {
-  animation-duration: 8s;
-  animation-delay: -3.6s;
-  animation-direction: reverse;
-}
-
-.selected-projects-png-float--seven {
-  animation-duration: 7.5s;
-  animation-delay: -2.5s;
-}
-
-.selected-projects-png-float--eight {
-  animation-duration: 5.2s;
-  animation-delay: -1.9s;
-  animation-direction: reverse;
-}
-
-.selected-projects-png-float--nine {
-  animation-duration: 6.7s;
-  animation-delay: -3.8s;
+  transform-origin: 52% 48%;
 }
 
 /* ========================================
-   PIXEL-STYLE STEPPED MOVEMENT
+   SMOOTH FLOATING MOVEMENT
 ======================================== */
 
-@keyframes selected-projects-png-pixel-float {
+@keyframes selected-projects-png-smooth-float {
   0% {
     transform: translate3d(0, 0, 0);
-  }
-
-  12.5% {
-    transform: translate3d(4px, -4px, 0);
   }
 
   25% {
     transform: translate3d(8px, -8px, 0);
   }
 
-  37.5% {
-    transform: translate3d(4px, -12px, 0);
-  }
-
   50% {
     transform: translate3d(0, -16px, 0);
   }
 
-  62.5% {
-    transform: translate3d(-4px, -12px, 0);
-  }
-
   75% {
     transform: translate3d(-8px, -8px, 0);
-  }
-
-  87.5% {
-    transform: translate3d(-4px, -4px, 0);
   }
 
   100% {
@@ -107,22 +76,344 @@
 }
 
 /* ========================================
-   SMALL NATURAL ROTATION VARIATION
+   DESKTOP CAROUSEL CARD POSITIONING
+
+   ONLY responsible for carousel movement.
 ======================================== */
 
-.selected-projects-png-float--one,
-.selected-projects-png-float--three,
-.selected-projects-png-float--five,
-.selected-projects-png-float--seven,
-.selected-projects-png-float--nine {
-  transform-origin: 48% 52%;
+.selected-projects-desktop-card {
+  position: absolute;
+
+  top: 20px;
+  left: 50%;
+
+  width: calc((100% - 3.5rem) / 3);
+
+  transition:
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 450ms ease;
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
 }
 
-.selected-projects-png-float--two,
-.selected-projects-png-float--four,
-.selected-projects-png-float--six,
-.selected-projects-png-float--eight {
-  transform-origin: 52% 48%;
+/* ========================================
+   LEFT VISIBLE CARD
+======================================== */
+
+.selected-projects-desktop-card--left {
+  z-index: 10;
+
+  opacity: 1;
+  pointer-events: auto;
+
+  transform:
+    translate3d(
+      calc(-150% - 1.75rem),
+      0,
+      0
+    )
+    rotate(-2.5deg);
+}
+
+/* ========================================
+   CENTER VISIBLE CARD
+======================================== */
+
+.selected-projects-desktop-card--center {
+  z-index: 20;
+
+  opacity: 1;
+  pointer-events: auto;
+
+  transform:
+    translate3d(
+      -50%,
+      -12px,
+      0
+    )
+    rotate(0deg);
+}
+
+/* ========================================
+   RIGHT VISIBLE CARD
+======================================== */
+
+.selected-projects-desktop-card--right {
+  z-index: 10;
+
+  opacity: 1;
+  pointer-events: auto;
+
+  transform:
+    translate3d(
+      calc(50% + 1.75rem),
+      0,
+      0
+    )
+    rotate(2.5deg);
+}
+
+/* ========================================
+   HIDDEN LEFT CARD
+======================================== */
+
+.selected-projects-desktop-card--off-left {
+  z-index: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform:
+    translate3d(
+      calc(-250% - 3.5rem),
+      10px,
+      0
+    )
+    rotate(-4deg)
+    scale(0.97);
+}
+
+/* ========================================
+   HIDDEN RIGHT CARD
+======================================== */
+
+.selected-projects-desktop-card--off-right {
+  z-index: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform:
+    translate3d(
+      calc(150% + 3.5rem),
+      10px,
+      0
+    )
+    rotate(4deg)
+    scale(0.97);
+}
+
+/* ========================================
+   SMOOTH CARD HOVER SHELL
+
+   ONLY responsible for hover movement.
+
+   Carousel transform happens on the parent.
+   Hover transform happens here.
+======================================== */
+
+.selected-projects-card-hover-shell {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  isolation: isolate;
+
+  transform:
+    translate3d(0, 0, 0)
+    scale(1);
+
+  transition:
+    transform 650ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+
+  will-change: transform;
+}
+
+/* ========================================
+   SMOOTH HOVER LIFT
+======================================== */
+
+.selected-projects-card-hover-shell:hover {
+  transform:
+    translate3d(0, -14px, 0)
+    scale(1.025);
+}
+
+/* ========================================
+   HOVER GLOW
+
+   Separate layer prevents the card itself
+   from having to animate a huge box-shadow.
+======================================== */
+
+.selected-projects-card-hover-shell::before {
+  content: "";
+
+  position: absolute;
+  inset: -18px;
+
+  z-index: 0;
+
+  border-radius: 2.2rem;
+
+  background:
+    radial-gradient(
+      circle at 25% 25%,
+      rgba(255, 42, 138, 0.34),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 75% 75%,
+      rgba(38, 136, 255, 0.27),
+      transparent 58%
+    );
+
+  filter: blur(20px);
+
+  opacity: 0;
+
+  transform:
+    translate3d(0, 5px, 0)
+    scale(0.95);
+
+  transition:
+    opacity 500ms ease,
+    transform 650ms
+      cubic-bezier(0.16, 1, 0.3, 1);
+
+  pointer-events: none;
+
+  will-change: opacity, transform;
+}
+
+/* ========================================
+   HOVER GLOW ACTIVE
+======================================== */
+
+.selected-projects-card-hover-shell:hover::before {
+  opacity: 1;
+
+  transform:
+    translate3d(0, 0, 0)
+    scale(1);
+}
+
+/* ========================================
+   ACTUAL CARD ABOVE GLOW
+======================================== */
+
+.selected-projects-card-hover-shell > a {
+  position: relative;
+
+  z-index: 1;
+
+  transform: translate3d(0, 0, 0);
+
+  backface-visibility: hidden;
+
+  transition:
+    border-color 500ms
+      cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 500ms
+      cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========================================
+   CARD BORDER HOVER
+======================================== */
+
+.selected-projects-card-hover-shell:hover > a {
+  border-color: rgba(255, 42, 138, 0.72);
+}
+
+/* ========================================
+   SMOOTH IMAGE MOVEMENT
+
+   This is intentionally on the image itself.
+======================================== */
+
+.selected-projects-card-hover-shell img {
+  transform:
+    translate3d(0, 0, 0)
+    scale(1);
+
+  transition:
+    transform 800ms
+      cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 550ms ease;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+}
+
+/* ========================================
+   IMAGE HOVER
+======================================== */
+
+.selected-projects-card-hover-shell:hover img {
+  transform:
+    translate3d(0, 0, 0)
+    scale(1.055);
+}
+
+/* ========================================
+   EXTRA SUBTLE CARD DEPTH
+
+   Gives the card a softer arrival into hover
+   instead of an abrupt lift.
+======================================== */
+
+.selected-projects-card-hover-shell > a::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 42, 138, 0.05),
+      transparent 35%,
+      rgba(38, 136, 255, 0.04)
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 600ms ease;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   DEPTH HOVER
+======================================== */
+
+.selected-projects-card-hover-shell:hover > a::after {
+  opacity: 1;
+}
+
+/* ========================================
+   DESKTOP MOUSE ONLY
+
+   Prevents sticky hover behavior on touch.
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .selected-projects-card-hover-shell:hover {
+    transform:
+      translate3d(0, -14px, 0)
+      scale(1.025);
+  }
+
+  .selected-projects-card-hover-shell:hover img {
+    transform:
+      translate3d(0, 0, 0)
+      scale(1.055);
+  }
 }
 
 /* ========================================
@@ -132,6 +423,40 @@
 @media (prefers-reduced-motion: reduce) {
   .selected-projects-png-float {
     animation: none;
+
+    transform: none;
+
+    will-change: auto;
+  }
+
+  .selected-projects-desktop-card {
+    transition: none;
+
+    will-change: auto;
+  }
+
+  .selected-projects-card-hover-shell {
+    transition: none;
+
+    transform: none;
+
+    will-change: auto;
+  }
+
+  .selected-projects-card-hover-shell::before,
+  .selected-projects-card-hover-shell > a,
+  .selected-projects-card-hover-shell > a::after,
+  .selected-projects-card-hover-shell img {
+    transition: none;
+
+    will-change: auto;
+  }
+
+  .selected-projects-card-hover-shell:hover {
+    transform: none;
+  }
+
+  .selected-projects-card-hover-shell:hover img {
     transform: none;
   }
 }
