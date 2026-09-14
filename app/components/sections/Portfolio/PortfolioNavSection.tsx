@@ -129,7 +129,7 @@ const projectItems: ProjectItem[] = [
     description:
       "The creation of Koyote’s visual identity, digital language, logo system, and experimental creative direction.",
     href: "/portfolio",
-    image: "/3TO6/KOYOTEFINAL.png",
+    image: "/3TO6/KOYOTEFINAL.webp",
     imagePosition: "center",
     accent: "#238cff",
     featured: true,
@@ -145,7 +145,7 @@ const projectItems: ProjectItem[] = [
     description:
       "A visual identity project built around atmosphere, personality, typography, and a carefully controlled brand system.",
     href: "/portfolio/SHE",
-    image: "/3TO6/SHE.png",
+    image: "/3TO6/SHE.webp",
     imagePosition: "center",
     accent: "#44ef61",
   },
@@ -160,7 +160,7 @@ const projectItems: ProjectItem[] = [
     description:
       "A browser-based application for transforming images into customizable pixel-art compositions.",
     href: "/portfolio/antonia",
-    image: "/3TO6/PIXEL.png",
+    image: "/3TO6/PIXEL.webp",
     imagePosition: "center",
     accent: "#a86dff",
   },
@@ -175,7 +175,7 @@ const projectItems: ProjectItem[] = [
     description:
       "A small click-based visual story combining space imagery, pixel graphics, interaction, and playful experimentation.",
     href: "/portfolio/junix",
-    image: "/3TO6/astronaut.png",
+    image: "/3TO6/astronaut.webp",
     imagePosition: "center",
     accent: "#ffae20",
   },
