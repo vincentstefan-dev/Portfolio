@@ -1,9 +1,15 @@
+import type { AsciiScene } from "./asciiSettings";
+
 export type Sample = { x: number; y: number; radius: number; angle: number; seed: number };
-type Frame = {
+export type Frame = {
   t: number;
   moon: number;
   lens: number;
   shell: number;
+  binaryX: number;
+  binaryY: number;
+  shipDistance: number;
+  enginePulse: number;
   streaks: { x: number; y: number; fade: number }[];
 };
 
@@ -79,7 +85,7 @@ function aurora({ x, y }: Sample, frame: Frame) {
     + .19 * gaussian(ridge + .16, .15));
 }
 
-function blackhole({ x, y }: Sample, frame: Frame) {
+function prepareBlackhole({ x, y }: Sample) {
   const dx = x * .99 - y * .14;
   const dy = x * .14 + y * .99;
   const radius = Math.hypot(dx, dy / .94);
@@ -91,11 +97,17 @@ function blackhole({ x, y }: Sample, frame: Frame) {
   const halo = gaussian(radius - .57, .085) * (dy < 0 ? .17 : .08);
   const disk = (dy >= -.015 || radius > .56) && diskRadius > .46
     ? gaussian(diskRadius - .99, .53) * gaussian(dy, .24) : 0;
-  const flow = .52 + .26 * Math.sin(diskRadius * 46 + diskAngle * 3 - frame.t * 2)
-    + .20 * Math.sin(diskAngle * 9 + diskRadius * 21 - frame.t * 1.6);
-  return {
-    light: rim * (.72 + .28 * Math.sin(azimuth * 5 - frame.t * .85)) + inner + halo + disk * flow * 1.13,
-    shadow: radius < .47,
+  const flowPhase = diskRadius * 46 + diskAngle * 3;
+  const secondaryPhase = diskAngle * 9 + diskRadius * 21;
+  const rimPhase = azimuth * 5;
+  const shadow = radius < .47;
+  return (frame: Frame) => {
+    const flow = .52 + .26 * Math.sin(flowPhase - frame.t * 2)
+      + .20 * Math.sin(secondaryPhase - frame.t * 1.6);
+    return {
+      light: rim * (.72 + .28 * Math.sin(rimPhase - frame.t * .85)) + inner + halo + disk * flow * 1.13,
+      shadow,
+    };
   };
 }
 
@@ -114,12 +126,17 @@ function saturn({ x, y, seed }: Sample, frame: Frame) {
   return { light: limb + visibleBands * (.78 + seed * .22), shadow: planet < .44 };
 }
 
-function spiral({ radius, angle, seed }: Sample, frame: Frame) {
-  const winding = angle * 2 - Math.log(radius + .10) * 3.8 - frame.t * (.20 + .14 * Math.exp(-radius));
-  const arm = Math.max(0, Math.cos(winding)) ** 5;
-  return .92 * gaussian(radius, .11)
-    + arm * gaussian(radius - .34, .57) * (.49 + .44 * seed)
-    + .21 * gaussian(radius - .22, .40);
+function prepareSpiral({ radius, angle, seed }: Sample) {
+  const phase = angle * 2 - Math.log(radius + .10) * 3.8;
+  const speed = .20 + .14 * Math.exp(-radius);
+  const falloff = gaussian(radius - .34, .57);
+  const grain = .49 + .44 * seed;
+  const core = .92 * gaussian(radius, .11);
+  const cloud = .21 * gaussian(radius - .22, .40);
+  return (frame: Frame) => {
+    const arm = Math.max(0, Math.cos(phase - frame.t * speed)) ** 5;
+    return core + arm * falloff * grain + cloud;
+  };
 }
 
 function comet({ x, y, seed }: Sample, frame: Frame) {
@@ -135,8 +152,7 @@ function comet({ x, y, seed }: Sample, frame: Frame) {
 }
 
 function binary({ x, y, radius }: Sample, frame: Frame) {
-  const dx = .37 * Math.cos(frame.t * .55);
-  const dy = .23 * Math.sin(frame.t * .55);
+  const { binaryX: dx, binaryY: dy } = frame;
   const one = Math.hypot(x - dx, y - dy);
   const two = Math.hypot(x + dx, y + dy);
   const along = x * dx + y * dy;
@@ -163,28 +179,48 @@ function lunar({ x, y, seed }: Sample, frame: Frame) {
 }
 
 function rendezvous({ x, y, seed }: Sample, frame: Frame) {
-  const distance = .22 + .45 * (.5 + .5 * Math.cos(frame.t * .38));
-  const dx = Math.abs(x) - distance;
+  const dx = Math.abs(x) - frame.shipDistance;
   const dy = y - Math.sign(x) * .11;
   const body = gaussian(dx, .074) * gaussian(dy, .029);
   const wing = gaussian(dx - .015, .034) * gaussian(Math.abs(dy) - .069, .025);
   const engine = dx > .05
-    ? Math.exp(-dx * 10) * gaussian(dy, .023) * (.38 + seed * .53) * (.65 + .35 * Math.sin(frame.t * 11))
+    ? Math.exp(-dx * 10) * gaussian(dy, .023) * (.38 + seed * .53) * frame.enginePulse
     : 0;
   const approach = .23 * gaussian(y - .14 * Math.tanh(x * 3), .015)
     * gaussian(x, .59) * (Math.cos(x * 75 - frame.t * 2) > .3 ? 1 : 0);
   return body + .66 * wing + engine + approach;
 }
 
-function signal({ radius, angle }: Sample, frame: Frame) {
-  const phase = ((radius - frame.t * .29) % .52 + .52) % .52;
+function prepareSignal({ radius, angle }: Sample) {
   const segmented = .25 + .75 * (Math.cos(angle * 28) ** 2);
-  return 1.15 * gaussian(radius, .053)
-    + .83 * gaussian(phase - .26, .023) * Math.exp(-radius * 1.15) * segmented
-    + .17 * gaussian(radius, .24);
+  const beacon = 1.15 * gaussian(radius, .053);
+  const halo = .17 * gaussian(radius, .24);
+  const falloff = Math.exp(-radius * 1.15);
+  return (frame: Frame) => {
+    const phase = ((radius - frame.t * .29) % .52 + .52) % .52;
+    return beacon + .83 * gaussian(phase - .26, .023) * falloff * segmented + halo;
+  };
 }
 
-export const sceneRenderers = {
-  pulsar, meteors, eclipse, lensing, remnant, aurora, blackhole,
-  saturn, spiral, comet, binary, lunar, rendezvous, signal,
+const regularRenderers = {
+  pulsar, meteors, eclipse, lensing, remnant, aurora,
+  saturn, comet, binary, lunar, rendezvous,
 };
+
+const preparedRenderers = {
+  blackhole: prepareBlackhole,
+  spiral: prepareSpiral,
+  signal: prepareSignal,
+};
+
+export function prepareAsciiScene(scene: AsciiScene, samples: Sample[]) {
+  // Shape geometry depends on the viewport, while only the phase changes per frame.
+  if (scene === "blackhole" || scene === "spiral" || scene === "signal") {
+    const prepare = preparedRenderers[scene];
+    const cells = samples.map((sample) => prepare(sample));
+    return (index: number, frame: Frame) => cells[index](frame);
+  }
+
+  const render = regularRenderers[scene];
+  return (index: number, frame: Frame) => render(samples[index], frame);
+}

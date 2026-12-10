@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { sceneRenderers, type Sample } from "./asciiScenes";
+import { prepareAsciiScene, type Sample, type Frame } from "./asciiScenes";
 import { useAsciiSettings } from "./AsciiProvider";
 import { defaultAsciiSettings, getAsciiColors } from "./asciiSettings";
 
@@ -21,20 +21,26 @@ export default function AsciiBackground() {
     if (!stage || !art || !scene) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const renderScene = sceneRenderers[scene];
+    const display = document.createTextNode("");
+    art.replaceChildren(display);
     let time = scene === "comet" ? 5.2 : 2;
     let timer: number | undefined;
     let columns = 0;
     let rows = 0;
     let samples: Sample[] = [];
+    let renderScene: ReturnType<typeof prepareAsciiScene> | undefined;
 
     function draw() {
-      if (!art) return;
-      const frame = {
+      if (!renderScene) return;
+      const frame: Frame = {
         t: time,
         moon: .27 * Math.sin(time * .22),
         lens: .27 * Math.sin(time * .32),
         shell: .45 + .26 * (.5 - .5 * Math.cos(time * .44)),
+        binaryX: .37 * Math.cos(time * .55),
+        binaryY: .23 * Math.sin(time * .55),
+        shipDistance: .22 + .45 * (.5 + .5 * Math.cos(time * .38)),
+        enginePulse: .65 + .35 * Math.sin(time * 11),
         streaks: scene === "meteors" ? Array.from({ length: 5 }, (_, i) => {
           const phase = (time * (.12 + i * .017) + i * .237) % 1;
           return {
@@ -48,21 +54,23 @@ export default function AsciiBackground() {
       for (let row = 0; row < rows; row++) {
         let line = "";
         for (let col = 0; col < columns; col++) {
-          const sample = samples[row * columns + col];
-          const value = renderScene(sample, frame);
+          const index = row * columns + col;
+          const sample = samples[index];
+          const value = renderScene(index, frame);
           const shadow = typeof value !== "number" && value.shadow;
           const star = !shadow && sample.seed > .992 ? .11 + .16 * (sample.seed - .992) / .008 : 0;
           const light = (typeof value === "number" ? value : value.light) + star;
-          const index = Math.floor(light * 11 + (sample.seed - .5) * 1.15);
-          line += glyphs[Math.min(glyphs.length - 1, Math.max(0, index))];
+          const glyph = Math.floor(light * 11 + (sample.seed - .5) * 1.15);
+          line += glyphs[Math.min(glyphs.length - 1, Math.max(0, glyph))];
         }
         lines.push(line);
       }
-      art.textContent = lines.join("\n");
+      const next = lines.join("\n");
+      if (display.data !== next) display.data = next;
     }
 
     function layout() {
-      if (!stage || !art) return;
+      if (!stage || !art || !scene) return;
       const { clientWidth: width, clientHeight: height } = stage;
       if (!width || !height) return;
 
@@ -91,6 +99,7 @@ export default function AsciiBackground() {
           samples.push({ x, y, radius: Math.hypot(x, y), angle: Math.atan2(y, x), seed });
         }
       }
+      renderScene = prepareAsciiScene(scene, samples);
       draw();
     }
 
