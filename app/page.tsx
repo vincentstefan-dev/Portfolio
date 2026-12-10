@@ -71,8 +71,8 @@ export default function HomepageVideoIconMenu() {
       <ThemedBackground onReady={handlePlayerReady} />
 
       <UpdatePopup
-        id="early-access-warning :)"
-        title="Koyote Systems"
+        id="early-access-v-0.2"
+        title="Koyote Systems | v-0.2"
         message="HI! sorry but the site is currently in early access and may contain bugs or unfinished features. Feel free to explore and report any issues you find. Thanks for your understanding! -vs"
       />
 
