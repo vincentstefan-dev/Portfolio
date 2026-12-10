@@ -44,7 +44,7 @@ type Star = {
 type NavIcon = {
   id: string;
   name: string;
-  href: string;
+  href?: string;
   iconType: "lucide";
   Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   delay: number;
@@ -82,7 +82,6 @@ const navIcons: NavIcon[] = [
   {
     id: "expression-identity",
     name: "Expression & Identity",
-    href: "/websites",
     iconType: "lucide",
     Icon: Paintbrush,
     delay: 0.6,
@@ -90,7 +89,6 @@ const navIcons: NavIcon[] = [
   {
     id: "execution-growth-system",
     name: "Execution & Growth System",
-    href: "/moodboard",
     iconType: "lucide",
     Icon: Sprout,
     delay: 0.8,
@@ -232,26 +230,36 @@ export default function SheLandingHero() {
         ))}
 
       {/* NAVIGATION */}
-      <div className="absolute inset-x-0 top-[42%] z-20 -translate-y-1/2 px-8">
-        <div className="mx-auto flex w-full max-w-7xl items-start justify-center">
-          {navIcons.map(({ id, name, href, Icon, delay }) => (
-            <motion.div
-              key={id}
-              className="flex-1"
-              animate={{ y: [5, -5, 5] }}
-              transition={{ duration: 4.5, repeat: Infinity, delay }}
-            >
-              <Link
-                href={href}
-                className="group flex w-full flex-col items-center gap-3 text-center"
-              >
+      <div className="absolute inset-x-0 top-[44%] z-20 -translate-y-1/2 px-4 sm:top-[42%] sm:px-8">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-3 items-start gap-x-2 gap-y-6 sm:flex sm:justify-center sm:gap-0">
+          {navIcons.map(({ id, name, href, Icon, delay }) => {
+            const className = "group flex w-full flex-col items-center gap-3 text-center";
+            const content = (
+              <>
                 <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md">
                   <Icon className="h-7 w-7 text-white" strokeWidth={1.8} />
                 </div>
-                <span className="text-sm text-white/80">{name}</span>
-              </Link>
-            </motion.div>
-          ))}
+                <span className="text-xs text-white/80 sm:text-sm">{name}</span>
+              </>
+            );
+
+            return (
+              <motion.div
+                key={id}
+                className="flex-1"
+                animate={{ y: [5, -5, 5] }}
+                transition={{ duration: 4.5, repeat: Infinity, delay }}
+              >
+                {href ? (
+                  <Link href={href} className={className}>{content}</Link>
+                ) : (
+                  <div className={className} aria-disabled="true" title="Coming soon">
+                    {content}
+                  </div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 

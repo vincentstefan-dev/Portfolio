@@ -5,7 +5,6 @@ import { X, Sparkles, Shuffle } from "lucide-react";
 import type { SiteMode } from "@/app/components/template/theme/ThemeProvider";
 
 type ThemeModalProps = {
-  isOpen: boolean;
   onClose: () => void;
   onApplyMode: (mode: SiteMode) => void;
   siteMode: SiteMode;
@@ -34,20 +33,17 @@ const themeOptions: ThemeOption[] = [
 ];
 
 export default function ThemeModal({
-  isOpen,
   onClose,
   onApplyMode,
   siteMode,
 }: ThemeModalProps) {
-  if (!isOpen) return null;
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-6 backdrop-blur-lg"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4 backdrop-blur-lg sm:px-6"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl overflow-hidden rounded-[36px] border border-white/25 bg-white/[0.13] p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-3xl"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-[36px] border border-white/25 bg-white/[0.13] p-[clamp(1rem,5vw,1.75rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Gloss layers */}

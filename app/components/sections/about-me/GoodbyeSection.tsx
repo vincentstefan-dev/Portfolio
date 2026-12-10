@@ -247,14 +247,14 @@ function ContactPanel() {
             icon={<Mail className="h-5 w-5 sm:h-6 sm:w-6" />}
             label="Email"
             value="Vincentstefan@Icloud.com"
-            href="mailto:hello@vincent-lab.dev"
+            href="mailto:Vincentstefan@Icloud.com"
           />
 
           <ContactRow
             icon={<Globe className="h-5 w-5 sm:h-6 sm:w-6" />}
             label="Portfolio"
             value="The studio."
-            href="/potfgolio"
+            href="/portfolio"
           />
 
           <ContactRow
@@ -298,7 +298,7 @@ function BlobStatus() {
     <>
         <div className={rc.blob.imageWrapper}>
           <img
-            src="/logos/8BIT.png"
+            src="/logos/8BIT.webp"
             alt=""
             className={`${rc.blob.image} scale-[1.2] object-contain`}
           />

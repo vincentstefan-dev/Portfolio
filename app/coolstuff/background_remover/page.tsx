@@ -17,9 +17,9 @@ export default function RemoveBgPage() {
   // FRONTEND SAFEGUARDS
   // ============================
 
-  const MAX_FILES = 10;
-  const MAX_FILE_SIZE_MB = 8;
-  const MAX_TOTAL_SIZE_MB = 40;
+  const MAX_FILES = 3;
+  const MAX_FILE_SIZE_MB = 4;
+  const MAX_TOTAL_SIZE_MB = 10;
 
   const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
   const MAX_TOTAL_SIZE_BYTES = MAX_TOTAL_SIZE_MB * 1024 * 1024;
@@ -141,9 +141,11 @@ export default function RemoveBgPage() {
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Server error:", errorText);
-        throw new Error(`Upload failed: ${errorText}`);
+        const payload = await response.json().catch(() => null);
+        const message = typeof payload?.error === "string"
+          ? payload.error
+          : "The background removal service is unavailable. Please try again later.";
+        throw new Error(message);
       }
 
       const blob = await response.blob();

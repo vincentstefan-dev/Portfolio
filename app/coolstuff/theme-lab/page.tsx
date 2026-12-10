@@ -537,7 +537,7 @@ export default function ThemeLabPage() {
   } = useAtomicPlayerControls();
 
   const glow = useThemeGlow(siteMode);
-  const isInitialBlur = usePageTransition(0);
+  const isInitialBlur = usePageTransition();
 
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [selectedTheme, setSelectedTheme] = useState<BackgroundTheme | null>(

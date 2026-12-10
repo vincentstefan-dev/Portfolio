@@ -240,7 +240,7 @@ export default function AboutSection() {
           <div className={rc.profile.desktopGlow} />
 
           <Image
-            src="/aboutme/about-profile.png"
+            src="/aboutme/about-profile.webp"
             alt="Vincent profile"
             width={900}
             height={900}
@@ -256,7 +256,7 @@ export default function AboutSection() {
           <p className={rc.text.eyebrow}>This is me:</p>
 
           <h1 className={rc.text.title}>
-            <span className="whitespace-nowrap">M.Sc. in Business,</span>{" "}
+            <span className="sm:whitespace-nowrap">M.Sc. in Business,</span>{" "}
             <span>Marketing &</span> <span>Game Theory.</span>
             <br />
             I love to code &
@@ -306,7 +306,7 @@ export default function AboutSection() {
 
           <div className={rc.profile.mobileWrapper}>
             <Image
-              src="/aboutme/about-profile.png"
+              src="/aboutme/about-profile.webp"
               alt="Vincent profile"
               width={500}
               height={500}

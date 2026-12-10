@@ -171,7 +171,7 @@ const projectItems: ProjectItem[] = [
     category: "WEB APP",
     status: "LIVE",
     description:
-      "Remove image backgrounds directly in the browser. Fast, private, and simple to use.",
+      "Remove image backgrounds and download the results in a ZIP file.",
     accent: "#1265d8",
     featured: true,
   },

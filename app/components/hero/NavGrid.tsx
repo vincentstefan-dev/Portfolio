@@ -35,7 +35,7 @@ export default function NavGrid({ items, glow, onOpenTheme }: NavGridProps) {
     <nav aria-label="Main navigation" className="flex w-full justify-center">
       <div
         className="
-          grid w-full max-w-[420px] grid-cols-2 place-items-center gap-x-10 gap-y-12
+          grid w-full max-w-[420px] grid-cols-2 place-items-center gap-x-[clamp(1rem,8vw,2.5rem)] gap-y-8
           sm:max-w-[520px] sm:grid-cols-2 sm:gap-x-12 sm:gap-y-14
           md:max-w-[760px] md:grid-cols-3 md:gap-x-14 md:gap-y-14
           lg:max-w-[980px] lg:grid-cols-4 lg:gap-x-16 lg:gap-y-16
@@ -69,9 +69,7 @@ export default function NavGrid({ items, glow, onOpenTheme }: NavGridProps) {
             group col-span-2 flex h-[82px] w-[90px] flex-col items-center justify-start justify-self-center text-center
             transition duration-300 hover:-translate-y-1 focus:outline-none active:scale-95
             md:col-span-1 md:col-start-2
-            lg:col-span-1
-            xl:col-span-1
-            2xl:col-span-1
+            lg:col-start-auto
           "
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-xl">

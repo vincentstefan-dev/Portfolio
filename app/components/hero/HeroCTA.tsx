@@ -2,19 +2,17 @@
 
 import { motion } from "framer-motion";
 
-type CTA = {
-  value: string;
-  type: "text" | "image";
-};
+import { useRotatingCTA } from "@/app/components/template/layout/useRotatingCTA";
 
 type HeroCTAProps = {
-  cta: CTA;
   fontClass: string;
 };
 
-export default function HeroCTA({ cta, fontClass }: HeroCTAProps) {
+export default function HeroCTA({ fontClass }: HeroCTAProps) {
+  const cta = useRotatingCTA();
+
   return (
-    <div className="pointer-events-none z-20 -mt-8 mb-8 md:-mt-14 md:mb-10">
+    <div className="pointer-events-none z-20 max-w-full -mt-8 mb-8 md:-mt-14 md:mb-10">
       <div className="flex min-h-[40px] flex-col items-center justify-center">
         <motion.div
           key={cta.value}
@@ -39,7 +37,7 @@ export default function HeroCTA({ cta, fontClass }: HeroCTAProps) {
             />
           ) : (
             <span
-              className={`${fontClass} select-none whitespace-nowrap text-center text-[11px] tracking-[0.24em] text-white/65 sm:text-[12px] md:text-[13px]`}
+              className={`${fontClass} select-none wrap-break-word text-center text-[11px] tracking-[0.24em] text-white/65 sm:text-[12px] md:text-[13px]`}
               style={{
                 textShadow:
                   "0 0 10px rgba(190,220,255,0.18), 0 0 24px rgba(190,220,255,0.08)",

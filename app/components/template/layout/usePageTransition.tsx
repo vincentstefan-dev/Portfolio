@@ -1,34 +1,42 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-export function usePageTransition(trigger: any) {
+export function usePageTransition() {
   const [isBlurred, setIsBlurred] = useState(true);
 
-  const playTransition = useCallback(() => {
-    setIsBlurred(true);
+  useEffect(() => {
+    let frame = 0;
+    let timeout = 0;
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        window.setTimeout(() => {
-          setIsBlurred(false);
-        }, 50);
+    function cancelTransition() {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    }
+
+    function revealPage() {
+      cancelTransition();
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(() => {
+          timeout = window.setTimeout(() => setIsBlurred(false), 50);
+        });
       });
-    });
-  }, []);
+    }
 
-  useEffect(() => {
-    playTransition();
-  }, [trigger, playTransition]);
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        setIsBlurred(true);
+        revealPage();
+      }
+    }
 
-  useEffect(() => {
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) playTransition();
-    };
-
+    revealPage();
     window.addEventListener("pageshow", handlePageShow);
-    return () => window.removeEventListener("pageshow", handlePageShow);
-  }, [playTransition]);
+    return () => {
+      cancelTransition();
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
 
   return isBlurred;
 }

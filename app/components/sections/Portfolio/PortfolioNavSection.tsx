@@ -174,7 +174,7 @@ const projectItems: ProjectItem[] = [
     category: "Built with Pixelate",
     description:
       "A small click-based visual story combining space imagery, pixel graphics, interaction, and playful experimentation.",
-    href: "/portfolio/junix",
+    href: "/coolstuff/Astronaut",
     image: "/3TO6/astronaut.webp",
     imagePosition: "center",
     accent: "#ffae20",
@@ -189,7 +189,7 @@ const projectItems: ProjectItem[] = [
     category: "Writing and visual experimentation",
     description:
       "A personal publishing space for ideas, visual exploration, reflection, and experimental digital expression.",
-    href: "/theme-lab",
+    href: "/personalprojects/blog",
     image: "/3TO6/babyfinal.gif",
     imagePosition: "center",
     accent: "#f03ca9",

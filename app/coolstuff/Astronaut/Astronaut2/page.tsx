@@ -130,7 +130,7 @@ export default function AstronautIntroSection() {
       </div>
 
       {/* RPG bottom interface */}
-      <div className="absolute bottom-[7%] left-1/2 z-20 flex w-[min(94vw,1160px)] -translate-x-1/2 items-stretch gap-4">
+      <div className="absolute bottom-[7%] left-1/2 z-20 flex w-[min(94vw,1160px)] -translate-x-1/2 items-stretch gap-4 max-[560px]:flex-col max-[560px]:gap-3">
         {/* Dialogue pane */}
         <div className="dialogue-pane relative min-h-[150px] flex-1 overflow-hidden rounded-[22px] border border-[#f8e0bd]/35 px-7 py-6 shadow-[0_0_35px_rgba(0,0,0,0.65)]">
           <div className="pointer-events-none absolute left-4 right-4 top-3 h-[34%] rounded-[18px] bg-gradient-to-b from-white/22 to-transparent opacity-70" />
@@ -363,11 +363,6 @@ export default function AstronautIntroSection() {
         }
 
         @media (max-width: 560px) {
-          .absolute.bottom-\\[7\\%\\] {
-            flex-direction: column;
-            gap: 0.75rem;
-          }
-
           .command-pane {
             width: 100%;
             min-height: 95px;

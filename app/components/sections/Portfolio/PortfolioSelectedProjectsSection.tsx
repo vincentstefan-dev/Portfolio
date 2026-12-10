@@ -107,7 +107,7 @@ const projects: ProjectCard[] = [
     title: "Astronaut",
     category:
       "Small click-based story • Built with Pixelate",
-    href: "/portfolio/junix",
+    href: "/coolstuff/Astronaut",
     image: "/3TO6/astronaut.webp",
     imagePosition: "center",
   },
@@ -116,7 +116,7 @@ const projects: ProjectCard[] = [
     number: "05",
     title: "The concept of I",
     category: "Personal Blog",
-    href: "/theme-lab",
+    href: "/personalprojects/blog",
     image: "/3TO6/babyfinal.gif",
     imagePosition: "center",
   },

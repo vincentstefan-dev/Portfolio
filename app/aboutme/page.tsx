@@ -33,7 +33,7 @@ export default function CleanPage() {
     handlePlayerReady,
   } = useAtomicPlayerControls();
 
-  const isInitialBlur = usePageTransition(0);
+  const isInitialBlur = usePageTransition();
 
   return (
     <main className="relative text-white">

@@ -225,7 +225,7 @@ export default function PaperSidebar({
       </div>
 
       {isCollapsed ? (
-        <div className="max-h-[calc(100vh-9rem)] space-y-2 overflow-y-auto pr-1">
+        <div className="max-h-[calc(100svh-9rem)] space-y-2 overflow-y-auto pr-1">
           {filteredPapers.map((paper) => (
             <button
               key={paper.paper_id}
@@ -293,12 +293,12 @@ export default function PaperSidebar({
             </select>
           </div>
 
-          <div className="max-h-[calc(100vh-18rem)] space-y-1 overflow-y-auto pr-1">
+          <div className="max-h-[clamp(10rem,calc(100svh-18rem),40rem)] space-y-1 overflow-y-auto pr-1">
             {filteredPapers.map((paper) => (
               <button
                 key={paper.paper_id}
                 onClick={() => onSelectPaper(paper.paper_id)}
-                className={`grid w-full grid-cols-[52px_58px_minmax(0,1fr)_64px] items-center gap-3 rounded-xl border px-3 py-2 text-left transition ${
+                className={`grid w-full grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 rounded-xl border px-2 sm:grid-cols-[52px_58px_minmax(0,1fr)_64px] sm:gap-3 sm:px-3 py-2 text-left transition ${
                   selectedPaperId === paper.paper_id
                     ? theme.selectedPaper
                     : theme.unselectedPaper

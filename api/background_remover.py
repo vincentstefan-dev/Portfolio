@@ -1,4 +1,4 @@
-from http.server import BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from email.parser import BytesParser
 from email.policy import default
 import io
@@ -7,13 +7,12 @@ import re
 import zipfile
 import traceback
 import os
+from pathlib import Path
+from tempfile import gettempdir
+from threading import Lock
 
-# Force rembg / model cache to use writable temp storage on Vercel
-os.environ["HOME"] = "/tmp"
-os.environ["XDG_CACHE_HOME"] = "/tmp"
-os.environ["U2NET_HOME"] = "/tmp/.u2net"
-os.environ["REMBG_HOME"] = "/tmp/.u2net"
-os.makedirs("/tmp/.u2net", exist_ok=True)
+if os.environ.get("VERCEL"):
+    os.environ.setdefault("U2NET_HOME", str(Path(gettempdir()) / ".u2net"))
 
 MAX_FILES = 3
 MAX_FILE_SIZE_MB = 4
@@ -83,6 +82,20 @@ def parse_multipart_form(headers, body):
         )
 
     return files
+
+
+_model_session = None
+_model_lock = Lock()
+
+
+def get_model_session():
+    global _model_session
+    with _model_lock:
+        if _model_session is None:
+            from rembg import new_session
+
+            _model_session = new_session()
+        return _model_session
 
 
 class handler(BaseHTTPRequestHandler):
@@ -165,7 +178,7 @@ class handler(BaseHTTPRequestHandler):
                     return
 
                 try:
-                    output_bytes = remove(input_bytes)
+                    output_bytes = remove(input_bytes, session=get_model_session())
                 except Exception as processing_error:
                     self.send_json_error(
                         f'Background removal failed for "{file_name}": {str(processing_error)}',
@@ -216,3 +229,9 @@ class handler(BaseHTTPRequestHandler):
 
     def send_json_error(self, message, status_code):
         self.send_json({"error": message}, status_code)
+
+if __name__ == "__main__":
+    os.environ.setdefault("OMP_NUM_THREADS", "2")
+    with ThreadingHTTPServer(("127.0.0.1", 3002), handler) as server:
+        print("Background Remover API listening on http://127.0.0.1:3002", flush=True)
+        server.serve_forever()

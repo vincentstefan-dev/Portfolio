@@ -85,7 +85,7 @@ export const aboutMeRc = {
   text: {
     eyebrow: "mb-5 text-sm uppercase tracking-[0.42em] text-blue-200/60",
     title:
-      "text-[44px] font-semibold leading-[0.95] tracking-[-0.04em] text-white min-[390px]:text-[48px] sm:text-[56px] lg:text-[58px] xl:text-[64px]",
+      "text-[clamp(2rem,11vw,3rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[58px] xl:text-[64px]",
     divider:
       "mt-7 h-[3px] w-28 rounded-full bg-blue-400 shadow-[0_0_18px_rgba(96,165,250,0.9)]",
     subtitle: "mt-9 text-2xl font-semibold text-white",

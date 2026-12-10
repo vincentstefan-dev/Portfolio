@@ -14,7 +14,7 @@ import SiteSignature from "@/app/components/hero/SiteSignature";
 import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
 
-import KoyotePageTransition from "@/app/components/Animations/Koyotestars/page";
+import KoyotePageTransition from "@/app/components/Animations/Koyotestars/KoyotePageTransition";
 
 import { personalProjectsRc as rc } from "./personalProjectsResponsiveConfig";
 

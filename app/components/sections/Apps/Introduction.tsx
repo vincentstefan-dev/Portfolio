@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
@@ -231,6 +229,17 @@ const floatingAssetSettings = {
 
 type FloatingAssetName = keyof typeof floatingAssetSettings;
 
+const floatingAssets = [
+  { name: "starRainbow", src: "/website-icons/starrainbow.webp", width: 600, height: 600, sizes: "clamp(280px, 25vw, 420px)" },
+  { name: "books", src: "/website-icons/books.webp", width: 576, height: 561, sizes: "clamp(220px, 19vw, 320px)" },
+  { name: "moon", src: "/website-icons/moon.webp", width: 1312, height: 1199, sizes: "clamp(68px, 5.95vw, 102px)" },
+  { name: "paperAirplane", src: "/website-icons/paperairplane.webp", width: 1448, height: 1086, sizes: "clamp(149px, 13.6vw, 225px)" },
+  { name: "atom", src: "/website-icons/atom.webp", width: 1379, height: 1141, sizes: "clamp(80px, 7vw, 120px)" },
+  { name: "pc", src: "/website-icons/pc.webp", width: 1448, height: 1086, sizes: "clamp(280px, 24vw, 400px)" },
+  { name: "ufo", src: "/website-icons/ufo.webp", width: 576, height: 561, sizes: "clamp(270px, 25vw, 410px)" },
+  { name: "lab", src: "/website-icons/lab.webp", width: 1402, height: 1122, sizes: "clamp(175px, 16vw, 265px)" },
+] as const;
+
 function getFloatingAssetStyle(
   assetName: FloatingAssetName,
 ): FloatingAssetStyle {
@@ -303,14 +312,13 @@ export default function Introduction() {
       className={rc.introduction.section}
     >
       <div className={rc.introduction.contentRow}>
-        {/* LEFT SIDE */}
         <div className={rc.introduction.leftColumn}>
           <div className={rc.introduction.leftContent}>
             <Image
-              src="/website-icons/coolstuff.png"
+              src="/website-icons/coolstuff.webp"
               alt="Cool Stuff"
-              width={1530}
-              height={1100}
+              width={1672}
+              height={941}
               priority
               draggable={false}
               className={rc.introduction.heroImage}
@@ -333,116 +341,22 @@ export default function Introduction() {
           </div>
         </div>
 
-        {/* RIGHT SIDE — RANDOMIZED MOVING PNGS */}
         <div
           className={rc.introduction.rightColumn}
           aria-hidden="true"
         >
           <div className={rc.introduction.assetStage}>
-            {/* STAR RAINBOW */}
-            <div className={rc.introduction.assets.starRainbow}>
-              <Image
-                src="/website-icons/starrainbow.png"
-                alt=""
-                width={1254}
-                height={1254}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("starRainbow")}
-                draggable={false}
-                priority
-              />
-            </div>
-
-            {/* BOOKS */}
-            <div className={rc.introduction.assets.books}>
-              <Image
-                src="/website-icons/books.png"
-                alt=""
-                width={909}
-                height={853}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("books")}
-                draggable={false}
-              />
-            </div>
-
-            {/* MOON */}
-            <div className={rc.introduction.assets.moon}>
-              <Image
-                src="/website-icons/moon.png"
-                alt=""
-                width={674}
-                height={1200}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("moon")}
-                draggable={false}
-              />
-            </div>
-
-            {/* PAPER AIRPLANE */}
-            <div className={rc.introduction.assets.paperAirplane}>
-              <Image
-                src="/website-icons/paperairplane.png"
-                alt=""
-                width={1100}
-                height={1100}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("paperAirplane")}
-                draggable={false}
-              />
-            </div>
-
-            {/* ATOM */}
-            <div className={rc.introduction.assets.atom}>
-              <Image
-                src="/website-icons/atom.png"
-                alt=""
-                width={674}
-                height={1200}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("atom")}
-                draggable={false}
-              />
-            </div>
-
-            {/* PC */}
-            <div className={rc.introduction.assets.pc}>
-              <Image
-                src="/website-icons/pc.png"
-                alt=""
-                width={1255}
-                height={994}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("pc")}
-                draggable={false}
-              />
-            </div>
-
-            {/* UFO */}
-            <div className={rc.introduction.assets.ufo}>
-              <Image
-                src="/website-icons/ufo.png"
-                alt=""
-                width={823}
-                height={699}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("ufo")}
-                draggable={false}
-              />
-            </div>
-
-            {/* LAB */}
-            <div className={rc.introduction.assets.lab}>
-              <Image
-                src="/website-icons/lab.png"
-                alt=""
-                width={1100}
-                height={1100}
-                className={rc.introduction.assetImage}
-                style={getFloatingAssetStyle("lab")}
-                draggable={false}
-              />
-            </div>
+            {floatingAssets.map(({ name, ...image }) => (
+              <div key={name} className={rc.introduction.assets[name]}>
+                <Image
+                  {...image}
+                  alt=""
+                  className={rc.introduction.assetImage}
+                  style={getFloatingAssetStyle(name)}
+                  draggable={false}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

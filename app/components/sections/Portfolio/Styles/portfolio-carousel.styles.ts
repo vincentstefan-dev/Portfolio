@@ -24,10 +24,10 @@ export const portfolioCarouselStyles = {
     "z-30 h-[500px] w-[360px] translate-x-0 scale-100 rotate-0 opacity-100",
 
   cardRight:
-    "z-20 h-[390px] w-[250px] translate-x-[270px] scale-95 rotate-[5deg] opacity-70",
+    "z-20 h-[390px] w-[250px] translate-x-[clamp(160px,calc(43vw-280px),270px)] scale-95 rotate-[5deg] opacity-70",
 
   cardLeft:
-    "z-20 h-[390px] w-[250px] -translate-x-[270px] scale-95 rotate-[-5deg] opacity-70",
+    "z-20 h-[390px] w-[250px] -translate-x-[clamp(160px,calc(43vw-280px),270px)] scale-95 rotate-[-5deg] opacity-70",
 
   dotsWrap:
     "absolute bottom-10 left-1/2 z-40 flex -translate-x-1/2 gap-3",

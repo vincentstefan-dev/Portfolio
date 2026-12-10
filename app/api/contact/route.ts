@@ -36,7 +36,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(resendApiKey);
 
-    const data = await resend.emails.send({
+    const result = await resend.emails.send({
       from: "Koyote Contact <onboarding@resend.dev>",
       to: contactEmail,
       subject: `New ${type || "contact"} inquiry`,
@@ -51,7 +51,15 @@ ${message}
       `,
     });
 
-    return NextResponse.json({ success: true, data });
+    if (result.error) {
+      console.error("Email provider rejected the contact message:", result.error.name);
+      return NextResponse.json(
+        { error: "Failed to send email" },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({ success: true, data: result });
   } catch (error) {
     console.error("EMAIL ERROR:", error);
 

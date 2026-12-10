@@ -14,6 +14,8 @@ import { usePageTransition } from "@/app/components/template/layout/usePageTrans
 import { contactRc as rc } from "./contactResponsiveConfig";
 import Image from "next/image";
 
+const bookingUrl = process.env.NEXT_PUBLIC_CALENDLY_URL;
+
 const CONTACT_CARTRIDGES = [
   {
     id: "call",
@@ -21,7 +23,7 @@ const CONTACT_CARTRIDGES = [
     icon: "📅",
     title: "Bookings",
     description: "Schedule a short call to discuss the project direction.",
-    button: "Check Bookings",
+    button: bookingUrl ? "Check Bookings" : "Request a call",
   },
   {
     id: "inquiry",
@@ -56,7 +58,7 @@ export default function ContactPage() {
     handlePlayerReady,
   } = useAtomicPlayerControls();
 
-  const isInitialBlur = usePageTransition(0);
+  const isInitialBlur = usePageTransition();
   const [activeIndex, setActiveIndex] = useState(1);
 
   const [sendStatus, setSendStatus] = useState<
@@ -182,7 +184,7 @@ export default function ContactPage() {
                     isActive ? rc.cartridgeActive : rc.cartridgeInactive
                   }`}
                   style={{
-                    transform: `translateX(${offset * 270}px) scale(${
+                    transform: `translateX(calc(${offset} * clamp(4.5rem, 24vw, 270px))) scale(${
                       isActive ? 1 : 0.72
                     })`,
                     touchAction: "pan-y",
@@ -269,10 +271,11 @@ export default function ContactPage() {
                           }
 
                           if (item.id === "call") {
-                            window.open(
-                              "https://calendly.com/YOUR-LINK",
-                              "_blank"
-                            );
+                            if (bookingUrl) {
+                              window.open(bookingUrl, "_blank", "noopener,noreferrer");
+                            } else {
+                              setActiveIndex(CONTACT_CARTRIDGES.findIndex(({ id }) => id === "inquiry"));
+                            }
                             return;
                           }
 

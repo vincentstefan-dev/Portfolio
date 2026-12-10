@@ -451,7 +451,7 @@ export default function PortfolioProjectDescription() {
             >
               You should check the{" "}
               <Link
-                href="/blog"
+                href="/personalprojects/blog"
                 className={
                   rc.blogLink
                 }

@@ -1,7 +1,6 @@
-// reacts to mode
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 
 import {
@@ -17,7 +16,7 @@ import {
 declare global {
   interface Window {
     YT: any;
-    onYouTubeIframeAPIReady: () => void;
+    onYouTubeIframeAPIReady?: () => void;
   }
 }
 
@@ -53,67 +52,40 @@ function getOrCreateSessionTheme(
   return nextTheme;
 }
 
-function getOrCreateSessionVideo(key: string, videos: string[]): string {
-  const savedVideoId = window.sessionStorage.getItem(key);
-
-  if (savedVideoId && videos.includes(savedVideoId)) {
-    return savedVideoId;
-  }
-
-  const nextVideoId = pickRandom(videos);
-  window.sessionStorage.setItem(key, nextVideoId);
-
-  return nextVideoId;
-}
-
 export default function ThemedBackground({ onReady }: ThemedBackgroundProps) {
   const { siteMode } = useThemeMode();
 
   const playerContainerRef = useRef<HTMLDivElement | null>(null);
-  const playerRef = useRef<any>(null);
 
-  /*
-    Stable hydration-safe fallback.
-    Do not use pickRandom() here.
-  */
-  const [activeTheme, setActiveTheme] = useState<BackgroundTheme>(basicTheme);
-  const [activeVideoId, setActiveVideoId] = useState<string>(basicVideos[0]);
-
-  /*
-    Theme selection happens only after hydration.
-    Basic mode gets one selected random theme per browser session.
-    Random mode also gets one selected random theme per browser session.
-  */
-    useEffect(() => {
-      if (siteMode === "random") {
-        setActiveTheme(pickRandom(backgroundThemes));
-        setActiveVideoId(pickRandom(randomVideos));
-        return;
-      }
-
-      const sessionTheme = getOrCreateSessionTheme(
-        BASIC_THEME_SESSION_KEY,
-        basicThemePool,
-      );
-
-      setActiveTheme(sessionTheme);
-      setActiveVideoId(basicVideos[0]);
-    }, [siteMode]);
+  const [activeTheme, setActiveTheme] = useState(basicTheme);
+  const [activeVideoId, setActiveVideoId] = useState(basicVideos[0]);
 
   useEffect(() => {
+    if (siteMode === "random") {
+      setActiveTheme(pickRandom(backgroundThemes));
+      setActiveVideoId(pickRandom(randomVideos));
+      return;
+    }
+
+    setActiveTheme(getOrCreateSessionTheme(BASIC_THEME_SESSION_KEY, basicThemePool));
+    setActiveVideoId(basicVideos[0]);
+  }, [siteMode]);
+
+  useEffect(() => {
+    const container = playerContainerRef.current;
+    if (!container) return;
+
     let cancelled = false;
+    let player: { destroy(): void } | undefined;
+    let seekTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const createPlayer = () => {
-      if (cancelled || !playerContainerRef.current || !window.YT?.Player) {
-        return;
-      }
+      if (cancelled || player || !window.YT?.Player) return;
 
-      if (playerRef.current?.destroy) {
-        playerRef.current.destroy();
-        playerRef.current = null;
-      }
-
-      playerRef.current = new window.YT.Player(playerContainerRef.current, {
+      // YouTube replaces this node. Keep the React-owned container mounted.
+      const mount = document.createElement("div");
+      container.appendChild(mount);
+      player = new window.YT.Player(mount, {
         videoId: activeVideoId,
         playerVars: {
           autoplay: 1,
@@ -127,13 +99,14 @@ export default function ThemedBackground({ onReady }: ThemedBackgroundProps) {
         },
         events: {
           onReady: (event: any) => {
+            if (cancelled) return;
             const ytPlayer = event.target;
 
             ytPlayer.mute();
             ytPlayer.setVolume(20);
             ytPlayer.playVideo();
 
-            setTimeout(() => {
+            seekTimeout = setTimeout(() => {
               const duration = ytPlayer.getDuration?.();
 
               if (duration && duration > 10) {
@@ -145,9 +118,19 @@ export default function ThemedBackground({ onReady }: ThemedBackgroundProps) {
             onReady?.(ytPlayer);
           },
           onStateChange: (event: any) => {
+            if (cancelled) return;
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              container.style.visibility = "";
+            }
             if (event.data === window.YT.PlayerState.ENDED) {
               event.target.playVideo();
             }
+          },
+          onError: () => {
+            if (cancelled) return;
+            clearTimeout(seekTimeout);
+            // Keep the theme visible if YouTube cannot play the background.
+            container.style.visibility = "hidden";
           },
         },
       });
@@ -172,10 +155,13 @@ export default function ThemedBackground({ onReady }: ThemedBackgroundProps) {
     return () => {
       cancelled = true;
 
-      if (playerRef.current?.destroy) {
-        playerRef.current.destroy();
-        playerRef.current = null;
+      clearTimeout(seekTimeout);
+      if (window.onYouTubeIframeAPIReady === createPlayer) {
+        delete window.onYouTubeIframeAPIReady;
       }
+      player?.destroy();
+      container.replaceChildren();
+      container.style.visibility = "";
     };
   }, [activeVideoId, onReady]);
 
@@ -185,7 +171,7 @@ export default function ThemedBackground({ onReady }: ThemedBackgroundProps) {
       <div className="absolute left-1/2 top-1/2 h-[120vh] w-[120vw] -translate-x-1/2 -translate-y-1/2 overflow-hidden">
         <div
           ref={playerContainerRef}
-          className="absolute left-1/2 top-1/2 aspect-video h-auto min-h-[120vh] w-[213.34vh] min-w-[120vw] -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-1/2 aspect-video h-auto min-h-[120vh] w-[213.34vh] min-w-[120vw] -translate-x-1/2 -translate-y-1/2 [&>iframe]:h-full [&>iframe]:w-full"
         />
       </div>
 

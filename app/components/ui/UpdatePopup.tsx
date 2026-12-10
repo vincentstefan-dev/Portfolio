@@ -60,7 +60,7 @@ export default function UpdatePopup({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.96 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed left-1/2 top-1/2 z-[9999] w-[360px] -translate-x-1/2 -translate-y-1/2"
+          className="fixed left-1/2 top-1/2 z-[9999] w-[min(360px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2"
         >
           <div
             className="relative [perspective:900px]"
@@ -87,7 +87,7 @@ export default function UpdatePopup({
               <div className="pointer-events-none absolute -inset-4 -z-10 rounded-xl opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-80 hover-rainbow-glow" />
 
               {/* POPUP CARD */}
-              <div className="relative border-2 border-t-white border-l-white border-r-black border-b-black bg-[#c0c0c0] p-1 shadow-[3px_3px_0_rgba(0,0,0,0.65)]">
+              <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto border-2 border-t-white border-l-white border-r-black border-b-black bg-[#c0c0c0] p-1 shadow-[3px_3px_0_rgba(0,0,0,0.65)]">
                 {/* TITLE BAR */}
                 <div className="flex h-8 items-center justify-between bg-[#000080] px-3">
                   <p className="font-mono text-sm font-bold tracking-wide text-white">

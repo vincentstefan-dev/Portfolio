@@ -45,11 +45,9 @@ function getInitialPapers() {
 }
 
 export default function PaperDatasetPage() {
-  const initialPapers = getInitialPapers();
-
-  const [papers, setPapers] = useState<Paper[]>(initialPapers);
+  const [papers, setPapers] = useState(getInitialPapers);
   const [selectedPaperId, setSelectedPaperId] = useState(
-    initialPapers[0]?.paper_id ?? "P001"
+    () => papers[0]?.paper_id ?? "P001"
   );
   const [isDark, setIsDark] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
@@ -289,10 +287,10 @@ export default function PaperDatasetPage() {
         />
 
         <section
-          className={`grid items-start gap-6 transition-all duration-300 ${
+          className={`grid grid-cols-1 items-start gap-6 transition-all duration-300 ${
             isPaperSidebarCollapsed
               ? "lg:grid-cols-[96px_minmax(0,1fr)]"
-              : "lg:grid-cols-[560px_minmax(0,1fr)]"
+              : "lg:grid-cols-[minmax(0,clamp(18rem,40vw,35rem))_minmax(0,1fr)]"
           }`}
         >
           <PaperSidebar
@@ -307,7 +305,7 @@ export default function PaperDatasetPage() {
             onSelectPaper={setSelectedPaperId}
           />
 
-          <section className="space-y-6">
+          <section className="min-w-0 space-y-6">
             <ScoreCards
               liveScore={liveScore}
               liveCategory={liveCategory}
