@@ -60,7 +60,7 @@ export default function HomeClient({
   return (
     <main className="relative min-h-svh overflow-x-clip text-white">
       {children}
-      <ThemedBackground />
+      <ThemedBackground pauseAscii={isThemeMenuOpen} />
 
       <UpdatePopup
         id="early-access-v-0.3"

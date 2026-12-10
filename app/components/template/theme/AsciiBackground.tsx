@@ -8,12 +8,19 @@ import { defaultAsciiSettings, getAsciiColors } from "./asciiSettings";
 const glyphs = " .,:;-~=+*ox%#@";
 const frameInterval = 1000 / 15;
 
-export default function AsciiBackground() {
+export default function AsciiBackground({ paused = false }: { paused?: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const artRef = useRef<HTMLPreElement>(null);
+  const pausedRef = useRef(paused);
+  const syncPlaybackRef = useRef<(() => void) | null>(null);
   const { settings } = useAsciiSettings();
   const scene = settings?.scene;
   const [outer, highlight, trail] = getAsciiColors(settings ?? defaultAsciiSettings);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    syncPlaybackRef.current?.();
+  }, [paused]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -105,7 +112,7 @@ export default function AsciiBackground() {
 
     function syncPlayback() {
       window.clearInterval(timer);
-      if (!reducedMotion.matches && !document.hidden) {
+      if (!pausedRef.current && !reducedMotion.matches && !document.hidden) {
         timer = window.setInterval(() => {
           time += frameInterval / 1000;
           draw();
@@ -117,9 +124,10 @@ export default function AsciiBackground() {
     observer.observe(stage);
     reducedMotion.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
-    layout();
+    syncPlaybackRef.current = syncPlayback;
     syncPlayback();
     return () => {
+      syncPlaybackRef.current = null;
       observer.disconnect();
       reducedMotion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);

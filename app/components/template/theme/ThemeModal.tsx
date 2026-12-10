@@ -45,11 +45,11 @@ export default function ThemeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4 backdrop-blur-lg sm:px-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 sm:px-6"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-[36px] border border-white/25 bg-white/[0.13] p-[clamp(1rem,5vw,1.75rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-3xl"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-[36px] border border-white/25 bg-slate-950/85 p-[clamp(1rem,5vw,1.75rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_30px_120px_rgba(0,0,0,0.45)]"
         role="dialog"
         aria-label="Theme settings"
         aria-modal="true"
@@ -78,13 +78,13 @@ export default function ThemeModal({
             type="button"
             onClick={onClose}
             aria-label="Close theme selector"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-3xl transition hover:bg-white/20 hover:text-white"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_30px_rgba(0,0,0,0.2)] transition-colors hover:bg-white/20 hover:text-white"
           >
             <X className="h-5 w-5" strokeWidth={1.8} />
           </button>
         </div>
 
-        <div className="relative z-10 mb-5 flex gap-2" role="group" aria-label="Theme settings section">
+        <div className="relative z-10 mb-5 flex flex-wrap gap-2" role="group" aria-label="Theme settings section">
           <button type="button" aria-pressed={panel === "theme"} onClick={() => setPanel("theme")}
             className="rounded-full border border-white/25 px-4 py-2 text-sm aria-pressed:bg-white/20">
             Theme mode
@@ -110,14 +110,14 @@ export default function ThemeModal({
                       onApplyMode(option.id);
                       onClose();
                     }}
-                    className={`flex min-h-[120px] w-full items-start gap-4 rounded-[30px] border px-5 py-5 text-left backdrop-blur-3xl transition ${
+                    className={`flex min-h-[120px] w-full items-start gap-4 rounded-[30px] border px-5 py-5 text-left transition-colors ${
                       isActive
                         ? "rainbow-glow border-white/40 bg-white/20"
                         : "border-white/20 bg-white/[0.09] hover:bg-white/[0.16]"
                     }`}
                   >
                     <div
-                      className={`mt-0.5 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/25 backdrop-blur-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_10px_35px_rgba(0,0,0,0.25)] ${
+                      className={`mt-0.5 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_10px_35px_rgba(0,0,0,0.25)] ${
                         isActive ? "bg-cyan-300/25" : "bg-white/10"
                       }`}
                     >

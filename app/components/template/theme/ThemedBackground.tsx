@@ -41,7 +41,7 @@ function getOrCreateSessionTheme(
   return nextTheme;
 }
 
-export default function ThemedBackground() {
+export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: boolean }) {
   const { siteMode } = useThemeMode();
   const [activeTheme, setActiveTheme] = useState(basicTheme);
 
@@ -66,7 +66,7 @@ export default function ThemedBackground() {
         className={`pointer-events-none absolute inset-0 transition-all duration-700 ${activeTheme.mainGradient}`}
       />
 
-      <AsciiBackground />
+      <AsciiBackground paused={pauseAscii} />
 
       {/* EXTRA GLOW / STREAK LAYERS */}
       <div className="pointer-events-none absolute inset-0">
