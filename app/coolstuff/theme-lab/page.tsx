@@ -7,11 +7,9 @@ import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
-import AtomicPlayer from "@/app/components/media/atomicplayer";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
 import SiteSignature from "@/app/components/hero/SiteSignature";
 
-import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
 
@@ -525,17 +523,6 @@ function ThemeFullscreenPreview({
 export default function ThemeLabPage() {
   const { siteMode } = useThemeMode();
 
-  const {
-    playerRef,
-    isPlaying,
-    setIsPlaying,
-    isMuted,
-    setIsMuted,
-    volume,
-    setVolume,
-    handlePlayerReady,
-  } = useAtomicPlayerControls();
-
   const glow = useThemeGlow(siteMode);
   const isInitialBlur = usePageTransition();
 
@@ -633,17 +620,7 @@ export default function ThemeLabPage() {
         }
       `}</style>
 
-      <ThemedBackground onReady={handlePlayerReady} />
-
-      <AtomicPlayer
-        playerRef={playerRef}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-        volume={volume}
-        setVolume={setVolume}
-      />
+      <ThemedBackground />
 
       <PageTransitionWrapper isBlurred={isInitialBlur}>
         <div className="relative z-10 min-h-screen px-5 py-6 sm:px-8 lg:px-12">

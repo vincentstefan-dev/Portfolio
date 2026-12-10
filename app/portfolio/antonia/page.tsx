@@ -7,6 +7,7 @@ import {
   Luxurious_Script,
 } from "next/font/google";
 import CursorSparkles from "../../components/CursorSparkles";
+import AsciiBackground from "../../components/template/theme/AsciiBackground";
 
 import {
   House,
@@ -31,8 +32,6 @@ const luxuriousScript = Luxurious_Script({
 });
 
 export default function HomePage() {
-  const videoId = "29XymHesxa0";
-
   return (
     <>
       <CursorSparkles />
@@ -40,15 +39,7 @@ export default function HomePage() {
       <main
         className={`${cormorant.variable} ${montserrat.variable} ${luxuriousScript.variable} relative h-screen w-full overflow-hidden bg-black`}
       >
-        {/* YOUTUBE BACKGROUND */}
-        <div className="absolute inset-0">
-          <iframe
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&playsinline=1`}
-            title="Background video"
-            allow="autoplay; encrypted-media"
-          />
-        </div>
+        <AsciiBackground />
 
         {/* DARK GREEN FILM OVERLAY */}
         <div className="absolute inset-0 bg-[#0f2a12]/45" />

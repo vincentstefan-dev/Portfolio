@@ -8,10 +8,8 @@ import { Space_Mono } from "next/font/google";
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 import ThemedNavIcon from "@/app/components/template/theme/ThemedNavIcon";
-import AtomicPlayer from "@/app/components/media/atomicplayer";
 import SiteSignature from "@/app/components/hero/SiteSignature";
 
-import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
 
 import KoyotePageTransition from "@/app/components/Animations/Koyotestars/KoyotePageTransition";
@@ -51,32 +49,11 @@ const menuItems: MenuItem[] = [
 export default function PersonalProjectsPage() {
   const { siteMode } = useThemeMode();
 
-  const {
-    playerRef,
-    isPlaying,
-    setIsPlaying,
-    isMuted,
-    setIsMuted,
-    volume,
-    setVolume,
-    handlePlayerReady,
-  } = useAtomicPlayerControls();
-
   const glow = useThemeGlow(siteMode);
 
   return (
     <main className={rc.main}>
-      <ThemedBackground onReady={handlePlayerReady} />
-
-      <AtomicPlayer
-        playerRef={playerRef}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-        volume={volume}
-        setVolume={setVolume}
-      />
+      <ThemedBackground />
 
       <KoyotePageTransition>
         <div className={rc.centerWrap}>

@@ -1,3 +1,4 @@
+import { AsciiProvider } from "./components/template/theme/AsciiProvider";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import { ThemeProvider } from "./components/template/theme/ThemeProvider";
@@ -74,7 +75,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${pressStart.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AsciiProvider>{children}</AsciiProvider>
+        </ThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

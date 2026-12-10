@@ -4,7 +4,6 @@ import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 import dynamic from "next/dynamic";
 
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
-import AtomicPlayer from "@/app/components/media/atomicplayer";
 
 import { Space_Mono } from "next/font/google";
 
@@ -20,7 +19,6 @@ import SiteSignature from "@/app/components/hero/SiteSignature";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
 import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 
-import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { useEscapeClose } from "@/app/components/template/layout/useEscapeClose";
 import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
 
@@ -42,17 +40,6 @@ export default function HomeClient({
 
   const { siteMode, setSiteMode } = useThemeMode();
 
-  const {
-    playerRef,
-    isPlaying,
-    setIsPlaying,
-    isMuted,
-    setIsMuted,
-    volume,
-    setVolume,
-    handlePlayerReady,
-  } = useAtomicPlayerControls();
-
   const glow = useThemeGlow(siteMode);
 
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
@@ -73,22 +60,12 @@ export default function HomeClient({
   return (
     <main className="relative min-h-svh overflow-x-clip text-white">
       {children}
-      <ThemedBackground onReady={handlePlayerReady} />
+      <ThemedBackground />
 
       <UpdatePopup
-        id="early-access-v-0.2"
-        title="Koyote Systems | v-0.2"
+        id="early-access-v-0.3"
+        title="Koyote Systems | v-0.3"
         message="HI! sorry but the site is currently in early access and may contain bugs or unfinished features. Feel free to explore and report any issues you find. Thanks for your understanding! -vs"
-      />
-
-      <AtomicPlayer
-        playerRef={playerRef}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-        volume={volume}
-        setVolume={setVolume}
       />
 
       <PageTransitionWrapper isBlurred={isInitialBlur}>

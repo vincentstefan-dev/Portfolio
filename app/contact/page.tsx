@@ -5,10 +5,8 @@ import Link from "next/link";
 import { House } from "lucide-react";
 
 import ThemedBackground from "../components/template/theme/ThemedBackground";
-import AtomicPlayer from "@/app/components/media/atomicplayer";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
 
-import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 
 import { contactRc as rc } from "./contactResponsiveConfig";
@@ -46,17 +44,6 @@ const CONTACT_CARTRIDGES = [
 
 export default function ContactPage() {
   const touchStartX = useRef(0);
-
-  const {
-    playerRef,
-    isPlaying,
-    setIsPlaying,
-    isMuted,
-    setIsMuted,
-    volume,
-    setVolume,
-    handlePlayerReady,
-  } = useAtomicPlayerControls();
 
   const isInitialBlur = usePageTransition();
   const [activeIndex, setActiveIndex] = useState(1);
@@ -115,17 +102,7 @@ export default function ContactPage() {
 
   return (
     <main className={rc.main}>
-      <ThemedBackground onReady={handlePlayerReady} />
-
-      <AtomicPlayer
-        playerRef={playerRef}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-        volume={volume}
-        setVolume={setVolume}
-      />
+      <ThemedBackground />
 
       <div className={rc.backButtonWrap}>
         <Link href="/" aria-label="Return home" className={rc.backButton}>

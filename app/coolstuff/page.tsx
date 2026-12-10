@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Space_Mono } from "next/font/google";
 import { House } from "lucide-react";
 
-import AtomicPlayer from "@/app/components/media/atomicplayer";
 import SiteSignature from "@/app/components/hero/SiteSignature";
 
 import Introduction from "@/app/components/sections/Apps/Introduction";
@@ -12,7 +11,6 @@ import LabIntroSection from "@/app/components/sections/Apps/LabIntroSection";
 import LabProjectsSection from "@/app/components/sections/Apps/LabProjectsSection";
 
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
-import { useAtomicPlayerControls } from "@/app/components/template/layout/useAtomicPlayerControls";
 import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 
@@ -24,34 +22,13 @@ const spaceMono = Space_Mono({
 });
 
 export default function CleanPage() {
-  const {
-    playerRef,
-    isPlaying,
-    setIsPlaying,
-    isMuted,
-    setIsMuted,
-    volume,
-    setVolume,
-    handlePlayerReady,
-  } = useAtomicPlayerControls();
-
   const isInitialBlur = usePageTransition();
 
   return (
     <main
       className={`${rc.main} !relative !h-auto !min-h-screen !overflow-x-hidden !overflow-y-visible`}
     >
-      <ThemedBackground onReady={handlePlayerReady} />
-
-      <AtomicPlayer
-        playerRef={playerRef}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-        volume={volume}
-        setVolume={setVolume}
-      />
+      <ThemedBackground />
 
 {/* ========================================
     FIXED BACK BUTTON

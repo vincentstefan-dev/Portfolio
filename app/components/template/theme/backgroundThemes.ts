@@ -430,10 +430,6 @@ export const basicTheme = backgroundThemes.find(
   (theme) => theme.name === "indigo-blue-gameboy"
 ) ?? backgroundThemes[0];
 
-export const basicVideos = ["z6_Qju7FJEA"];
-
-export const randomVideos = ["z6_Qju7FJEA"];
-
 export function pickRandom<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }

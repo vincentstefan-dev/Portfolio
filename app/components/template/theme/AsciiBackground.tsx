@@ -1,0 +1,140 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { sceneRenderers, type Sample } from "./asciiScenes";
+import { useAsciiSettings } from "./AsciiProvider";
+import { defaultAsciiSettings, getAsciiColors } from "./asciiSettings";
+
+const glyphs = " .,:;-~=+*ox%#@";
+const frameInterval = 1000 / 15;
+
+export default function AsciiBackground() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const artRef = useRef<HTMLPreElement>(null);
+  const { settings } = useAsciiSettings();
+  const scene = settings?.scene;
+  const [outer, highlight, trail] = getAsciiColors(settings ?? defaultAsciiSettings);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const art = artRef.current;
+    if (!stage || !art || !scene) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const renderScene = sceneRenderers[scene];
+    let time = scene === "comet" ? 5.2 : 2;
+    let timer: number | undefined;
+    let columns = 0;
+    let rows = 0;
+    let samples: Sample[] = [];
+
+    function draw() {
+      if (!art) return;
+      const frame = {
+        t: time,
+        moon: .27 * Math.sin(time * .22),
+        lens: .27 * Math.sin(time * .32),
+        shell: .45 + .26 * (.5 - .5 * Math.cos(time * .44)),
+        streaks: scene === "meteors" ? Array.from({ length: 5 }, (_, i) => {
+          const phase = (time * (.12 + i * .017) + i * .237) % 1;
+          return {
+            x: -1.78 + phase * 3.75 + i * .13,
+            y: -1.12 + phase * 2.10 + (i % 3 - 1) * .44,
+            fade: Math.min(1, phase * 14, (1 - phase) * 11),
+          };
+        }) : [],
+      };
+      const lines: string[] = [];
+      for (let row = 0; row < rows; row++) {
+        let line = "";
+        for (let col = 0; col < columns; col++) {
+          const sample = samples[row * columns + col];
+          const value = renderScene(sample, frame);
+          const shadow = typeof value !== "number" && value.shadow;
+          const star = !shadow && sample.seed > .992 ? .11 + .16 * (sample.seed - .992) / .008 : 0;
+          const light = (typeof value === "number" ? value : value.light) + star;
+          const index = Math.floor(light * 11 + (sample.seed - .5) * 1.15);
+          line += glyphs[Math.min(glyphs.length - 1, Math.max(0, index))];
+        }
+        lines.push(line);
+      }
+      art.textContent = lines.join("\n");
+    }
+
+    function layout() {
+      if (!stage || !art) return;
+      const { clientWidth: width, clientHeight: height } = stage;
+      if (!width || !height) return;
+
+      // Cap the number of characters while filling both small and large screens.
+      const fontSize = Math.max(10, width / 100, height / 68);
+      art.style.fontSize = `${fontSize}px`;
+      art.style.lineHeight = `${fontSize}px`;
+      const probe = document.createElement("span");
+      probe.style.position = "absolute";
+      probe.style.visibility = "hidden";
+      probe.textContent = "MMMMMMMMMM";
+      art.append(probe);
+      const cellWidth = probe.getBoundingClientRect().width / 10;
+      probe.remove();
+      if (!cellWidth) return;
+
+      columns = Math.floor(width / cellWidth);
+      rows = Math.floor(height / fontSize);
+      const scale = Math.min(width * .36, height * .42);
+      samples = [];
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < columns; col++) {
+          const x = ((col + .5 - columns / 2) * cellWidth) / scale;
+          const y = ((row + .5 - rows * .56) * fontSize) / scale;
+          const seed = ((col * 73856093 ^ row * 19349663) >>> 0) % 997 / 997;
+          samples.push({ x, y, radius: Math.hypot(x, y), angle: Math.atan2(y, x), seed });
+        }
+      }
+      draw();
+    }
+
+    function syncPlayback() {
+      window.clearInterval(timer);
+      if (!reducedMotion.matches && !document.hidden) {
+        timer = window.setInterval(() => {
+          time += frameInterval / 1000;
+          draw();
+        }, frameInterval);
+      }
+    }
+
+    const observer = new ResizeObserver(layout);
+    observer.observe(stage);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    layout();
+    syncPlayback();
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      window.clearInterval(timer);
+    };
+  }, [scene]);
+
+  return (
+    <div
+      ref={stageRef}
+      aria-hidden="true"
+      data-ascii-scene={scene}
+      data-ascii-palette={settings?.palette}
+      className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden"
+    >
+      <pre
+        ref={artRef}
+        className="m-0 whitespace-pre bg-clip-text font-mono text-transparent opacity-75"
+        style={{
+          backgroundImage: `linear-gradient(167deg, ${outer} 4%, ${highlight} 53%, ${trail} 93%)`,
+          filter: `drop-shadow(0 0 3px ${trail}80)`,
+          fontVariantLigatures: "none",
+        }}
+      />
+    </div>
+  );
+}
