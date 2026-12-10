@@ -16,15 +16,6 @@ export const portfolioHeroStyles = {
      BACKGROUND
   ======================================== */
 
-  background:
-    "pointer-events-none absolute inset-0",
-
-  grid:
-    "absolute inset-0 bg-[linear-gradient(rgba(38,136,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(164,92,255,0.045)_1px,transparent_1px)] bg-[size:44px_44px] opacity-[0.16]",
-
-  glowDot:
-    "absolute h-3 w-3 rounded-full bg-gradient-to-br from-[#FF9F1C] via-[#FF2A8A] to-[#2688FF] shadow-[0_0_10px_rgba(255,42,138,0.9),0_0_32px_rgba(164,92,255,0.65),0_0_65px_rgba(38,136,255,0.45)]",
-
   /* ========================================
      LOGO
   ======================================== */

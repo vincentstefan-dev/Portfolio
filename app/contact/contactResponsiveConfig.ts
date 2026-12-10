@@ -9,16 +9,7 @@ export const contactRc = {
   backIcon:
     "h-5 w-5 text-white transition-transform duration-100 group-hover:scale-110",
 
-  blueGlowWrap: "pointer-events-none absolute inset-0 z-[1]",
-  blueGlow:
-    "absolute left-1/2 top-[48%] h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/20 blur-[180px]",
-
   starsWrap: "pointer-events-none absolute inset-0 z-[2] overflow-hidden",
-  noise:
-    "noise pointer-events-none fixed inset-0 z-[3] opacity-25 mix-blend-overlay",
-  colorWash:
-    "pointer-events-none absolute inset-0 z-[4] bg-blue-900/10 mix-blend-color",
-
   section:
     "relative flex min-h-svh flex-col items-center justify-center px-[clamp(1rem,4vw,1.5rem)] pt-8 pb-20 md:py-10",
 
@@ -39,7 +30,7 @@ export const contactRc = {
 
   cartridgeBody: "relative w-[min(90vw,390px)] md:w-[min(62vw,500px)]",
   cartridgeImage:
-    "block w-full select-none object-contain filter drop-shadow-[0_30px_50px_rgba(0,0,0,0.65)] drop-shadow-[0_0_45px_rgba(120,180,255,0.25)]",
+    "block w-full select-none object-contain filter drop-shadow-[0_30px_50px_rgba(0,0,0,0.65)]",
 
   icon:
     "pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 z-20 flex h-14 w-14 items-center justify-center rounded-full border bg-black/20 text-2xl backdrop-blur-md md:top-[12%] md:h-20 md:w-20 md:text-4xl",

@@ -2,7 +2,7 @@
 
 import { Rocket, type LucideIcon } from "lucide-react";
 import DiscountEgg from "@/app/components/Discounts/DiscountEggSection";
-import { processRc as rc } from "./aboutMeResponsiveConfig";
+import { processRc as rc } from "./config/processConfig";
 
 type ProcessColor = "blue" | "violet" | "cyan";
 
@@ -100,8 +100,6 @@ function ProcessIcon({
 export default function ProcessSection() {
   return (
     <section className={rc.section}>
-      <div className={rc.background.mainGlow} />
-      <div className={rc.background.sideGlow} />
       <div className={rc.background.grid} />
 
       <DiscountEgg className={rc.discount.desktop} />

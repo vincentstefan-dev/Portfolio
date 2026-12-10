@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { House } from "lucide-react";
 
-import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 import AtomicPlayer from "@/app/components/media/atomicplayer";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
@@ -20,8 +19,6 @@ import ProjectsSection from "@/app/components/sections/about-me/ProjectsSection"
 import GoodbyeSection from "@/app/components/sections/about-me/GoodbyeSection";
 
 export default function CleanPage() {
-  const { siteMode } = useThemeMode();
-
   const {
     playerRef,
     isPlaying,
@@ -62,7 +59,7 @@ export default function CleanPage() {
       <div className="fixed bottom-6 right-6 z-50">
         <Link
           href="/"
-          aria-label="Return to portfolio"
+          aria-label="Return to home"
           className="group flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition hover:bg-white/50"
         >
           <House

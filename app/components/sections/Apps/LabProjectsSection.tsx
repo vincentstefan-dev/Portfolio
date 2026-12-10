@@ -345,7 +345,6 @@ function ProjectCard({
   } else if (item.icon && item.gif) {
     projectVisual = (
       <ThemedNavIcon
-        label={item.label}
         icon={item.icon}
         gif={item.gif}
         glow={glow}
@@ -508,20 +507,6 @@ export default function LabProjectsSection() {
       >
         BUILDS
       </div>
-
-      <div
-        className={classNames(
-          rc.labProjects.background.ambientOne,
-        )}
-        aria-hidden="true"
-      />
-
-      <div
-        className={classNames(
-          rc.labProjects.background.ambientTwo,
-        )}
-        aria-hidden="true"
-      />
 
       {/* =====================================
           DECORATIVE FLOATING PNG ASSETS

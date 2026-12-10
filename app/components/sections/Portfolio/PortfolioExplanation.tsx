@@ -461,10 +461,6 @@ export default function PortfolioExplanation() {
           <div
             className={rc.listWrap}
           >
-            <div
-              className={rc.listGlow}
-            />
-
             <ul className={rc.list}>
               <li
                 className={

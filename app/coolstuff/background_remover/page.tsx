@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { House, Upload, Trash2, Scissors, FileImage } from "lucide-react";
-import UpdatePopup from "@/app/components/ui/UpdatePopup";
 
 export default function RemoveBgPage() {
   const [files, setFiles] = useState<File[]>([]);

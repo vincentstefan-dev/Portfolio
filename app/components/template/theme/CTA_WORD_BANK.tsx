@@ -1,6 +1,6 @@
 // app/data/ctaWords.ts
 
-export const CTA_BANKS = {
+const CTA_BANKS = {
   clean: [
     "Explore", "Begin", "Enter", "Continue", "Start here",
     "Discover", "Open", "Proceed", "View", "Access",
@@ -113,7 +113,7 @@ export const CTA_BANKS = {
   ],
 };
 
-export type CtaBankKey = keyof typeof CTA_BANKS;
+type CtaBankKey = keyof typeof CTA_BANKS;
 
 export type CTAResult = {
   value: string;
@@ -162,6 +162,3 @@ export function getCTA(): CTAResult {
     type: bank === "images" ? "image" : "text",
   };
 }
-
-// default export (optional legacy use)
-export const CTA_WORD_BANK = CTA_BANKS.system;

@@ -74,41 +74,7 @@
   transform-origin: center;
   text-shadow:
     0.012em 0.012em 0 rgba(0, 0, 0, 0.14),
-    0.025em 0.025em 0 rgba(0, 0, 0, 0.1),
-    0 0 0.1em rgba(70, 160, 255, 0.22);
-  filter: saturate(1.08);
-}
-
-.lab-tile-letter::before {
-  position: absolute;
-  inset: 4% 5% 2%;
-  content: "";
-  opacity: 0.38;
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      rgba(4, 28, 78, 0.3) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(4, 28, 78, 0.3) 1px,
-      transparent 1px
-    );
-  background-size: 0.11em 0.11em;
-  mask-image: linear-gradient(#000, #000);
-  mix-blend-mode: multiply;
-}
-
-.lab-tile-letter::after {
-  position: absolute;
-  inset: 1%;
-  z-index: -1;
-  content: "";
-  border-radius: 8%;
-  opacity: 0.3;
-  background: var(--tile-color);
-  filter: blur(0.06em);
+    0.025em 0.025em 0 rgba(0, 0, 0, 0.1);
 }
 
 /* ========================================

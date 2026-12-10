@@ -147,7 +147,7 @@ export const portfolioLogoStyles = {
     "relative flex h-[15rem] w-full max-w-[21rem] shrink-0 items-center justify-center overflow-visible sm:h-[22rem] sm:max-w-[32rem] lg:h-[34rem] lg:max-w-[48rem]",
 
   logoImage:
-    "block h-full w-full object-contain drop-shadow-[0_0_32px_rgba(164,92,255,0.45)] lg:drop-shadow-[0_0_42px_rgba(255,42,138,0.35)]",
+    "block h-full w-full object-contain",
 
   /* ========================================
      WORDMARK
@@ -159,5 +159,5 @@ export const portfolioLogoStyles = {
     "mt-0 flex h-[7rem] w-full max-w-[23rem] shrink-0 items-center justify-center overflow-visible sm:h-[10rem] sm:max-w-[36rem] lg:mt-2 lg:h-[20rem] lg:max-w-[72rem]",
 
   wordmarkImage:
-    "block h-full w-full scale-100 object-contain drop-shadow-[0_0_28px_rgba(38,136,255,0.4)] sm:scale-110 lg:scale-125 lg:drop-shadow-[0_0_42px_rgba(164,92,255,0.5)]",
+    "block h-full w-full scale-100 object-contain sm:scale-110 lg:scale-125",
 } as const;

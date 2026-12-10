@@ -1,206 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Code2, Rocket, UserRound } from "lucide-react";
 import OnlineFlowerFab from "@/app/components/ui/OnlineFlowerFab";
-import { aboutMeRc as rc } from "./aboutMeResponsiveConfig";
-
-type OrbitItem = {
-  label: string;
-  img: string;
-};
-
-type Particle = OrbitItem & {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-};
-
-function FloatingIconField({
-  items,
-  className,
-  seedOffset = 0,
-}: {
-  items: OrbitItem[];
-  className?: string;
-  seedOffset?: number;
-}) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  const dragRef = useRef<{
-    label: string;
-    offsetX: number;
-    offsetY: number;
-  } | null>(null);
-
-  const [particles, setParticles] = useState<Particle[]>(
-    items.map((item, index) => ({
-      ...item,
-      x: 40 + ((index * 86 + seedOffset) % 360),
-      y: 28 + ((index * 64 + seedOffset) % 210),
-      vx: (index % 2 === 0 ? 1 : -1) * (0.28 + (index % 3) * 0.08),
-      vy: (index % 3 === 0 ? 1 : -1) * (0.22 + (index % 4) * 0.06),
-      size: index % 3 === 0 ? 58 : 50,
-    }))
-  );
-
-  useEffect(() => {
-    let frameId: number;
-
-    const animate = () => {
-      const container = containerRef.current;
-
-      if (!container) {
-        frameId = requestAnimationFrame(animate);
-        return;
-      }
-
-      const width = container.offsetWidth;
-      const height = container.offsetHeight;
-
-      setParticles((current) =>
-        current.map((p) => {
-          if (dragRef.current?.label === p.label) return p;
-
-          const labelHeight = 18;
-          const fullHeight = p.size + labelHeight;
-
-          let nextX = p.x + p.vx;
-          let nextY = p.y + p.vy;
-          let nextVx = p.vx;
-          let nextVy = p.vy;
-
-          if (nextX <= 0 || nextX + p.size >= width) {
-            nextVx *= -1;
-            nextX = Math.max(0, Math.min(nextX, width - p.size));
-          }
-
-          if (nextY <= 0 || nextY + fullHeight >= height) {
-            nextVy *= -1;
-            nextY = Math.max(0, Math.min(nextY, height - fullHeight));
-          }
-
-          return {
-            ...p,
-            x: nextX,
-            y: nextY,
-            vx: nextVx,
-            vy: nextVy,
-          };
-        })
-      );
-
-      frameId = requestAnimationFrame(animate);
-    };
-
-    frameId = requestAnimationFrame(animate);
-
-    return () => cancelAnimationFrame(frameId);
-  }, []);
-
-  const handlePointerDown = (
-    e: React.PointerEvent<HTMLDivElement>,
-    item: Particle
-  ) => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const rect = container.getBoundingClientRect();
-
-    dragRef.current = {
-      label: item.label,
-      offsetX: e.clientX - rect.left - item.x,
-      offsetY: e.clientY - rect.top - item.y,
-    };
-
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    const container = containerRef.current;
-
-    if (!drag || !container) return;
-
-    const rect = container.getBoundingClientRect();
-
-    setParticles((current) =>
-      current.map((p) => {
-        if (p.label !== drag.label) return p;
-
-        const labelHeight = 18;
-        const fullHeight = p.size + labelHeight;
-
-        const nextX = e.clientX - rect.left - drag.offsetX;
-        const nextY = e.clientY - rect.top - drag.offsetY;
-
-        return {
-          ...p,
-          x: Math.max(0, Math.min(nextX, rect.width - p.size)),
-          y: Math.max(0, Math.min(nextY, rect.height - fullHeight)),
-        };
-      })
-    );
-  };
-
-  const handlePointerUp = () => {
-    dragRef.current = null;
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      className={`${rc.floatingFields.base} ${className ?? ""}`}
-    >
-      {particles.map((item) => (
-        <div
-          key={item.label}
-          onPointerDown={(e) => handlePointerDown(e, item)}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          className="pointer-events-auto absolute flex cursor-grab touch-none select-none flex-col items-center gap-1 active:cursor-grabbing"
-          style={{
-            width: item.size,
-            transform: `translate3d(${item.x}px, ${item.y}px, 0)`,
-          }}
-        >
-          <div
-            className="relative rounded-xl border border-white/15 bg-white/10 p-2 shadow-[0_0_22px_rgba(96,165,250,0.25)] backdrop-blur-md transition hover:scale-110"
-            style={{
-              width: item.size,
-              height: item.size,
-            }}
-          >
-            <Image
-              src={item.img}
-              alt={item.label}
-              width={item.size}
-              height={item.size}
-              draggable={false}
-              className="pointer-events-none h-full w-full object-contain"
-            />
-          </div>
-
-          <span className="pointer-events-none whitespace-nowrap text-center text-[9px] uppercase tracking-[0.1em] text-white/50">
-            {item.label}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
+import { aboutMeRc as rc } from "./config/aboutMeConfig";
 
 export default function AboutSection() {
   return (
     <section className={rc.section}>
       <div className={rc.background.wrapper}>
         <div className={rc.background.grid} />
-        <div className={rc.background.glow} />
       </div>
 
       <div className={rc.rail.wrapper}>
@@ -237,8 +47,6 @@ export default function AboutSection() {
 
       <div className={rc.profile.desktopWrapper}>
         <div className={rc.profile.desktopInner}>
-          <div className={rc.profile.desktopGlow} />
-
           <Image
             src="/aboutme/about-profile.webp"
             alt="Vincent profile"

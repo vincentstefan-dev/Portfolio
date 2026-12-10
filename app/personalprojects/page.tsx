@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { House, LoaderPinwheel, FileScan, Eye } from "lucide-react";
+import { House, Eye } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -85,7 +85,6 @@ export default function PersonalProjectsPage() {
               {menuItems.map((item) => (
                 <Link key={item.href} href={item.href} className={rc.link}>
                   <ThemedNavIcon
-                    label={item.label}
                     icon={item.icon}
                     gif={item.gif}
                     glow={glow}

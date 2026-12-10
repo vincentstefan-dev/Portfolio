@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Download,
@@ -199,19 +199,6 @@ export default function PixelLabV2() {
       img.onload = null;
     };
   }, [imageUrl]);
-
-  const controlSummary = useMemo(() => {
-    return [
-      `${pixelSize}px blocks`,
-      `${posterizeLevels} levels`,
-      thresholdMode ? `threshold ${thresholdValue}` : null,
-      monochromeTint ? `tint` : null,
-      ditherMode ? `dither` : null,
-      edgeBoost > 0 ? `edge +${edgeBoost}` : null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  }, [pixelSize, posterizeLevels, thresholdMode, thresholdValue, monochromeTint, ditherMode, edgeBoost]);
 
   useEffect(() => {
     if (!imageElement || !processedCanvasRef.current || !originalCanvasRef.current) return;

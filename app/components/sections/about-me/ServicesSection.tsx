@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { servicesRc as rc } from "./aboutMeResponsiveConfig";
+import { servicesRc as rc } from "./config/servicesConfig";
 
 const serviceCards = [
   {
@@ -72,7 +72,6 @@ type ServiceCardItem = (typeof serviceCards)[number];
 export default function ServicesSection() {
   return (
     <section className={rc.section}>
-      <div className={rc.background.glow} />
       <div className={rc.background.grid} />
 
       <div className={rc.shell}>

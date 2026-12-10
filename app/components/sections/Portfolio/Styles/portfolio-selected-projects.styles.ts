@@ -19,9 +19,6 @@ export const portfolioSelectedProjectsStyles = {
      BACKGROUND
   ======================================== */
 
-  glow:
-    "absolute left-1/2 top-[35%] h-[420px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A45CFF]/8 blur-[60px] lg:top-[46%] lg:h-[560px] lg:w-[780px] lg:blur-[75px]",
-
   starOne:
     "absolute left-[15%] top-[42%] h-1 w-1 rounded-full bg-[#FF9F1C] shadow-[0_0_10px_rgba(255,159,28,0.75)]",
 

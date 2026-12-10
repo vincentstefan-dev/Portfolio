@@ -12,7 +12,7 @@ import {
   Sparkles,
   Plus,
 } from "lucide-react";
-import { goodbyeRc as rc } from "./aboutMeResponsiveConfig";
+import { goodbyeRc as rc } from "./config/goodbyeConfig";
 
 type FireworkSpark = {
   id: number;

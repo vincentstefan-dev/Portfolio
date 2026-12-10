@@ -99,9 +99,6 @@ export const portfolioExplanationStyles = {
   listWrap:
     "relative mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end",
 
-  listGlow:
-    "pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A45CFF]/10 blur-[70px]",
-
   list:
     "relative z-10 space-y-5",
 

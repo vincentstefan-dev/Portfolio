@@ -50,7 +50,6 @@ export default function NavGrid({ items, glow, onOpenTheme }: NavGridProps) {
             className="group flex h-[82px] w-[90px] flex-col items-center justify-start text-center transition duration-300 hover:-translate-y-1 focus:outline-none"
           >
             <ThemedNavIcon
-              label={item.label}
               icon={item.icon}
               img={item.img}
               gif={item.gif}

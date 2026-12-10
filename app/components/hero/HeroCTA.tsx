@@ -32,7 +32,8 @@ export default function HeroCTA({ fontClass }: HeroCTAProps) {
           {cta.type === "image" ? (
             <img
               src={cta.value}
-              alt="cta"
+              alt=""
+              aria-hidden="true"
               className="h-25 w-25 object-contain opacity-80 pixelated md:h-25"
             />
           ) : (

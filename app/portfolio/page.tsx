@@ -11,14 +11,14 @@ import PortfolioLogoSection from "@/app/components/sections/Portfolio/PortfolioL
 import PortfolioSelectedProjectsSection from "@/app/components/sections/Portfolio/PortfolioSelectedProjectsSection";
 import PortfolioProjectsSection from "@/app/components/sections/Portfolio/PortfolioProjectsSection";
 
-import { portfolioRc as rc } from "@/app/components/sections/Portfolio/portfolioResponsiveConfig";
+import { portfolioPageStyles as rc } from "@/app/components/sections/Portfolio/Styles/portfolio-page.styles";
 
 export default function PortfolioPage() {
   return (
-    <main className={rc.page.main}>
+    <main className={rc.main}>
       <ThemedBackground />
 
-      <div className={rc.page.content}>
+      <div className={rc.content}>
         {/* ========================================
             PORTFOLIO HERO
         ======================================== */}

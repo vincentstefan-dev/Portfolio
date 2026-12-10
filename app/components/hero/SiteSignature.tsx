@@ -10,7 +10,8 @@ export default function SiteSignature({ fontClass }: SiteSignatureProps) {
       <div className="flex items-center gap-2">
         <img
           src="/Gifs/mystar.gif"
-          alt="Vincent Lambour logo"
+          alt=""
+          aria-hidden="true"
           className="h-5 w-5 object-contain opacity-90"
         />
 

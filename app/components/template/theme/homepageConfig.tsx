@@ -1,7 +1,7 @@
 import type React from "react";
 import { House, AtSign, BookImage, Bug, Dna, Cpu } from "lucide-react";
 
-export type NavIcon = React.ComponentType<{
+type NavIcon = React.ComponentType<{
   className?: string;
   strokeWidth?: number;
 }>;
@@ -29,7 +29,7 @@ export const menuItems: MenuItem[] = [
   { label: "Contact me", icon: AtSign, href: "/contact", gif: "/Gifs/at.gif" },
 ];
 
-export const glowStyles: GlowStyle[] = [
+const glowStyles: GlowStyle[] = [
   {
     text: "group-hover:text-[#93c5fd]",
     shadow: "group-hover:drop-shadow-[0_0_12px_#3b82f6]",

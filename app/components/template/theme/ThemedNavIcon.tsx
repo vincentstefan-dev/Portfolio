@@ -10,7 +10,6 @@ type GlowStyle = {
 };
 
 type ThemedNavIconProps = {
-  label: string;
   icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   img?: string;
   gif: string;
@@ -18,7 +17,6 @@ type ThemedNavIconProps = {
 };
 
 export default function ThemedNavIcon({
-  label,
   icon: Icon,
   img,
   gif,
@@ -52,8 +50,8 @@ export default function ThemedNavIcon({
       {isRandomMode && (
         <img
           src={gif}
-          alt={label}
-          className="h-12 w-12 object-contain transition duration-300 group-hover:scale-[4]"
+          alt=""
+          className="h-12 w-12 object-contain transition-transform duration-200 group-hover:scale-[4]"
         />
       )}
 
@@ -63,15 +61,17 @@ export default function ThemedNavIcon({
           <div className="relative flex h-[12.5rem] w-[12.5rem] items-center justify-center">
             <img
               src={img}
-              alt={label}
-              className="h-[12.5rem] w-[12.5rem] object-contain transition duration-300 group-hover:scale-200 group-hover:-translate-y-1"
+              alt=""
+              className="h-[12.5rem] w-[12.5rem] object-contain transition-transform duration-200 group-hover:scale-200 group-hover:-translate-y-1"
             />
           </div>
 
           {/* glow layer */}
-          <div
-            className={`absolute inset-0 rounded-full bg-white/0 blur-xl transition duration-300 ${glow.bg}`}
-          />
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div
+              className={`h-full w-full rounded-full bg-white/0 blur-xl ${glow.bg}`}
+            />
+          </div>
         </>
       )}
 
@@ -84,9 +84,11 @@ export default function ThemedNavIcon({
           />
 
           {/* glow layer */}
-          <div
-            className={`absolute inset-0 rounded-full bg-white/0 blur-xl transition duration-300 ${glow.bg}`}
-          />
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div
+              className={`h-full w-full rounded-full bg-white/0 blur-xl ${glow.bg}`}
+            />
+          </div>
         </>
       )}
     </div>

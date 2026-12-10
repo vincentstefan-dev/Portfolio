@@ -25,7 +25,7 @@ export default function HeroLogo({ logo }: HeroLogoProps) {
       >
         <img
           src={logo.src}
-          alt={logo.alt ?? "logo"}
+          alt="Koyote"
           className={logo.className ?? ""}
           style={{
             filter: logo.glow,

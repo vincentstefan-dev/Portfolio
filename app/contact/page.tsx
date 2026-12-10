@@ -65,11 +65,53 @@ export default function ContactPage() {
     "idle" | "sending" | "sent" | "error"
   >("idle");
 
+  const [errorMsg, setErrorMsg] = useState("");
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    website: "", // honeypot: must stay empty
   });
+
+  const submitInquiry = async () => {
+    if (sendStatus === "sending") return;
+
+    if (!formData.email.trim() || !formData.message.trim()) {
+      setErrorMsg("Add your email and a message.");
+      setSendStatus("error");
+      return;
+    }
+
+    try {
+      setSendStatus("sending");
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, type: "inquiry" }),
+      });
+
+      if (res.ok) {
+        setSendStatus("sent");
+        setFormData({ name: "", email: "", message: "", website: "" });
+        return;
+      }
+
+      setErrorMsg(
+        res.status === 429
+          ? "Too many messages. Please try again in a few minutes."
+          : res.status === 400
+            ? "Please check your email address and message."
+            : "Could not send. Try again or use WhatsApp."
+      );
+      setSendStatus("error");
+    } catch (err) {
+      console.error(err);
+      setErrorMsg("Network error. Please try again.");
+      setSendStatus("error");
+    }
+  };
 
   return (
     <main className={rc.main}>
@@ -91,18 +133,11 @@ export default function ContactPage() {
         </Link>
       </div>
 
-      <div className={rc.blueGlowWrap}>
-        <div className={rc.blueGlow} />
-      </div>
-
       <div className={rc.starsWrap}>
         <div className="stars stars-far" />
         <div className="stars stars-mid" />
         <div className="stars stars-near" />
       </div>
-
-      <div className={rc.noise} />
-      <div className={rc.colorWash} />
 
       <PageTransitionWrapper isBlurred={isInitialBlur}>
         <section className={rc.section}>
@@ -214,11 +249,25 @@ export default function ContactPage() {
                       </h2>
 
                       {item.id === "inquiry" && isActive ? (
-                        <div
+                        <form
+                          id="inquiry-form"
                           className={rc.formStack}
                           onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => e.stopPropagation()}
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            void submitInquiry();
+                          }}
                         >
+                          <label htmlFor="contact-name" className="sr-only">
+                            Your name
+                          </label>
                           <input
+                            id="contact-name"
+                            name="name"
+                            autoComplete="name"
+                            maxLength={100}
                             value={formData.name}
                             onChange={(e) =>
                               setFormData((prev) => ({
@@ -230,7 +279,16 @@ export default function ContactPage() {
                             className={rc.input}
                           />
 
+                          <label htmlFor="contact-email" className="sr-only">
+                            Your email
+                          </label>
                           <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            required
+                            autoComplete="email"
+                            maxLength={254}
                             value={formData.email}
                             onChange={(e) =>
                               setFormData((prev) => ({
@@ -242,7 +300,14 @@ export default function ContactPage() {
                             className={rc.input}
                           />
 
+                          <label htmlFor="contact-message" className="sr-only">
+                            What are we building?
+                          </label>
                           <textarea
+                            id="contact-message"
+                            name="message"
+                            required
+                            maxLength={5000}
                             value={formData.message}
                             onChange={(e) =>
                               setFormData((prev) => ({
@@ -254,13 +319,35 @@ export default function ContactPage() {
                             rows={2}
                             className={rc.textarea}
                           />
-                        </div>
+
+                          {/* Honeypot: hidden from people, bots tend to fill it */}
+                          <div
+                            aria-hidden="true"
+                            className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                          >
+                            <label htmlFor="contact-website">Website</label>
+                            <input
+                              id="contact-website"
+                              name="website"
+                              tabIndex={-1}
+                              autoComplete="off"
+                              value={formData.website}
+                              onChange={(e) =>
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  website: e.target.value,
+                                }))
+                              }
+                            />
+                          </div>
+                        </form>
                       ) : (
                         <p className={rc.description}>{item.description}</p>
                       )}
 
                       <button
-                        type="button"
+                        type={isInquiryActive ? "submit" : "button"}
+                        form={isInquiryActive ? "inquiry-form" : undefined}
                         disabled={sendStatus === "sending"}
                         onClick={async (e) => {
                           e.stopPropagation();
@@ -284,44 +371,6 @@ export default function ContactPage() {
                               "https://api.whatsapp.com/send?phone=4915778786924";
                             return;
                           }
-
-                          if (item.id === "inquiry") {
-                            if (!formData.email || !formData.message) {
-                              setSendStatus("error");
-                              return;
-                            }
-
-                            try {
-                              setSendStatus("sending");
-
-                              const res = await fetch("/api/contact", {
-                                method: "POST",
-                                headers: {
-                                  "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify({
-                                  name: formData.name,
-                                  email: formData.email,
-                                  message: formData.message,
-                                  type: "inquiry",
-                                }),
-                              });
-
-                              if (res.ok) {
-                                setSendStatus("sent");
-                                setFormData({
-                                  name: "",
-                                  email: "",
-                                  message: "",
-                                });
-                              } else {
-                                setSendStatus("error");
-                              }
-                            } catch (err) {
-                              console.error(err);
-                              setSendStatus("error");
-                            }
-                          }
                         }}
                         className={`${rc.button} ${buttonSpectrum} ${
                           isInquiryActive ? rc.inquiryButton : rc.normalButton
@@ -340,10 +389,10 @@ export default function ContactPage() {
                       </button>
 
                       {item.id === "inquiry" && sendStatus !== "idle" && (
-                        <p className={rc.status}>
+                        <p className={rc.status} role="status" aria-live="polite">
                           {sendStatus === "sending" && "Sending signal..."}
                           {sendStatus === "sent" && "Signal sent."}
-                          {sendStatus === "error" && "Add email + message."}
+                          {sendStatus === "error" && errorMsg}
                         </p>
                       )}
                     </div>

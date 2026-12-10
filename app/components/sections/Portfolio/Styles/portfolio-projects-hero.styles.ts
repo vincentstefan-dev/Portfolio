@@ -44,9 +44,6 @@ export const portfolioProjectsHeroStyles = {
      DECORATIVE WEBP LAYER
   ======================================== */
 
-  decorationsLayer:
-    "pointer-events-none absolute inset-0 z-[8] hidden overflow-hidden md:block",
-
   /* ========================================
      CENTER AREA
   ======================================== */
