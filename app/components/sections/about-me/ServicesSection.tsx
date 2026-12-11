@@ -1,75 +1,85 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { Bungee } from "next/font/google";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { servicesRc as rc } from "./config/servicesConfig";
+
+import mishi from "./mishi.module.css";
+import { mishiFrames, mishiRows } from "./mishiFrames";
+
+const ServiceCardPack = dynamic(() => import("./ServiceCardPack"), {
+  ssr: false,
+  loading: () => <p role="status" className="p-3 text-sm text-cyan-200">Loading the service pack…</p>,
+});
+
+const bungee = Bungee({ subsets: ["latin"], weight: "400" });
 
 const serviceCards = [
   {
     id: "build",
+    color: "#2688FF",
     n: "01",
     title: "BUILD",
     text: "Websites, interfaces and systems that are fast, scalable and built with purpose.",
   },
   {
     id: "design",
+    color: "#FF2A8A",
     n: "02",
     title: "DESIGN",
     text: "Visual systems, UI design and brand marketing that communicate clearly.",
   },
   {
     id: "strategy",
+    color: "#FFD22E",
     n: "03",
     title: "STRATEGY",
     text: "Positioning, structure and systems thinking that move ideas forward.",
   },
   {
     id: "brandLogic",
+    color: "#FF9F1C",
     n: "04",
     title: "BRAND LOGIC",
     text: "Brand systems, positioning and structure that give ideas clarity and consistency.",
   },
   {
     id: "experiment",
+    color: "#39D2E6",
     n: "05",
     title: "EXPERIMENT",
     text: "Creative prototypes, testing and iteration that turn rough ideas into usable direction.",
   },
+  {
+    id: "data",
+    color: "#A78BFA",
+    n: "06",
+    title: "DATA",
+    text: "Statistical analysis and data visualization that turn raw information into clear insights.",
+  },
 ] as const;
 
-const sidePanels = [
-  {
-    title: "CURRENT WORKSTREAMS 🍃",
-    items: [
-      "BUILD        → Interface design and web builds",
-      "DESIGN       → Brand logic and identity",
-      "STRATEGY     → Structured Game Theory",
-      "BRAND LOGIC  → Brand logic and identity",
-      "EXPERIMENTS  → Experimental digital prototypes",
-    ],
-  },
-  {
-    title: "BEST FIT FOR PROJECTS 🌳:",
-    items: [
-      "> Small brands and startups",
-      "> Founders and solo builders",
-      "> Creative projects",
-      "> Digital products",
-    ],
-  },
-  {
-    title: "WORKING PRINCIPLES 🫸",
-    items: [
-      "◎ CLARITY — make ideas legible",
-      "▣ SYSTEMS — structure before scale",
-      "ϟ IMPACT — build what is useful",
-      "☻ CURIOSITY — test what feels alive",
-    ],
-  },
-];
+const desktopQuery = "(min-width: 64rem)";
 
-type ServiceCardItem = (typeof serviceCards)[number];
+function subscribeToDesktopLayout(onChange: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getDesktopLayout() {
+  return window.matchMedia(desktopQuery).matches;
+}
+
+function getServerLayout() {
+  return null;
+}
 
 export default function ServicesSection() {
+  const desktop = useSyncExternalStore(subscribeToDesktopLayout, getDesktopLayout, getServerLayout);
+  const pack = <ServiceCardPack services={serviceCards} headingClass={bungee.className} />;
   return (
     <section className={rc.section}>
       <div className={rc.background.grid} />
@@ -89,11 +99,7 @@ export default function ServicesSection() {
             </Link>
           </div>
 
-          <div className={rc.mobile.cardGrid}>
-            {serviceCards.map((item) => (
-              <MobileServiceCard key={item.n} item={item} />
-            ))}
-          </div>
+          {desktop === false && pack}
 
           <div className={rc.mobile.panel}>
             <div className={rc.mobile.aboutHeader}>
@@ -117,19 +123,10 @@ export default function ServicesSection() {
             </p>
 
             <div className={rc.mobile.mishiWrapper}>
-              <img
-                src="/Gifs/MISHI.gif"
-                alt="Creative work"
-                className={rc.mobile.mishiImage}
-              />
+              {desktop === false && <AsciiMishi />}
             </div>
           </div>
 
-          <div className={rc.mobile.sidePanelGrid}>
-            {sidePanels.map((panel) => (
-              <SidePanel key={panel.title} panel={panel} />
-            ))}
-          </div>
         </div>
 
         <div className={rc.desktop.wrapper}>
@@ -169,11 +166,7 @@ export default function ServicesSection() {
               </p>
 
               <div className={rc.desktop.mishiWrapper}>
-                <img
-                  src="/Gifs/MISHI.gif"
-                  alt="Creative work"
-                  className={rc.desktop.mishiImage}
-                />
+                {desktop === true && <AsciiMishi />}
               </div>
             </div>
           </aside>
@@ -183,92 +176,99 @@ export default function ServicesSection() {
 
             <div className={rc.desktop.mainContent}>
               <h1 className={rc.desktop.headline}>
-                A five-part system for shaping ideas into clear, functional, and
+                A six-part system for shaping ideas into clear, functional, and
                 ready to launch digital work.
               </h1>
             </div>
 
-            <div className={rc.desktop.cardStage}>
-              {serviceCards.map((item) => (
-                <DesktopServiceCard key={item.n} item={item} />
-              ))}
-            </div>
+            {desktop === true && pack}
           </main>
 
-          <aside className={rc.desktop.rightAside}>
-            {sidePanels.map((panel) => (
-              <SidePanel key={panel.title} panel={panel} desktop />
-            ))}
-          </aside>
         </div>
       </div>
     </section>
   );
 }
 
-function DesktopServiceCard({ item }: { item: ServiceCardItem }) {
+const mishiGreeting = `### # #   #    #   # ###  ### # # ### #
+ #  # ## ##    ## ##  #  #    # #  #  #
+ #    # # #    # # #  #   ##  ###  #  #
+ #    #   #    #   #  #     # # #  #
+###   #   #    #   # ### ###  # # ### #`;
+const mishiFirework = "\\  |  /\n . * .\n-- * --\n ' * '\n/  |  \\";
+
+function AsciiMishi() {
+  const [rainbow, setRainbow] = useState(false);
+  const stageRef = useRef<HTMLButtonElement>(null);
+  const frameRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const frame = frameRef.current;
+    if (!stage || !frame) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const frameDuration = 7_000 / mishiFrames.length;
+    let visible = false;
+    let index = 0;
+    let timer: number | undefined;
+
+    function updatePlayback() {
+      window.clearInterval(timer);
+      timer = undefined;
+      const active = visible && !document.hidden && !reducedMotion.matches;
+      if (stage) stage.dataset.playing = String(active);
+      if (!frame) return;
+      if (reducedMotion.matches) {
+        index = 0;
+        frame.textContent = mishiFrames[0];
+      }
+      if (!active) return;
+
+      const start = performance.now() - index * frameDuration;
+      timer = window.setInterval(() => {
+        index = Math.floor((performance.now() - start) / frameDuration) % mishiFrames.length;
+        frame.textContent = mishiFrames[index];
+      }, frameDuration);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(stage);
+    reducedMotion.addEventListener("change", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      reducedMotion.removeEventListener("change", updatePlayback);
+      document.removeEventListener("visibilitychange", updatePlayback);
+    };
+  }, []);
+
   return (
-    <div
-      className={`${rc.serviceCard.desktop} ${rc.cardPositions[item.id]}`}
+    <button
+      type="button"
+      className={mishi.stage}
+      ref={stageRef}
+      aria-label="Mishi the Siamese cat"
+      aria-pressed={rainbow}
+      onClick={() => setRainbow((active) => !active)}
     >
-      <CardCorners />
-
-      <p className={rc.serviceCard.number}>[{item.n}]</p>
-
-      <h3 className={rc.serviceCard.title}>{item.title}</h3>
-
-      <p className={rc.serviceCard.text}>{item.text}</p>
-    </div>
-  );
-}
-
-function MobileServiceCard({ item }: { item: ServiceCardItem }) {
-  return (
-    <div className={rc.serviceCard.mobile}>
-      <CardCorners />
-
-      <p className={rc.serviceCard.number}>[{item.n}]</p>
-
-      <h3 className={rc.serviceCard.title}>{item.title}</h3>
-
-      <p className={rc.serviceCard.text}>{item.text}</p>
-    </div>
-  );
-}
-
-function CardCorners() {
-  return (
-    <>
-      <span className={rc.corners.topLeft} />
-      <span className={rc.corners.topRight} />
-      <span className={rc.corners.bottomLeft} />
-      <span className={rc.corners.bottomRight} />
-    </>
-  );
-}
-
-type SidePanelProps = {
-  panel: {
-    title: string;
-    items: string[];
-  };
-  desktop?: boolean;
-};
-
-function SidePanel({ panel, desktop = false }: SidePanelProps) {
-  return (
-    <div
-      className={`${rc.sidePanel.base} ${
-        desktop ? rc.sidePanel.desktop : rc.sidePanel.mobile
-      }`}
-    >
-      <p className={rc.sidePanel.title}>{panel.title}</p>
-
-      <div className={rc.sidePanel.items}>
-        {panel.items.map((item) => (
-          <p key={item}>{item}</p>
-        ))}
-      </div>
-    </div>
+      <span className={mishi.viewport} style={{ "--mishi-rows": mishiRows } as CSSProperties}>
+        <span ref={frameRef} className={mishi.frame} aria-hidden="true">{mishiFrames[0]}</span>
+      </span>
+      <span className="sr-only" aria-live="polite">{rainbow ? "I'm Mishi!" : ""}</span>
+      <span className={mishi.greeting} aria-hidden="true">{mishiGreeting}</span>
+      {rainbow && (
+        <span className={mishi.fireworks} aria-hidden="true">
+          <span>{mishiFirework}</span>
+          <span>{mishiFirework}</span>
+          <span>{mishiFirework}</span>
+        </span>
+      )}
+    </button>
   );
 }

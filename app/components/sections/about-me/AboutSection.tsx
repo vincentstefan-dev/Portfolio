@@ -1,10 +1,16 @@
 "use client";
 
+import { Bungee } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Code2, Rocket, UserRound } from "lucide-react";
 import OnlineFlowerFab from "@/app/components/ui/OnlineFlowerFab";
 import { aboutMeRc as rc } from "./config/aboutMeConfig";
+
+const bungee = Bungee({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 export default function AboutSection() {
   return (
@@ -63,13 +69,17 @@ export default function AboutSection() {
         <div className={rc.layout.leftColumn}>
           <p className={rc.text.eyebrow}>This is me:</p>
 
-          <h1 className={rc.text.title}>
-            <span className="sm:whitespace-nowrap">M.Sc. in Business,</span>{" "}
-            <span>Marketing &</span> <span>Game Theory.</span>
+          <h1 className={`${rc.text.title} lg:w-[144%]`} style={bungee.style}>
+            M.Sc. in{" "}
+            <span className="lg:whitespace-nowrap">
+              <span className="text-[#2688FF]">Business</span>,{" "}
+              <span className="text-[#39D2E6]">Marketing</span>
+            </span>{" "}&{" "}
+            <span className="text-[#FF2A8A]">Game Theory.</span>
             <br />
-            I love to code &
+            I love to <span className="text-[#2688FF]">code</span> &
             <br />
-            to create.
+            to <span className="text-[#FFD22E]">create.</span>
           </h1>
 
           <div className={rc.text.divider} />
@@ -130,7 +140,9 @@ export default function AboutSection() {
             <div className={rc.cards.card}>
               <Code2 className={rc.cards.icon} />
 
-              <h3 className={rc.cards.title}>Skills</h3>
+              <h3 className={rc.cards.title}>
+                <span className="text-[#39D2E6]">Skills</span>
+              </h3>
 
               <p className={rc.cards.body}>
                 Marketing strategy, business analysis, statistics, React,
@@ -141,7 +153,9 @@ export default function AboutSection() {
             <div className={rc.cards.card}>
               <Rocket className={rc.cards.icon} />
 
-              <h3 className={rc.cards.title}>Currently working on</h3>
+              <h3 className={rc.cards.title}>
+                Currently <span className="text-[#FF2A8A]">working on</span>
+              </h3>
 
               <p className={rc.cards.body}>
                 Koyote, Python-based apps, statistical data projects,
@@ -153,7 +167,9 @@ export default function AboutSection() {
             <div className={rc.cards.cardCentered}>
               <UserRound className={rc.cards.iconCentered} />
 
-              <h3 className={rc.cards.title}>Find me online</h3>
+              <h3 className={rc.cards.title}>
+                Find me <span className="text-[#FFD22E]">online</span>
+              </h3>
 
               <p className={rc.cards.smallBody}>
                 Projects, code, experiments, and ways to reach me.
