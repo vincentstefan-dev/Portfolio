@@ -97,11 +97,14 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
       columns = Math.floor(width / cellWidth);
       rows = Math.floor(height / fontSize);
       const scale = Math.min(width * .36, height * .42);
+      const verticalCenter = window.matchMedia("(width < 1280px), (pointer: coarse)").matches
+        ? rows / 2
+        : rows * .56;
       samples = [];
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < columns; col++) {
           const x = ((col + .5 - columns / 2) * cellWidth) / scale;
-          const y = ((row + .5 - rows * .56) * fontSize) / scale;
+          const y = ((row + .5 - verticalCenter) * fontSize) / scale;
           const seed = ((col * 73856093 ^ row * 19349663) >>> 0) % 997 / 997;
           samples.push({ x, y, radius: Math.hypot(x, y), angle: Math.atan2(y, x), seed });
         }

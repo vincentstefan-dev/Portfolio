@@ -4,16 +4,19 @@ import { useEffect, useState } from "react";
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 
 import {
-  backgroundThemes,
   basicTheme,
   basicThemePool,
   pickRandom,
+  randomThemePool,
   type BackgroundTheme,
 } from "@/app/components/template/theme/backgroundThemes";
 
 import AsciiBackground from "./AsciiBackground";
 
 const BASIC_THEME_SESSION_KEY = "koyote-basic-theme-name";
+
+// Client memory survives route remounts and resets with a new document.
+let randomTheme: BackgroundTheme | undefined;
 
 function findThemeByName(
   themes: BackgroundTheme[],
@@ -47,7 +50,8 @@ export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: 
 
   useEffect(() => {
     if (siteMode === "random") {
-      setActiveTheme(pickRandom(backgroundThemes));
+      randomTheme ??= pickRandom(randomThemePool);
+      setActiveTheme(randomTheme);
       return;
     }
 
@@ -55,7 +59,7 @@ export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: 
   }, [siteMode]);
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 z-0 isolate overflow-hidden max-xl:bg-[#070c18] pointer-coarse:bg-[#070c18]">
       {/* BASE COLOR LAYER */}
       <div
         className={`pointer-events-none absolute inset-0 transition-all duration-700 ${activeTheme.base}`}
@@ -86,6 +90,11 @@ export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: 
           className={`absolute left-[-10%] top-[55%] h-36 w-[130%] rotate-[1deg] blur-3xl transition-all duration-700 ${activeTheme.streakTwo}`}
         />
       </div>
+
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 hidden h-[clamp(3rem,12svh,8rem)] bg-gradient-to-b from-[#070c18] to-transparent max-xl:block pointer-coarse:block"
+      />
     </div>
   );
 }

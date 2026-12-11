@@ -231,18 +231,6 @@ export const backgroundThemes: BackgroundTheme[] = [
     streakTwo: "bg-[#e0e7ff]/8",
   },
   {
-    name: "toxic-lime-terminal",
-    family: "green-terminal",
-    mood: "terminal / toxic / experimental",
-    base: "bg-[#052e16]/18",
-    mainGradient:
-      "bg-gradient-to-b from-[#020617]/96 via-[#064e3b]/65 to-[#84cc16]/18",
-    topGlow: "bg-gradient-to-b from-[#a3e635]/25 to-transparent",
-    midBand: "bg-white/4",
-    streakOne: "bg-[#bef264]/10",
-    streakTwo: "bg-[#22c55e]/10",
-  },
-  {
     name: "monochrome-graphite",
     family: "radical-neutral",
     mood: "minimal / editorial / graphite",
@@ -260,13 +248,13 @@ export const backgroundThemes: BackgroundTheme[] = [
     family: "radical-light",
     mood: "clean / soft / glass",
     radical: true,
-    base: "bg-white/35",
+    base: "bg-[#394758]/24",
     mainGradient:
-      "bg-gradient-to-b from-[#f8fafc]/96 via-[#e2e8f0]/70 to-[#cbd5e1]/35",
-    topGlow: "bg-gradient-to-b from-white/60 to-transparent",
-    midBand: "bg-white/30",
-    streakOne: "bg-sky-100/25",
-    streakTwo: "bg-slate-200/18",
+      "bg-gradient-to-b from-[#435163]/96 via-[#5f6e80]/75 to-[#a5b2c1]/28",
+    topGlow: "bg-gradient-to-b from-[#cbd5e1]/10 to-transparent",
+    midBand: "bg-[#dbe5ef]/8",
+    streakOne: "bg-[#c6d9eb]/12",
+    streakTwo: "bg-[#cbd5e1]/9",
   },
   {
     name: "warm-editorial-sand",
@@ -349,6 +337,10 @@ export const backgroundThemes: BackgroundTheme[] = [
 ];
 
 const basicThemeNames = new Set([
+  "deep-ocean-glass",
+  "blueprint-grid",
+  "steel-violet",
+  "moonlit-periwinkle",
   "indigo-blue-gameboy",
   "dark-minimal",
   "soft-aero-silver",
@@ -361,6 +353,10 @@ const basicThemeNames = new Set([
 
 export const basicThemePool: BackgroundTheme[] = backgroundThemes.filter((theme) =>
   basicThemeNames.has(theme.name)
+);
+
+export const randomThemePool: BackgroundTheme[] = backgroundThemes.filter((theme) =>
+  !basicThemeNames.has(theme.name)
 );
 
 // Stable fallback only.
