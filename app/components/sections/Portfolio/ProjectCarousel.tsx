@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bungee } from "next/font/google";
@@ -211,11 +214,11 @@ function CarouselCard({
       createDefaultColors(item.title.length)
     );
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setLetterColors(
       createRandomColors(item.title.length)
     );
-  }, [item.title]);
+  }), [item.title]);
 
   const titleLines =
     item.titleLines ?? [item.title];
@@ -227,7 +230,7 @@ function CarouselCard({
       <div className={rc.articleInner}>
         <div className={rc.articleTop}>
           <div>
-            <h2
+            <SplitHeading as="h2" aria-label={item.title}
               className={`${rc.title} ${bungee.className} ${
                 featured
                   ? rc.titleFeatured
@@ -268,6 +271,7 @@ function CarouselCard({
 
                             return (
                               <span
+                                data-lab-glyph={letter}
                                 key={`${item.title}-${lineIndex}-${letterIndex}`}
                                 className={
                                   rc.titleLetter
@@ -291,7 +295,7 @@ function CarouselCard({
                   );
                 }
               )}
-            </h2>
+            </SplitHeading>
 
             <p className={rc.subtitle}>
               {item.subtitle}
@@ -304,7 +308,7 @@ function CarouselCard({
         </div>
 
         <div className={rc.imageWrap}>
-          <img
+          <Image width={480} height={320} sizes="(min-width: 1024px) 320px, 50vw"
             src={item.image}
             alt={item.title}
             className={rc.image}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import type { CSSProperties } from "react";
 
 import Image from "next/image";
@@ -219,6 +220,7 @@ function MulticolorTitleWord({
         return (
           <span
             key={`${text}-${index}`}
+            data-lab-glyph={letter}
             className="portfolio-projects-showcase-letter"
             style={{
               color,
@@ -290,7 +292,7 @@ export default function PortfolioProjectsShowcaseSection() {
                 NEW MULTICOLOR BUNGEE TITLE
             ======================================== */}
 
-            <h2
+            <SplitHeading as="h2"
               className={`portfolio-projects-showcase-title ${bungee.className}`}
               aria-label="Portfolio Projects"
             >
@@ -307,7 +309,7 @@ export default function PortfolioProjectsShowcaseSection() {
                   colorOffset={3}
                 />
               </span>
-            </h2>
+            </SplitHeading>
 
             <div className="portfolio-projects-showcase-title-lines">
               <span />
@@ -424,15 +426,14 @@ function ProjectCard({
             src={project.image}
             alt={`${project.title} project preview`}
             fill
-            priority={project.featured}
             className="portfolio-projects-showcase-card__image"
             style={{
               objectPosition: project.imagePosition,
             }}
             sizes={
               project.featured
-                ? "(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 50vw"
-                : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                ? "(max-width: 639px) calc(100vw - 72px), (max-width: 1023px) 90vw, 50vw"
+                : "(max-width: 639px) calc(100vw - 72px), (max-width: 1023px) 50vw, 25vw"
             }
           />
 
@@ -448,9 +449,9 @@ function ProjectCard({
             {project.category}
           </p>
 
-          <h3>
+          <SplitHeading as="h3" className={bungee.className}>
             {project.title}
-          </h3>
+          </SplitHeading>
 
           <p className="portfolio-projects-showcase-card__description">
             {project.description}

@@ -10,7 +10,6 @@
   border: 1px solid rgb(147 197 253 / 22%);
   border-radius: 0.75rem;
   cursor: pointer;
-  background: rgb(2 6 23 / 55%);
 }
 
 .viewport {
@@ -74,7 +73,7 @@
   opacity: 0.55;
   font: 700 0.65rem/1 monospace;
   white-space: pre;
-  animation: burst 1.8s ease-out infinite paused;
+  animation: burst 1.8s linear infinite paused;
 }
 
 .fireworks > span:nth-child(2) {
@@ -92,8 +91,16 @@
 }
 
 @keyframes burst {
-  0% { opacity: 0; transform: scale(0.35); }
-  25% { opacity: 0.65; }
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+    animation-timing-function: steps(13, end);
+  }
+  25% {
+    opacity: 0.65;
+    transform: scale(0.717);
+    animation-timing-function: steps(27, end);
+  }
   75%, 100% { opacity: 0; transform: scale(1.45); }
 }
 

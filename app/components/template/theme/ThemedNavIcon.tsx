@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useSyncExternalStore } from "react";
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 
 type GlowStyle = {
@@ -16,6 +17,10 @@ type ThemedNavIconProps = {
   glow: GlowStyle;
 };
 
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export default function ThemedNavIcon({
   icon: Icon,
   img,
@@ -23,11 +28,7 @@ export default function ThemedNavIcon({
   glow,
 }: ThemedNavIconProps) {
   const { isRandomMode } = useThemeMode();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
 
   /*
     Prevent hydration mismatch.
@@ -48,7 +49,7 @@ export default function ThemedNavIcon({
     <div className="relative flex h-12 w-12 items-center justify-center overflow-visible">
       {/* RANDOM MODE → GIF */}
       {isRandomMode && (
-        <img
+        <Image width={48} height={48}
           src={gif}
           alt=""
           className="h-12 w-12 object-contain transition-transform duration-200 group-hover:scale-[4]"
@@ -59,7 +60,7 @@ export default function ThemedNavIcon({
       {!isRandomMode && img && (
         <>
           <div className="relative flex h-[12.5rem] w-[12.5rem] items-center justify-center">
-            <img
+            <Image width={200} height={200}
               src={img}
               alt=""
               className="h-[12.5rem] w-[12.5rem] object-contain transition-transform duration-200 group-hover:scale-200 group-hover:-translate-y-1"

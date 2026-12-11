@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import {
   createContext,
   useContext,
@@ -36,13 +37,13 @@ export function ThemeProvider({
 }) {
   const [siteMode, setSiteModeState] = useState<SiteMode>("basic");
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     const savedMode = localStorage.getItem("site-mode") as SiteMode | null;
 
     if (savedMode === "random") {
       setSiteModeState("random");
     }
-  }, []);
+  }), []);
 
   const setSiteMode = (mode: SiteMode) => {
     setSiteModeState(mode);

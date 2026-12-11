@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type AstronautDialogueSceneProps = {
   dialogueLine: string;
@@ -34,8 +35,11 @@ export default function AstronautDialogueScene({
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Fixed background image */}
-      <img
+      <Image
         src={backgroundSrc}
+        fill
+        sizes="100vw"
+        loading="eager"
         alt="Pixel astronaut crater scene"
         className="absolute inset-0 h-full w-full object-cover object-center image-render-pixel"
         draggable={false}
@@ -61,7 +65,8 @@ export default function AstronautDialogueScene({
             ▸
           </span>
 
-          <p className="dialogue-text relative z-10 max-w-[760px] pl-7 text-[clamp(0.72rem,1.25vw,1rem)] leading-[2.1] tracking-[0.08em] text-[#f8e0bd] sm:pl-8">
+          <p className="sr-only">{dialogueLine}</p>
+          <p aria-hidden="true" className="dialogue-text relative z-10 max-w-[760px] pl-7 text-[clamp(0.72rem,1.25vw,1rem)] leading-[2.1] tracking-[0.08em] text-[#f8e0bd] sm:pl-8">
             {typedText}
             <span className="typing-caret">█</span>
           </p>

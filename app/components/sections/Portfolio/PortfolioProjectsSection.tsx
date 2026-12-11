@@ -1,12 +1,13 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import PointerEffect, { SplitHeading, PointerSprite } from "@/app/components/motion/PointerEffect";
 import {
   type CSSProperties,
   useEffect,
   useState,
 } from "react";
 
-import Image from "next/image";
 
 import {
   portfolioProjectsHeroStyles as rc,
@@ -335,11 +336,11 @@ export default function PortfolioProjectsSection() {
     initialTitleColors,
   );
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setTitleColors(
       createRandomTitleColors(12),
     );
-  }, []);
+  }), []);
 
   const allColors =
     titleColors.slice(0, 3);
@@ -348,7 +349,7 @@ export default function PortfolioProjectsSection() {
     titleColors.slice(3);
 
   return (
-    <section className={rc.section}>
+    <PointerEffect as="section" spritesOnly className={rc.section}>
       {/* ========================================
           BACKGROUND
       ======================================== */}
@@ -401,7 +402,7 @@ export default function PortfolioProjectsSection() {
               <div
                 className={`portfolio-allprojects-png ${asset.animationClass}`}
               >
-                <Image
+                <PointerSprite
                   src={asset.src}
                   alt=""
                   width={280}
@@ -423,7 +424,7 @@ export default function PortfolioProjectsSection() {
         <div className={rc.centerInner}>
           <div className={rc.titleWrap}>
             <div className="portfolio-allprojects-title-float">
-              <h2
+              <SplitHeading as="h2"
                 className="portfolio-allprojects-block-title"
                 aria-label="All Projects"
               >
@@ -440,7 +441,7 @@ export default function PortfolioProjectsSection() {
                   startIndex={3}
                   className="portfolio-allprojects-block-title__bottom"
                 />
-              </h2>
+              </SplitHeading>
             </div>
 
             <div
@@ -491,7 +492,7 @@ export default function PortfolioProjectsSection() {
           />
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }
 
@@ -534,6 +535,7 @@ function BlockTitleLine({
 
             return (
               <span
+                data-lab-glyph={letter}
                 key={`${letter}-${globalIndex}`}
                 className="portfolio-allprojects-block-letter"
                 style={

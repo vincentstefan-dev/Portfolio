@@ -1,15 +1,20 @@
 "use client";
 
-import { Rocket, type LucideIcon } from "lucide-react";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
+import { Bungee } from "next/font/google";
 import DiscountEgg from "@/app/components/Discounts/DiscountEggSection";
 import { processRc as rc } from "./config/processConfig";
+import { AsciiArt, AsciiLine, AsciiStar, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
+
+const bungee = Bungee({ subsets: ["latin"], weight: "400" });
 
 type ProcessColor = "blue" | "violet" | "cyan";
 
 type ProcessStep = {
   n: string;
   title: string;
-  icon: string | LucideIcon;
+  art: readonly string[];
+  accent: string;
   color: ProcessColor;
   text: string;
   items: string[];
@@ -19,7 +24,12 @@ const processSteps: ProcessStep[] = [
   {
     n: "01",
     title: "Define",
-    icon: "◉",
+    art: [
+      "   ...   \n  .   .  \n .  +  . \n  .   .  \n   ...   ",
+      "   .+.   \n  /   \\  \n +  o  + \n  \\   /  \n   .+.   ",
+      "   ...   \n  .   .  \n .  @  . \n  .   .  \n   ...   ",
+    ],
+    accent: "text-[#2688FF]",
     color: "blue",
     text: "I start by identifying the real problem behind the request: what is being solved, why it matters, and what constraints shape the solution.",
     items: ["Graph theory", "Context mapping", "Project insights"],
@@ -27,7 +37,12 @@ const processSteps: ProcessStep[] = [
   {
     n: "02",
     title: "Deconstruct",
-    icon: "✣",
+    art: [
+      "    o    \n    |    \n  +-+-+  \n  |   |  \n  o   o  ",
+      "    @    \n    |    \n .+-+-+. \n  |   |  \n  *   o  ",
+      "    o    \n    |    \n  +-+-+  \n  |   |  \n  o   *  ",
+    ],
+    accent: "text-[#FF2A8A]",
     color: "violet",
     text: "I design the structure before building: the pipeline, dependencies, inputs, outputs, and contracts between each layer of the system.",
     items: ["Pipeline logic", "Input / output mapping", "Data contracts"],
@@ -35,7 +50,12 @@ const processSteps: ProcessStep[] = [
   {
     n: "03",
     title: "Scaffold",
-    icon: "</>",
+    art: [
+      "+-------+\n| > _   |\n|       |\n|       |\n+-------+",
+      "+-------+\n| > </> |\n|   _   |\n|       |\n+-------+",
+      "+-------+\n| > </> |\n|  [OK] |\n|       |\n+-------+",
+    ],
+    accent: "text-[#FFD22E]",
     color: "blue",
     text: "I use AI referencing, data patterns, and existing code buckets to create the first workable version of the idea without reinventing the wheel.",
     items: ["AI scaffolding", "Pattern research", "Data buckets"],
@@ -43,7 +63,12 @@ const processSteps: ProcessStep[] = [
   {
     n: "04",
     title: "Prototype",
-    icon: Rocket,
+    art: [
+      "    ^    \n   /o\\   \n  /_|_\\  \n    |    \n    .    ",
+      "    ^    \n   /o\\   \n  /_|_\\  \n   :|:   \n    *    ",
+      "    ^    \n   /o\\   \n  /_|_\\  \n    *    \n   . .   ",
+    ],
+    accent: "text-[#39D2E6]",
     color: "cyan",
     text: "I turn the structure into a proof of concept, test the logic, refine the system, and prepare it for interface, brand, or product-level execution.",
     items: ["Proof of concept", "Applied code", "Iteration loop"],
@@ -81,25 +106,11 @@ function getColorClasses(color: ProcessColor) {
   return map[color] ?? map.blue;
 }
 
-function ProcessIcon({
-  icon,
-  className = "",
-}: {
-  icon: string | LucideIcon;
-  className?: string;
-}) {
-  if (typeof icon === "string") {
-    return <span>{icon}</span>;
-  }
-
-  const Icon = icon;
-
-  return <Icon className={className} strokeWidth={1.8} />;
-}
-
 export default function ProcessSection() {
+  const sectionRef = useAsciiPlayback();
+
   return (
-    <section className={rc.section}>
+    <section id="process" ref={sectionRef} className={rc.section}>
       <div className={rc.background.grid} />
 
       <DiscountEgg className={rc.discount.desktop} />
@@ -108,7 +119,10 @@ export default function ProcessSection() {
         <div className={rc.header.wrapper}>
           <p className={rc.header.eyebrow}>/ my process</p>
 
-          <h2 className={rc.header.title}>How I think &amp; build</h2>
+          <SplitHeading as="h2" className={`${rc.header.title} ${bungee.className}`}>
+            How I <span className="text-[#2688FF]">think</span> &amp;{" "}
+            <span className="text-[#39D2E6]">build</span>
+          </SplitHeading>
 
           <div className={rc.header.divider} />
 
@@ -129,7 +143,7 @@ export default function ProcessSection() {
         </div>
 
         <div className={rc.desktop.wrapper}>
-          <div className={rc.desktop.line} />
+          <AsciiLine className={rc.desktop.line} />
 
           <div className={rc.desktop.grid}>
             {processSteps.map((step) => (
@@ -139,9 +153,9 @@ export default function ProcessSection() {
         </div>
 
         <div className={rc.footer.divider}>
-          <div className={rc.footer.line} />
-          <span className={rc.footer.star}>✶</span>
-          <div className={rc.footer.line} />
+          <AsciiLine className={rc.footer.line} />
+          <AsciiStar className={rc.footer.star} />
+          <AsciiLine className={rc.footer.line} />
         </div>
 
         <p className={rc.footer.text}>
@@ -162,13 +176,13 @@ function MobileProcessCard({ step }: { step: ProcessStep }) {
 
       <div className={rc.mobile.contentRow}>
         <div className={`${rc.mobile.iconBox} ${colors.icon}`}>
-          <ProcessIcon icon={step.icon} className={rc.mobile.iconSvg} />
+          <AsciiArt frames={step.art} className={step.accent} />
         </div>
 
         <div className={rc.mobile.content}>
           <p className={`${rc.mobile.number} ${colors.number}`}>[{step.n}]</p>
 
-          <h3 className={rc.mobile.title}>{step.title}</h3>
+          <SplitHeading as="h3" className={`${rc.mobile.title} ${bungee.className} ${step.accent}`}>{step.title}</SplitHeading>
 
           <p className={rc.mobile.text}>{step.text}</p>
         </div>
@@ -196,13 +210,13 @@ function DesktopProcessCard({ step }: { step: ProcessStep }) {
         <p className={`${rc.desktop.number} ${colors.number}`}>{step.n}</p>
 
         <div className={`${rc.desktop.iconBox} ${colors.icon}`}>
-          <ProcessIcon icon={step.icon} className={rc.desktop.iconSvg} />
+          <AsciiArt frames={step.art} className={step.accent} />
 
           <span className={`${rc.desktop.dot} ${colors.dot}`} />
         </div>
       </div>
 
-      <h3 className={rc.desktop.title}>{step.title}</h3>
+      <SplitHeading as="h3" className={`${rc.desktop.title} ${bungee.className} ${step.accent}`}>{step.title}</SplitHeading>
 
       <p className={rc.desktop.text}>{step.text}</p>
 

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { House } from "lucide-react";
 
@@ -20,7 +19,7 @@ export default function CleanPage() {
   const isInitialBlur = usePageTransition();
 
   return (
-    <main className="relative text-white">
+    <main className="relative overflow-x-clip text-white">
       <ThemedBackground />
 
       <PageTransitionWrapper isBlurred={isInitialBlur}>
@@ -33,7 +32,7 @@ export default function CleanPage() {
       </PageTransitionWrapper>
 
       {/* BACK BUTTON */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-50">
         <Link
           href="/"
           aria-label="Return to home"

@@ -1,3 +1,4 @@
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -118,7 +119,7 @@ export default function ProjectCardLink({
             rc.content
           }
         >
-          <h3
+          <SplitHeading as="h3" aria-label={project.title}
             className={`${rc.cardTitle} ${bungee.className}`}
           >
             <MulticolorProjectTitle
@@ -129,7 +130,7 @@ export default function ProjectCardLink({
                 projectColorOffset
               }
             />
-          </h3>
+          </SplitHeading>
 
           <p
             className={

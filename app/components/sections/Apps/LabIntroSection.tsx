@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { coolstuffRc as rc } from "@/app/coolstuff/coolstuffResponsiveConfig";
 
+import PointerEffect, { PointerSprite, PointerWord } from "@/app/components/motion/PointerEffect";
 import "./lab-intro-section.css";
 
 const processSteps = ["TINKER", "TEST", "BREAK", "REBUILD"];
@@ -147,7 +147,7 @@ function TileLetter({
   } as CSSProperties;
 
   return (
-    <span className="lab-tile-letter" style={style}>
+    <span className="lab-tile-letter" style={style} data-lab-glyph={children}>
       {children}
     </span>
   );
@@ -160,7 +160,7 @@ function ExploreBuildsLink() {
       aria-label="Explore what I have built"
       className={rc.labIntro.exploreLink}
     >
-      <span
+      <PointerEffect
         aria-hidden="true"
         className={rc.labIntro.exploreTitle}
       >
@@ -189,12 +189,13 @@ function ExploreBuildsLink() {
               key={`explore-letter-${index}`}
               className={rc.labIntro.exploreLetter}
               style={letterStyle}
+              data-lab-glyph={letter.char}
             >
               {letter.char}
             </span>
           );
         })}
-      </span>
+      </PointerEffect>
 
       <span
         aria-hidden="true"
@@ -212,14 +213,16 @@ function ExploreBuildsLink() {
 
 export default function LabIntroSection() {
   return (
-    <section
+    <PointerEffect as="section" spritesOnly
       className="lab-intro"
       aria-labelledby="lab-intro-title"
     >
       <div className="lab-intro__content">
         {/* LEFT SIDE — TEXT */}
         <div className="lab-intro__copy">
-          <h2
+          <PointerEffect
+            as="h2"
+            aria-label="The Lab"
             id="lab-intro-title"
             className="lab-intro__title"
           >
@@ -250,7 +253,7 @@ export default function LabIntroSection() {
                 B
               </TileLetter>
             </span>
-          </h2>
+          </PointerEffect>
 
           <div
             className="lab-intro__underline"
@@ -300,7 +303,7 @@ export default function LabIntroSection() {
         >
           {/* CAMERA */}
           <div className="lab-intro__asset lab-intro__asset--camera">
-            <Image
+            <PointerSprite
               src="/lab/lab-camera.png"
               alt=""
               width={1255}
@@ -313,7 +316,7 @@ export default function LabIntroSection() {
 
           {/* GLOBE */}
           <div className="lab-intro__asset lab-intro__asset--globe">
-            <Image
+            <PointerSprite
               src="/lab/lab-globe.png"
               alt=""
               width={1254}
@@ -327,7 +330,7 @@ export default function LabIntroSection() {
 
           {/* TOOLS */}
           <div className="lab-intro__asset lab-intro__asset--tools">
-            <Image
+            <PointerSprite
               src="/lab/lab-tools.png"
               alt=""
               width={823}
@@ -340,7 +343,7 @@ export default function LabIntroSection() {
 
           {/* PENCIL CUP */}
           <div className="lab-intro__asset lab-intro__asset--pencilcup">
-            <Image
+            <PointerSprite
               src="/lab/lab-pencilcup.png"
               alt=""
               width={1100}
@@ -353,7 +356,7 @@ export default function LabIntroSection() {
 
           {/* CURSOR */}
           <div className="lab-intro__asset lab-intro__asset--cursor">
-            <Image
+            <PointerSprite
               src="/lab/lab-cursor.png"
               alt=""
               width={674}
@@ -366,7 +369,7 @@ export default function LabIntroSection() {
 
           {/* DOCUMENT */}
           <div className="lab-intro__asset lab-intro__asset--document">
-            <Image
+            <PointerSprite
               src="/lab/lab-document.png"
               alt=""
               width={909}
@@ -378,13 +381,13 @@ export default function LabIntroSection() {
           </div>
 
           {/* DECORATIVE WORDS */}
-          <div className="lab-intro__word lab-intro__word--build">
-            BUILD
-          </div>
+          <PointerEffect as="div" className="lab-intro__word lab-intro__word--build">
+            <PointerWord text="BUILD" />
+          </PointerEffect>
 
-          <div className="lab-intro__word lab-intro__word--again">
-            AGAIN!
-          </div>
+          <PointerEffect as="div" className="lab-intro__word lab-intro__word--again">
+            <PointerWord text="AGAIN!" />
+          </PointerEffect>
 
           {/* DECORATIVE SPARK */}
           <div className="lab-doodle lab-doodle--spark">
@@ -408,6 +411,6 @@ export default function LabIntroSection() {
           </div>
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }

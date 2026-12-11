@@ -1,30 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import type {
-  ComponentType,
-  CSSProperties,
-  ReactNode,
-} from "react";
-import {
-  ArrowUpRight,
-  Database,
-  Eye,
-  FileScan,
-  Gamepad2,
-  House,
-  LoaderPinwheel,
-  Plus,
-  Rocket,
-} from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
-import ThemedNavIcon from "@/app/components/template/theme/ThemedNavIcon";
-import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 
 import { coolstuffRc as rc } from "@/app/coolstuff/coolstuffResponsiveConfig";
 
+import PointerEffect, { PointerSprite, PointerWord } from "@/app/components/motion/PointerEffect";
+import { AsciiArt, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
 import "./lab-projects-section.css";
 
 /* ========================================
@@ -35,12 +19,7 @@ type ProjectItem = {
   label: string;
   href: string;
 
-  icon?: ComponentType<{
-    className?: string;
-    strokeWidth?: number;
-  }>;
-
-  gif?: string;
+  art?: keyof typeof projectArt;
 
   category: string;
   status: string;
@@ -59,7 +38,6 @@ type ProjectCardStyle = CSSProperties & {
 type ProjectCardProps = {
   item: ProjectItem;
   index: number;
-  glow: ReturnType<typeof useThemeGlow>;
 };
 
 type TitleLetter = {
@@ -162,12 +140,54 @@ const titleWords: TitleLetter[][] = [
    PROJECT DATA
 ======================================== */
 
+const projectArt = {
+  file: [
+    "+----.  \n| :: |  \n| :: |  \n|____|  \n   [ ]  ",
+    "+----.  \n| :: |  \n| .: |  \n|____|  \n   [+]  ",
+    "+----.  \n|    |  \n|    |  \n|____|  \n   [*]  ",
+  ],
+  pixels: [
+    "# . # . \n. # . # \n# . # . \n. # . # \n# . # . ",
+    ". # . # \n# . # . \n. # . # \n# . # . \n. # . # ",
+    "# # . . \n# # . . \n. . # # \n. . # # \n# # . . ",
+  ],
+  eye: [
+    "   ___   \n /     \\ \n<   o   >\n \\ ___ / \n         ",
+    "   ___   \n /     \\ \n<   @   >\n \\ ___ / \n         ",
+    "         \n    _    \n<------- >\n         \n         ",
+  ],
+  data: [
+    "  _____  \n /_____\\ \n |: : :| \n |: : :| \n \\_____/ ",
+    "  _____  \n /_____\\ \n |# . .| \n |. # .| \n \\_____/ ",
+    "  _____  \n /_____\\ \n |. . #| \n |. . #| \n \\_____/ ",
+  ],
+  rocket: [
+    "    ^    \n   /o\\   \n  /_|_\\  \n    |    \n    .    ",
+    "    ^    \n   /o\\   \n  /_|_\\  \n   :|:   \n    *    ",
+    "    ^    \n   /o\\   \n  /_|_\\  \n    *    \n   . .   ",
+  ],
+  game: [
+    " +-----+ \n |o o o| \n |-----| \n <+>  o  \n +-----+ ",
+    " +-----+ \n | >   | \n |-----| \n <+>  *  \n +-----+ ",
+    " +-----+ \n |   < | \n |-----| \n <*>  o  \n +-----+ ",
+  ],
+  home: [
+    "    ^    \n   / \\   \n  /___\\  \n  | _ |  \n  |_|_|  ",
+    "    *    \n   / \\   \n  /___\\  \n  | o |  \n  |_|_|  ",
+    "    ^    \n   / \\   \n  /___\\  \n  | * |  \n  |_|_|  ",
+  ],
+  slot: [
+    "         \n    |    \n  --+--  \n    |    \n         ",
+    "         \n    :    \n  --*--  \n    :    \n         ",
+    "         \n    .    \n  ..+..  \n    .    \n         ",
+  ],
+} as const;
+
 const projectItems: ProjectItem[] = [
   {
     label: "Background Remover",
     href: "/coolstuff/background_remover",
-    icon: FileScan,
-    gif: "/Gifs/portfolio.gif",
+    art: "file",
     category: "WEB APP",
     status: "LIVE",
     description:
@@ -178,8 +198,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Pixelate",
     href: "/coolstuff/pixelate",
-    icon: LoaderPinwheel,
-    gif: "/Gifs/final.gif",
+    art: "pixels",
     category: "WEB APP",
     status: "LIVE",
     description:
@@ -189,8 +208,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Theme Viewer",
     href: "/coolstuff/theme-lab",
-    icon: Eye,
-    gif: "/Gifs/themeviewer.gif",
+    art: "eye",
     category: "THEME LAB",
     status: "EXPERIMENT",
     description:
@@ -200,8 +218,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "JSON Thesis Dataset",
     href: "/coolstuff/thesis-paper-dataset",
-    icon: Database,
-    gif: "/Gifs/sdcard.gif",
+    art: "data",
     category: "DATASET",
     status: "ACTIVE",
     description:
@@ -211,8 +228,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Astronaut",
     href: "/coolstuff/Astronaut",
-    icon: Rocket,
-    gif: "/catridges/bronce.png",
+    art: "rocket",
     category: "CANVAS",
     status: "PROTOTYPE",
     description:
@@ -222,8 +238,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Gameboy Portrait",
     href: "/coolstuff/gameboyprinter",
-    icon: Gamepad2,
-    gif: "/catridges/bronce.png",
+    art: "game",
     category: "WEB APP",
     status: "EXPERIMENT",
     description:
@@ -233,8 +248,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Home",
     href: "/",
-    icon: House,
-    gif: "/Gifs/mystar.gif",
+    art: "home",
     category: "LINK",
     status: "BASE",
     description:
@@ -269,7 +283,8 @@ const projectItems: ProjectItem[] = [
 
 function LabProjectsTitle() {
   return (
-    <h2
+    <PointerEffect
+      as="h2"
       id="apps-heading"
       aria-label="Lab Projects"
       className={classNames(rc.labProjects.header.title)}
@@ -291,6 +306,7 @@ function LabProjectsTitle() {
             {word.map((letter, letterIndex) => (
               <span
                 key={`title-letter-${wordIndex}-${letterIndex}`}
+                data-lab-glyph={letter.char}
                 className={classNames(
                   rc.labProjects.header.titleLetter,
                 )}
@@ -305,7 +321,7 @@ function LabProjectsTitle() {
           </span>
         );
       })}
-    </h2>
+    </PointerEffect>
   );
 }
 
@@ -316,7 +332,6 @@ function LabProjectsTitle() {
 function ProjectCard({
   item,
   index,
-  glow,
 }: ProjectCardProps) {
   const projectNumber = String(index + 1).padStart(2, "0");
 
@@ -325,32 +340,6 @@ function ProjectCard({
     "--project-accent-soft": `${item.accent}24`,
     "--project-index": `"${projectNumber}"`,
   };
-
-  let projectVisual: ReactNode = null;
-
-  if (item.placeholder) {
-    projectVisual = (
-      <Plus
-        aria-hidden="true"
-        className={classNames(
-          rc.labProjects.card.placeholderIcon,
-        )}
-        strokeWidth={1.4}
-        style={{
-          color: item.accent,
-          filter: `drop-shadow(0 0 10px ${item.accent})`,
-        }}
-      />
-    );
-  } else if (item.icon && item.gif) {
-    projectVisual = (
-      <ThemedNavIcon
-        icon={item.icon}
-        gif={item.gif}
-        glow={glow}
-      />
-    );
-  }
 
   const cardContent: ReactNode = (
     <>
@@ -405,17 +394,19 @@ function ProjectCard({
             aria-hidden="true"
           />
 
-          {projectVisual}
+          <AsciiArt frames={projectArt[item.art ?? "slot"]} className="lab-project-card__ascii" />
         </div>
 
         <div
           className={classNames(rc.labProjects.card.content)}
         >
-          <h3
-            className={classNames(rc.labProjects.card.title)}
-          >
-            {item.label}
-          </h3>
+          <PointerEffect as="h3" aria-label={item.label} className={rc.labProjects.card.title}>
+            {item.label.split(" ").map((word, index) => (
+              <span key={index} className="lab-project-card__title-word" aria-hidden="true">
+                <PointerWord text={word} />{" "}
+              </span>
+            ))}
+          </PointerEffect>
 
           <p
             className={classNames(
@@ -483,11 +474,11 @@ function ProjectCard({
 ======================================== */
 
 export default function LabProjectsSection() {
-  const { siteMode } = useThemeMode();
-  const glow = useThemeGlow(siteMode);
+  const sectionRef = useAsciiPlayback();
 
   return (
-    <section
+    <PointerEffect as="section" spritesOnly
+      ref={sectionRef}
       id="lab-projects"
       aria-labelledby="apps-heading"
       className={classNames(rc.labProjects.section)}
@@ -524,7 +515,7 @@ export default function LabProjectsSection() {
             rc.labProjects.decorations.usb,
           )}
         >
-          <Image
+          <PointerSprite
             src="/lab/lab-usb.png"
             alt=""
             width={1255}
@@ -542,7 +533,7 @@ export default function LabProjectsSection() {
             rc.labProjects.decorations.hardDrive,
           )}
         >
-          <Image
+          <PointerSprite
             src="/lab/lab-harddrive.png"
             alt=""
             width={1254}
@@ -560,7 +551,7 @@ export default function LabProjectsSection() {
             rc.labProjects.decorations.chip,
           )}
         >
-          <Image
+          <PointerSprite
             src="/lab/lab-chip.jpg"
             alt=""
             width={1100}
@@ -578,7 +569,7 @@ export default function LabProjectsSection() {
             rc.labProjects.decorations.document,
           )}
         >
-          <Image
+          <PointerSprite
             src="/lab/lab-document.png"
             alt=""
             width={909}
@@ -596,7 +587,7 @@ export default function LabProjectsSection() {
             rc.labProjects.decorations.cursor,
           )}
         >
-          <Image
+          <PointerSprite
             src="/lab/lab-cursor.png"
             alt=""
             width={674}
@@ -734,7 +725,6 @@ export default function LabProjectsSection() {
                 key={`${item.label}-${index}`}
                 item={item}
                 index={index}
-                glow={glow}
               />
             ))}
           </div>
@@ -769,6 +759,6 @@ export default function LabProjectsSection() {
           </span>
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }

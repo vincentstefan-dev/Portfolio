@@ -34,7 +34,7 @@ export default function CleanPage() {
     FIXED BACK BUTTON
     Stays bottom-right while scrolling
 ======================================== */}
-<div className="fixed bottom-6 right-6 z-[200]">
+<div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-[200]">
   <Link
     href="/"
     aria-label="Return to portfolio"

@@ -28,7 +28,7 @@ export const processRc = {
     wrapper: "text-center",
     eyebrow: "font-mono text-xs text-blue-400 sm:text-sm",
     title:
-      "mt-5 text-[50px] font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-[60px] md:text-[72px]",
+      "mt-5 text-[clamp(2rem,7vw,4.5rem)] leading-tight text-white",
     divider:
       "mx-auto mt-5 h-[3px] w-20 rounded-full bg-blue-400 shadow-[0_0_22px_rgba(96,165,250,0.9)]",
     text: "mx-auto mt-7 max-w-xl text-base leading-7 text-white/55 sm:text-lg sm:leading-8",
@@ -43,10 +43,9 @@ export const processRc = {
     contentRow: "relative flex items-start gap-4",
     iconBox:
       "flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-white/5 text-2xl backdrop-blur-xl",
-    iconSvg: "h-8 w-8 translate-x-[1px] -translate-y-[1px]",
     content: "min-w-0",
     number: "font-mono text-sm",
-    title: "mt-2 text-2xl font-semibold text-white",
+    title: "mt-2 text-[clamp(0.95rem,4vw,1.35rem)] leading-tight",
     text: "mt-3 text-sm leading-7 text-white/60",
     chipBox:
       "relative mt-5 rounded-2xl border border-white/10 bg-black/10 p-3 backdrop-blur-md",
@@ -57,16 +56,15 @@ export const processRc = {
   // Desktop process timeline.
   desktop: {
     wrapper: "relative mt-24 hidden md:block",
-    line: "absolute left-[7%] right-[7%] top-[90px] h-[2px] bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-300 shadow-[0_0_18px_rgba(59,130,246,0.7)]",
+    line: "absolute left-[7%] right-[7%] top-[90px]",
     grid: "grid grid-cols-4 gap-8 xl:gap-12",
     card: "relative",
     topRow: "mb-8 flex items-center gap-7",
     number: "font-mono text-2xl",
     iconBox:
       "relative flex h-24 w-24 items-center justify-center rounded-[28px] border bg-white/5 text-4xl backdrop-blur-xl",
-    iconSvg: "h-10 w-10 translate-x-[1px] -translate-y-[2px]",
     dot: "absolute bottom-[-10px] left-1/2 h-5 w-5 -translate-x-1/2 rounded-full",
-    title: "text-2xl font-semibold text-white",
+    title: "text-sm leading-tight lg:text-lg xl:text-xl",
     text: "mt-4 max-w-[260px] text-base leading-7 text-white/60",
     itemBox:
       "mt-8 w-full max-w-[260px] rounded-xl border border-blue-400/20 bg-blue-950/20 p-5 shadow-[inset_0_0_28px_rgba(59,130,246,0.06)] backdrop-blur-md",
@@ -77,8 +75,8 @@ export const processRc = {
   footer: {
     divider:
       "mx-auto mt-14 flex max-w-3xl items-center gap-6 text-blue-500/50 md:mt-10 md:gap-8",
-    line: "h-px flex-1 bg-blue-400/20",
-    star: "text-2xl md:text-3xl",
+    line: "min-w-0 flex-1",
+    star: "shrink-0 text-[#FFD22E]",
     text: "mx-auto mt-8 max-w-2xl text-center text-sm leading-7 text-white/35 sm:text-base md:text-lg",
   },
 };

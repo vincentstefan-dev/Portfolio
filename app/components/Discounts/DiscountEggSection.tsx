@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { useEffect, useState } from "react";
 
 type DiscountEggProps = {
@@ -35,9 +36,9 @@ export default function DiscountEgg({ className = "" }: DiscountEggProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setIsTouchDevice(isTouchLikeDevice());
-  }, []);
+  }), []);
 
   useEffect(() => {
     const now = Date.now();

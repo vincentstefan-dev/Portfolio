@@ -1,10 +1,11 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import PointerEffect, { SplitHeading, PointerSprite } from "@/app/components/motion/PointerEffect";
 import {
   useEffect,
   useState,
 } from "react";
-import Image from "next/image";
 import { Bungee } from "next/font/google";
 
 import { portfolioExplanationStyles as rc } from "./Styles/portfolio-explanation.styles";
@@ -195,7 +196,9 @@ function MulticolorLine({
   offset: number;
   colors: string[];
 }) {
-  let runningIndex = offset;
+  const wordOffsets = text.split(" ").map((_, index, words) =>
+    words.slice(0, index).reduce((length, word) => length + word.length + 1, offset)
+  );
 
   return (
     <>
@@ -207,11 +210,7 @@ function MulticolorLine({
             wordIndex,
             words
           ) => {
-            const wordStart =
-              runningIndex;
-
-            runningIndex +=
-              word.length + 1;
+            const wordStart = wordOffsets[wordIndex];
 
             return (
               <span
@@ -231,6 +230,7 @@ function MulticolorLine({
 
                       return (
                         <span
+                          data-lab-glyph={letter}
                           key={`${letter}-${letterIndex}`}
                           className={
                             rc.titleLetter
@@ -276,13 +276,13 @@ export default function PortfolioExplanation() {
     )
   );
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setTitleColors(
       createRandomTitleColors(
         SECTION_TITLE.length
       )
     );
-  }, []);
+  }), []);
 
   /* ========================================
      MANUAL TITLE LINES
@@ -309,7 +309,7 @@ export default function PortfolioExplanation() {
     2;
 
   return (
-    <section
+    <PointerEffect as="section" spritesOnly
       className={rc.section}
     >
       {/* ========================================
@@ -371,7 +371,7 @@ export default function PortfolioExplanation() {
               <div
                 className={`portfolio-explanation-png ${asset.animationClass}`}
               >
-                <Image
+                <PointerSprite
                   src={asset.src}
                   alt=""
                   width={300}
@@ -400,7 +400,7 @@ export default function PortfolioExplanation() {
               Project 001
             </p>
 
-            <h1
+            <SplitHeading as="h1"
               className={`${rc.title} ${bungee.className}`}
               aria-label={
                 SECTION_TITLE
@@ -451,7 +451,7 @@ export default function PortfolioExplanation() {
                   }
                 />
               </span>
-            </h1>
+            </SplitHeading>
           </div>
 
           {/* ========================================
@@ -501,6 +501,6 @@ export default function PortfolioExplanation() {
           </div>
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }

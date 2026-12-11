@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import {
   useEffect,
   useState,
@@ -136,7 +137,9 @@ function MulticolorTitle({
 }: {
   title: string;
 }) {
-  let letterIndex = 0;
+  const wordOffsets = title.split(" ").map((_, index, words) =>
+    words.slice(0, index).reduce((length, word) => length + word.length, 0)
+  );
 
   return (
     <span aria-label={title}>
@@ -157,14 +160,14 @@ function MulticolorTitle({
               ) => {
                 const color =
                   TITLE_COLORS[
-                    letterIndex %
+                    (wordOffsets[wordIndex] + index) %
                       TITLE_COLORS.length
                   ];
 
-                letterIndex += 1;
 
                 return (
                   <span
+                    data-lab-glyph={letter}
                     key={`${letter}-${index}`}
                     className={
                       rc.titleLetter
@@ -324,13 +327,13 @@ export default function PortfolioLogoSection() {
               MULTICOLOR TITLE
           ======================================== */}
 
-          <h2
+          <SplitHeading as="h2" aria-label="Logo"
             className={`${rc.title} ${bungee.className}`}
           >
             <MulticolorTitle
               title="Logo"
             />
-          </h2>
+          </SplitHeading>
 
           {/* ========================================
               TITLE DIVIDER
@@ -475,7 +478,7 @@ export default function PortfolioLogoSection() {
               rc.logoFrame
             }
           >
-            <img
+            <Image width={1536} height={1024} sizes="(min-width: 1024px) 30vw, 65vw"
               key={
                 activeLogo.src
               }
@@ -506,7 +509,7 @@ export default function PortfolioLogoSection() {
               rc.wordmarkFrame
             }
           >
-            <img
+            <Image width={1672} height={941} sizes="(min-width: 1024px) 30vw, 65vw"
               src="/OSnames/16bit.webp"
               alt="Koyote 16-bit wordmark"
               className={

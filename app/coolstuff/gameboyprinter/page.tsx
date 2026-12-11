@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const MONO_PALETTE = [
@@ -42,7 +43,7 @@ export default function GameboyPortraitPage() {
   function generateMonoBitPortrait() {
     if (!preview) return;
 
-    const img = new Image();
+    const img = new window.Image();
     img.crossOrigin = "anonymous";
 
     img.onload = () => {
@@ -187,9 +188,9 @@ export default function GameboyPortraitPage() {
               className="hidden"
             />
 
-            <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[1.5rem] border border-black/15 bg-[#f5f5f5]">
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[1.5rem] border border-black/15 bg-[#f5f5f5]">
               {preview ? (
-                <img
+                <Image fill unoptimized sizes="(min-width: 768px) 45vw, 90vw"
                   src={preview}
                   alt="Uploaded portrait preview"
                   className="h-full w-full object-cover"
@@ -217,9 +218,9 @@ export default function GameboyPortraitPage() {
               </button>
             </div>
 
-            <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[1.5rem] border border-black/15 bg-white">
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[1.5rem] border border-black/15 bg-white">
               {result ? (
-                <img
+                <Image fill unoptimized sizes="(min-width: 768px) 45vw, 90vw"
                   src={result}
                   alt="Generated mono bit portrait"
                   className="h-full w-full object-cover"

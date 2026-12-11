@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { Space_Mono } from "next/font/google";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -126,10 +128,10 @@ export default function SheLandingHero() {
   const [lastRippleTime, setLastRippleTime] = useState(0);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setMounted(true);
     setStars(generateStars());
-  }, []);
+  }), []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -266,7 +268,8 @@ export default function SheLandingHero() {
       {/* FOOTER */}
       <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2">
         <div className="flex items-center gap-2">
-          <img
+          <Image
+            width={20} height={20}
             src="/Gifs/mystar.gif"
             alt="Decorative star"
             className="h-5 w-5 opacity-90"

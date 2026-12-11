@@ -1,184 +1,167 @@
 "use client";
 
-import React, { useState } from "react";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { Bungee } from "next/font/google";
 import Link from "next/link";
-import type { ProjectItem } from "./projects/types";
 import { projects } from "./projects/projectsData";
 import DesktopProjectNode from "./projects/DesktopProjectNode";
 import MobileProjectCard from "./projects/MobileProjectCard";
 import SelectedProjectPanel from "./projects/SelectedProjectPanel";
 
-export default function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem>(
-    projects[0]
-  );
+import { AsciiLine, AsciiStar, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
+import ascii from "@/app/components/motion/asciiArt.module.css";
 
-  const selectedIndex = projects.findIndex(
-    (project) => project.title === selectedProject.title
-  );
+const bungee = Bungee({ subsets: ["latin"], weight: "400", variable: "--about-project-heading" });
+function ProjectSignals({ selectedIndex }: { selectedIndex: number }) {
+  const id = useId();
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [paths, setPaths] = useState<string[]>([]);
 
-  const goToPreviousProject = () => {
-    setSelectedProject(
-      projects[(selectedIndex - 1 + projects.length) % projects.length]
-    );
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    const explorer = svg?.parentElement;
+    const inspector = explorer?.querySelector("[data-project-inspector]");
+    if (!svg || !explorer || !inspector) return;
 
-  const goToNextProject = () => {
-    setSelectedProject(projects[(selectedIndex + 1) % projects.length]);
-  };
+    const nodes = [...explorer.querySelectorAll("[data-project-node]")];
+
+    function measure() {
+      if (!svg || !inspector) return;
+      const bounds = svg.getBoundingClientRect();
+      if (!bounds.width) return;
+      const panel = inspector.getBoundingClientRect();
+      const endX = panel.left - bounds.left;
+      const endY = panel.top - bounds.top + 44;
+      setPaths(nodes.map((node) => {
+        const card = node.getBoundingClientRect();
+        const x = card.right - bounds.left;
+        const y = card.top + card.height / 2 - bounds.top;
+        const bend = x + (endX - x) * 0.62;
+        return `M${x},${y} C${bend},${y} ${bend},${endY} ${endX},${endY}`;
+      }));
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(explorer);
+    nodes.forEach((node) => observer.observe(node));
+    measure();
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden px-5 py-16 text-white sm:px-8 lg:px-6 lg:py-24">
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(rgba(34,211,238,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.08)_1px,transparent_1px)] bg-[size:42px_42px] opacity-70" />
+    <svg
+      ref={svgRef}
+      className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+      aria-hidden="true"
+      data-process-motion
+    >
+      <defs>
+        {paths.map((path, index) => <path key={index} id={`${id}-${index}`} d={path} />)}
+      </defs>
+      {paths.map((_, index) => (
+        <g key={index} className={index === selectedIndex ? ascii.signals : "opacity-15"}>
+          <text fill={index === selectedIndex ? "#39d2e6" : "#8cb9f0"} fontFamily="monospace" fontSize="13">
+            <textPath href={`#${id}-${index}`} xmlSpace="preserve">
+              {"->  ".repeat(110)}
+            </textPath>
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 
-      <div className="relative z-10 mx-auto max-w-[1500px]">
-        {/* MOBILE / TABLET VERSION */}
-        <div className="block lg:hidden">
-          <div className="rounded-[28px] border border-blue-300/20 bg-blue-950/20 p-5 shadow-[0_0_35px_rgba(59,130,246,0.16)] backdrop-blur-xl">
-            <p className="font-mono text-xs text-blue-400">/ selected work</p>
+function ProjectDivider({ className }: { className: string }) {
+  return (
+    <div className={`mx-auto flex max-w-3xl items-center gap-6 ${className}`}>
+      <AsciiLine className="min-w-0 flex-1" />
+      <AsciiStar className="shrink-0 text-[#FFD22E]" />
+      <AsciiLine className="min-w-0 flex-1" />
+    </div>
+  );
+}
 
-            <h2 className="mt-5 text-[42px] font-semibold leading-[0.95] tracking-[-0.04em] text-white">
-              Current Projects
-            </h2>
+export default function ProjectsSection() {
+  const sectionRef = useAsciiPlayback();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedProject = projects[selectedIndex];
 
-            <div className="mt-5 h-[3px] w-20 rounded-full bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.9)]" />
+  function move(delta: number) {
+    setSelectedIndex((current) => (current + delta + projects.length) % projects.length);
+  }
 
-            <p className="mt-7 text-base leading-7 text-white/55">
-              A selection of projects I&apos;ve worked on.
-              Connected by curiosity, creativity and code.
+  return (
+    <section ref={sectionRef} className={`${bungee.variable} relative min-h-screen w-full overflow-hidden px-5 py-16 text-white sm:px-8 lg:px-6 lg:py-20`}>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.08)_1px,transparent_1px)] bg-[size:42px_42px] opacity-70" />
+
+      <div className="relative mx-auto max-w-[1500px]">
+        <div className="relative lg:grid lg:grid-cols-[minmax(10rem,0.9fr)_minmax(0,3fr)_minmax(15rem,1.35fr)] lg:items-start lg:gap-5 xl:gap-8">
+          <ProjectSignals selectedIndex={selectedIndex} />
+
+          <header className="relative rounded-[28px] border border-blue-300/20 bg-blue-950/20 p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pt-4">
+            <p className="font-mono text-xs text-blue-400 sm:text-sm">/ selected work</p>
+            <SplitHeading as="h2" className="mt-4 text-[clamp(1.7rem,2.2vw,2.65rem)] leading-tight [font-family:var(--about-project-heading)]">
+              <span className="text-[#2688FF]">Current</span>{" "}
+              <span className="text-[#FF2A8A]">Projects</span>
+            </SplitHeading>
+            <div className="mt-5 h-[3px] w-20 rounded-full bg-blue-500" />
+            <p className="mt-5 max-w-xs text-base leading-7 text-white/65">
+              A selection of projects I&apos;ve worked on, connected by curiosity, creativity and code.
             </p>
-
             <Link
               href="/portfolio"
-              className="mt-7 inline-flex items-center gap-4 rounded-2xl border border-blue-400/40 bg-blue-500/10 px-6 py-3 text-sm text-white/80 backdrop-blur-md transition hover:-translate-y-1 hover:bg-blue-500/20 hover:shadow-[0_0_25px_rgba(59,130,246,0.35)]"
+              className="mt-6 inline-flex items-center gap-3 rounded-xl border border-blue-400/40 bg-blue-500/10 px-4 py-2.5 text-sm text-white/85 transition-colors hover:bg-blue-500/20"
             >
-              View all projects <span>↗</span>
+              View all projects <span aria-hidden="true">↗</span>
             </Link>
-          </div>
+          </header>
 
-          <div className="mt-6 grid grid-cols-1 gap-4">
-            {projects.map((project) => (
-              <MobileProjectCard
-                key={project.title}
-                project={project}
-                isSelected={selectedProject.title === project.title}
-                onSelect={() => setSelectedProject(project)}
-              />
+          <div className="relative mt-5 grid gap-3 lg:hidden">
+            {projects.map((project, index) => (
+              <Fragment key={project.title}>
+                <MobileProjectCard
+                  project={project}
+                  isSelected={selectedIndex === index}
+                  onSelect={() => setSelectedIndex(index)}
+                />
+                {selectedIndex === index && (
+                  <SelectedProjectPanel selectedProject={selectedProject} selectedIndex={selectedIndex} mobile />
+                )}
+              </Fragment>
             ))}
           </div>
 
-          <SelectedProjectPanel
-            selectedProject={selectedProject}
-            selectedIndex={selectedIndex}
-            onPrevious={goToPreviousProject}
-            onNext={goToNextProject}
-            mobile
-          />
-
-          <div className="mx-auto mt-14 flex max-w-3xl items-center gap-6 text-blue-500/50">
-            <div className="h-px flex-1 bg-blue-400/20" />
-            <span className="text-2xl">✶</span>
-            <div className="h-px flex-1 bg-blue-400/20" />
+          <div className="relative hidden min-w-0 grid-cols-3 items-stretch gap-2 lg:grid xl:grid-cols-4 xl:gap-3">
+            {projects.map((project, index) => (
+              <div
+                key={project.title}
+                data-project-node
+                className={`min-w-0 ${project.size === "featured" ? "col-span-2" : ""} ${index === 2 || index === 5 ? "xl:translate-y-2" : ""}`}
+              >
+                <DesktopProjectNode
+                  project={project}
+                  isSelected={selectedIndex === index}
+                  onSelect={() => setSelectedIndex(index)}
+                />
+              </div>
+            ))}
           </div>
 
-          <p className="mt-6 text-center text-sm leading-7 text-white/40">
-            More projects, experiments and ideas are always in the works.
-          </p>
+          <div data-project-inspector className="relative hidden min-w-0 lg:block">
+            <SelectedProjectPanel
+              selectedProject={selectedProject}
+              selectedIndex={selectedIndex}
+              onPrevious={() => move(-1)}
+              onNext={() => move(1)}
+            />
+          </div>
         </div>
 
-        {/* DESKTOP VERSION */}
-        <div className="hidden lg:block">
-          <div className="absolute left-0 top-8 max-w-[330px]">
-            <p className="font-mono text-sm text-blue-400">/ selected work</p>
-
-            <h2 className="mt-5 text-5xl font-semibold tracking-[-0.04em] text-white">
-              Current Projects
-            </h2>
-
-            <div className="mt-5 h-[3px] w-20 rounded-full bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.9)]" />
-
-            <p className="mt-8 text-lg leading-8 text-white/55">
-              A selection of projects I&apos;ve worked on.
-              Connected by curiosity, creativity and code.
-            </p>
-
-            <Link
-              href="/portfolio"
-              className="mt-8 inline-flex items-center gap-4 rounded-2xl border border-blue-400/40 bg-blue-500/10 px-7 py-3 text-white/80 backdrop-blur-md transition hover:-translate-y-1 hover:bg-blue-500/20 hover:shadow-[0_0_25px_rgba(59,130,246,0.35)]"
-            >
-              View all projects <span>↗</span>
-            </Link>
-          </div>
-
-          <div className="relative mx-auto h-[900px] max-w-[1120px] -translate-x-[170px]">
-            <svg
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
-              viewBox="0 0 1150 900"
-              fill="none"
-            >
-              <path
-                d="M160 430 C300 360, 320 500, 450 360 C560 250, 650 330, 760 250 C870 165, 930 230, 1000 150"
-                stroke="rgba(59,130,246,0.55)"
-                strokeWidth="2"
-                strokeDasharray="6 10"
-              />
-              <path
-                d="M570 335 C680 390, 750 360, 855 430"
-                stroke="rgba(59,130,246,0.45)"
-                strokeWidth="2"
-                strokeDasharray="6 10"
-              />
-              <path
-                d="M570 335 C600 455, 500 520, 420 590"
-                stroke="rgba(59,130,246,0.4)"
-                strokeWidth="2"
-                strokeDasharray="6 10"
-              />
-              <path
-                d="M570 335 C620 500, 710 510, 740 620"
-                stroke="rgba(59,130,246,0.4)"
-                strokeWidth="2"
-                strokeDasharray="6 10"
-              />
-              <path
-                d="M705 315 C830 340, 930 310, 1085 335"
-                stroke="rgba(168,85,247,0.7)"
-                strokeWidth="2"
-              />
-            </svg>
-
-            {projects.map((project) => {
-              const isSelected = selectedProject.title === project.title;
-
-              return (
-                <div key={project.title} className={`absolute ${project.pos}`}>
-                  <DesktopProjectNode
-                    project={project}
-                    isSelected={isSelected}
-                    onSelect={() => setSelectedProject(project)}
-                  />
-                </div>
-              );
-            })}
-          </div>
-
-          <SelectedProjectPanel
-            selectedProject={selectedProject}
-            selectedIndex={selectedIndex}
-            onPrevious={goToPreviousProject}
-            onNext={goToNextProject}
-          />
-
-            <div className="mx-auto mt-[80px] flex max-w-3xl items-center gap-8">
-              <div className="h-px flex-1 bg-blue-400/20" />
-              <img
-                src="/Gifs/mystar.gif"
-                alt="divider gif"
-                className="h-10 w-10 object-contain opacity-80"
-              />
-              <div className="h-px flex-1 bg-blue-400/20" />
-            </div>
-        </div>
+        <ProjectDivider className="mt-12" />
+        <p className="mt-5 text-center text-sm leading-7 text-white/40">
+          More projects, experiments and ideas are always in the works.
+        </p>
       </div>
     </section>
   );

@@ -11,8 +11,8 @@ export default function PageTransitionWrapper({
 }: PageTransitionWrapperProps) {
   return (
     <div
-      className={`relative z-30 min-h-screen transition-all duration-[400ms] ease-out ${
-        isBlurred ? "scale-[1.01] blur-sm" : "scale-100 blur-0"
+      className={`relative z-30 min-h-svh motion-safe:transition-[scale,filter] motion-safe:duration-[400ms] motion-safe:ease-out ${
+        isBlurred ? "motion-safe:blur-sm motion-safe:lg:scale-[1.01]" : "scale-100 blur-0"
       }`}
     >
       {children}

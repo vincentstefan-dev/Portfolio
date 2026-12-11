@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { readAsciiSettings, storeAsciiSettings, type AsciiSettings } from "./asciiSettings";
 
@@ -11,11 +12,9 @@ const AsciiContext = createContext<{
 export function AsciiProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<AsciiSettings | null>(null);
 
-  useEffect(() => {
-    const initialSettings = readAsciiSettings();
-    storeAsciiSettings(initialSettings);
-    setSettings(initialSettings);
-  }, []);
+  useEffect(() => onNextFrame(() => {
+    setSettings(readAsciiSettings());
+  }), []);
 
   useEffect(() => {
     if (settings) storeAsciiSettings(settings);

@@ -597,32 +597,16 @@
   will-change: transform;
 }
 
-/*
- * Makes the actual ThemedNavIcon or Plus child
- * visually 50% larger.
- *
- * The glow span is excluded.
- */
-
-.lab-project-card__visual
-  > :not(.lab-project-card__glow) {
+.lab-project-card__visual .lab-project-card__ascii {
   position: relative;
   z-index: 2;
-  scale: 1.5;
-  transform-origin: center;
+  color: color-mix(in srgb, var(--project-accent) 70%, #f6fcff);
+  font-size: clamp(0.65rem, 1.5vw, 1.2rem);
 }
 
-/*
- * Featured visual container is also 50% larger.
- *
- * Previous:
- * clamp(120px, 13vw, 190px)
- * min-height: 180px
- *
- * New:
- * clamp(180px, 19.5vw, 285px)
- * min-height: 270px
- */
+.lab-project-card--featured .lab-project-card__visual .lab-project-card__ascii {
+  font-size: clamp(0.95rem, 2.2vw, 1.85rem);
+}
 
 .lab-project-card--featured
   .lab-project-card__visual {
@@ -659,7 +643,9 @@
 
 .lab-project-card__title {
   margin: 0;
-  font-family: "Space Mono", monospace;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  color: color-mix(in srgb, var(--project-accent) 70%, #f6fcff);
   font-size: clamp(1.15rem, 1.8vw, 1.6rem);
   line-height: 1.22;
   letter-spacing: -0.045em;
@@ -668,6 +654,11 @@
 .lab-project-card--featured
   .lab-project-card__title {
   font-size: clamp(1.8rem, 3vw, 3.2rem);
+}
+
+.lab-project-card__title-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .lab-project-card__description {
@@ -926,7 +917,26 @@
    TABLET
 ======================================== */
 
-@media (max-width: 1100px) {
+@media (1400px <= width < 1600px) {
+  .lab-project-card__visual,
+  .lab-project-card--placeholder .lab-project-card__visual {
+    width: 90px;
+  }
+
+  .lab-project-card--placeholder .lab-project-card__visual {
+    min-height: 100px;
+  }
+
+  .lab-project-card--featured .lab-project-card__visual {
+    width: clamp(150px, 13vw, 215px);
+  }
+
+  .lab-project-card--featured .lab-project-card__body {
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+}
+
+@media (max-width: 1399px) {
   .lab-projects__header {
     grid-template-columns: 1fr;
     padding-right: 0;
@@ -1122,6 +1132,18 @@
 /* ========================================
    REDUCED MOTION
 ======================================== */
+
+@media (hover: none) {
+  .lab-project-card__visual,
+  .lab-project-card__accent {
+    will-change: auto;
+  }
+
+  .lab-project-card:not(.lab-project-card--placeholder):hover,
+  .lab-project-card:not(.lab-project-card--placeholder):hover .lab-project-card__visual {
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .lab-projects__decoration-image,

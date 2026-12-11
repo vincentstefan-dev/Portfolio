@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
 import dynamic from "next/dynamic";
 
@@ -53,9 +54,9 @@ export default function HomeClient({
     onClose: closeThemeMenu,
   });
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setActiveLogo(pickWeightedLogo());
-  }, []);
+  }), []);
 
   return (
     <main className="relative min-h-svh overflow-x-clip text-white">

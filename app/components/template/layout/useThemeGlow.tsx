@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { useEffect, useState } from "react";
 import {
   basicGlow,
@@ -10,9 +11,9 @@ import {
 export function useThemeGlow(siteMode: string) {
   const [glow, setGlow] = useState<GlowStyle>(basicGlow);
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setGlow(siteMode === "random" ? pickRandomGlow() : basicGlow);
-  }, [siteMode]);
+  }), [siteMode]);
 
   return glow;
 }

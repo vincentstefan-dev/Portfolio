@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -8,7 +9,7 @@ const dialogueLine =
 
 const rotatingAstronautImages = [
   {
-    src: "/Images/Astronaut/Explore1.png",
+    src: "/Images/Astronaut/Explore1.webp",
     alt: "Pixel astronaut crater scene",
   },
   {
@@ -20,7 +21,7 @@ const rotatingAstronautImages = [
     alt: "Pixel astronaut intro",
   },
     {
-    src: "/Images/Astronaut/explore3.png",
+    src: "/Images/Astronaut/explore3.webp",
     alt: "Pixel astronaut intro",
   },
 ];
@@ -59,7 +60,7 @@ export default function AstronautIntroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Background image carousel */}
-      <img
+      <Image fill sizes="100vw" loading="eager"
         key={activeImage.src}
         src={activeImage.src}
         alt={activeImage.alt}

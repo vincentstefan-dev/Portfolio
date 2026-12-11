@@ -1,5 +1,7 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import PointerEffect, { SplitHeading } from "@/app/components/motion/PointerEffect";
 import {
   useEffect,
   useRef,
@@ -62,13 +64,13 @@ export default function PortfolioSelectedProjectsSection() {
      RANDOMIZE TITLE COLORS
   ======================================== */
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setTitleColors(
       createRandomTitleColors(
         SECTION_TITLE.length,
       ),
     );
-  }, []);
+  }), []);
 
   /* ========================================
      DESKTOP BREAKPOINT
@@ -204,7 +206,7 @@ export default function PortfolioSelectedProjectsSection() {
   }
 
   return (
-    <section
+    <PointerEffect as="section" spritesOnly
       className={`${rc.section} relative overflow-hidden`}
     >
       <SelectedProjectsBackground />
@@ -229,7 +231,7 @@ export default function PortfolioSelectedProjectsSection() {
               MAIN TITLE
           ======================================== */}
 
-          <h2
+          <SplitHeading as="h2"
             className={`${rc.title} ${bungee.className}`}
             aria-label={
               SECTION_TITLE
@@ -278,6 +280,7 @@ export default function PortfolioSelectedProjectsSection() {
 
                             return (
                               <span
+                                data-lab-glyph={letter}
                                 key={`${word}-${letterIndex}`}
                                 className={
                                   rc.titleLetter
@@ -310,7 +313,7 @@ export default function PortfolioSelectedProjectsSection() {
                   );
                 },
               )}
-          </h2>
+          </SplitHeading>
 
           {/* ========================================
               SUBTITLE
@@ -358,6 +361,6 @@ export default function PortfolioSelectedProjectsSection() {
           )}
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }

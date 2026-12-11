@@ -430,8 +430,8 @@
 
   .portfolio-allprojects-block-letter {
     font-size: clamp(
-      3rem,
-      14vw,
+      2.5rem,
+      13vw,
       5.5rem
     );
   }

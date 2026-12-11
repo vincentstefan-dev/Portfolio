@@ -123,7 +123,7 @@ export const portfolioDescriptionStyles = {
   ======================================== */
 
   xpWindow:
-    "overflow-hidden rounded-[6px] border border-[#08348f] bg-[#ece9d8] shadow-[4px_6px_0_rgba(0,0,0,0.28),0_0_18px_rgba(164,92,255,0.14)] transition-transform duration-300 ease-out hover:scale-[2.04] lg:absolute lg:w-[clamp(175px,11.5vw,220px)]",
+    "overflow-hidden rounded-[6px] border border-[#08348f] bg-[#ece9d8] shadow-[4px_6px_0_rgba(0,0,0,0.28),0_0_18px_rgba(164,92,255,0.14)] lg:absolute lg:w-[clamp(175px,11.5vw,220px)]",
 
   xpWindowMobile:
     "relative w-full max-w-[330px]",

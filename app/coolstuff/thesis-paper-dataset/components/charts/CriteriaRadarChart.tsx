@@ -102,7 +102,7 @@ export default function CriteriaRadarChart({
       </div>
 
       <div className="h-[320px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 320 }}>
           <RadarChart data={data} outerRadius="72%">
             <PolarGrid stroke={ui.grid} />
 

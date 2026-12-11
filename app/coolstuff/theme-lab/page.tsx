@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, Sparkles, Zap, House } from "lucide-react";
@@ -155,7 +156,7 @@ function ThemeParticle({
 }: ParticleProps) {
   const [particleStyle, setParticleStyle] = useState<React.CSSProperties>({});
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setParticleStyle({
       "--particle-x-a": `${randomBetween(-16, 16).toFixed(1)}px`,
       "--particle-y-a": `${randomBetween(-16, 16).toFixed(1)}px`,
@@ -171,7 +172,7 @@ function ThemeParticle({
       "--particle-pulse-duration": `${randomBetween(2.4, 4.8).toFixed(1)}s`,
       "--particle-delay": `${randomBetween(-7, 0).toFixed(1)}s`,
     } as React.CSSProperties);
-  }, []);
+  }), []);
 
   const sizeClass =
     size === "lg" ? "h-2 w-2" : size === "md" ? "h-1.5 w-1.5" : "h-1 w-1";

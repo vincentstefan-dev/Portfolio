@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -15,11 +16,11 @@ const mainBackground = {
 /* Small center-screen carousel */
 const screenImages = [
   {
-    src: "/Images/Astronaut/family.png",
+    src: "/Images/Astronaut/family.webp",
     alt: "Pixel astronaut portrait",
   },
   {
-    src: "/Images/Astronaut/mendelbrot.png",
+    src: "/Images/Astronaut/mendelbrot.webp",
     alt: "Pixel astronaut intro",
   },
   {
@@ -27,19 +28,19 @@ const screenImages = [
     alt: "Pixel crater scene",
   },
     {
-    src: "/Images/Astronaut/eye1.png",
+    src: "/Images/Astronaut/eye1.webp",
     alt: "Pixel crater scene",
   },
       {
-    src: "/Images/Astronaut/sil1.png",
+    src: "/Images/Astronaut/sil1.webp",
     alt: "Pixel crater scene",
   },
         {
-    src: "/Images/Astronaut/cry.png",
+    src: "/Images/Astronaut/cry.webp",
     alt: "Pixel crater scene",
   },
           {
-    src: "/Images/Astronaut/family2.png",
+    src: "/Images/Astronaut/family2.webp",
     alt: "Pixel crater scene",
   },
 ];
@@ -78,7 +79,7 @@ export default function AstronautIntroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Fixed background image */}
-      <img
+      <Image fill sizes="100vw" loading="eager"
         src={mainBackground.src}
         alt={mainBackground.alt}
         className="absolute inset-0 h-full w-full object-cover object-center image-render-pixel"
@@ -105,7 +106,7 @@ export default function AstronautIntroSection() {
 
           {/* inner screen */}
           <div className="relative aspect-[16/9] overflow-hidden rounded-[12px] border border-white/12 bg-black">
-            <img
+            <Image fill sizes="(max-width: 896px) 58vw, 520px"
               key={activeScreenImage.src}
               src={activeScreenImage.src}
               alt={activeScreenImage.alt}

@@ -20,16 +20,18 @@
   rotate: none;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (min-height: 36rem) {
   .pack {
     display: flex;
-    flex: 1 1 auto;
+    flex: 1 1 0;
     flex-direction: column;
+    min-height: 0;
   }
 
-  .pack:not([data-stage="sealed"]) :global(.rco-pack-table) {
-    flex: 1 1 auto;
-    height: var(--hex-table-height);
+  .pack[data-stage] :global(.rco-pack-table) {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
     container-type: size;
     transition: none;
   }
@@ -37,6 +39,10 @@
   .pack:not([data-stage="sealed"]) :global(.rco-pack-seat) {
     width: min(21.75cqw, 45cqh, 17rem);
     transition-property: translate, rotate;
+  }
+
+  .pack :global(.rco-pack-sealed) {
+    width: min(40cqw, 65cqh, 180px);
   }
 
   .details {
@@ -48,15 +54,8 @@
 .pack :global(.rco-pack-seat:nth-last-child(5)) { --hex-x: 35%; --hex-y: 24%; }
 .pack :global(.rco-pack-seat:nth-last-child(4)) { --hex-x: 35%; --hex-y: 76%; }
 .pack :global(.rco-pack-seat:nth-last-child(3)) { --hex-x: 65%; --hex-y: 24%; }
-.pack :global(.rco-pack-seat:nth-last-child(2)) { --hex-x: 87%; --hex-y: 50%; }
-.pack :global(.rco-pack-seat:last-child) { --hex-x: 65%; --hex-y: 76%; }
-
-.pack :global(.rco-pack-foot) {
-  min-height: 0;
-  margin-top: 0;
-}
-
-.pack :global(.rco-pack-hint:empty) { display: none; }
+.pack :global(.rco-pack-seat:nth-last-child(2)) { --hex-x: 65%; --hex-y: 76%; }
+.pack :global(.rco-pack-seat:last-child) { --hex-x: 87%; --hex-y: 50%; }
 
 .pack :global(.rco-pack-seat .rco-card) {
   aspect-ratio: 1 / 1.05 !important;
@@ -64,15 +63,19 @@
 
 .pack :global(.rco-pack-seat .rco-pack-press:hover) { translate: none; }
 
-.pack[data-stage="sealed"] + .details { display: none; }
-
 .pack :global(.rco-pack-seat:not([data-up]) .rco-face) {
   visibility: hidden;
 }
 
-.pack :global(.rco-pack-wrap) {
+.pack :global(.rco-pack-wrap),
+.pack :global(.rco-back),
+.face {
   background: repeating-linear-gradient(120deg, rgb(147 197 253 / 8%) 0 0.3rem, transparent 0.3rem 1rem),
     linear-gradient(155deg, rgb(37 99 235 / 48%), rgb(2 6 23 / 70%) 65%, rgb(57 210 230 / 22%));
+  background-clip: padding-box;
+}
+
+.pack :global(.rco-pack-wrap) {
   border-color: rgb(147 197 253 / 65%);
 }
 
@@ -86,12 +89,35 @@
 
 .pack :global(.rco-pack-wrap) > * { visibility: hidden; }
 
-.pack :global(.rco-face),
-.pack :global(.rco-back) { background: transparent; }
+.pack :global(.rco-face) { background: transparent; }
+
+.pack :global(.rco-pack-seat .rco-back) {
+  box-shadow: none;
+}
+
+.pack :global(.rco-pack-seat .rco-back)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from 25deg, #39d2e6, #2688ff, #a78bfa, #ff2a8a, #ffd22e, #31e626, #39d2e6);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.38;
+  transition: opacity 160ms ease;
+}
+
+.pack :global(.rco-pack-seat:not([data-up]) .rco-pack-press:is(:hover, :focus-visible) .rco-back)::after {
+  opacity: 1;
+}
+
 
 .backLogo {
   display: block;
   width: 65%;
+  height: auto;
   max-height: 65%;
   object-fit: contain;
   filter: drop-shadow(0 0 0.3rem rgb(96 165 250 / 55%));
@@ -107,9 +133,6 @@
   padding: 5%;
   border: 1px solid var(--service-color);
   border-radius: 0.65rem;
-  background:
-    linear-gradient(145deg, rgb(191 219 254 / 18%), transparent 48%) padding-box,
-    linear-gradient(160deg, rgb(20 43 90 / 68%), rgb(5 13 34 / 72%)) padding-box;
   backdrop-filter: blur(6px);
   box-shadow: inset 0 1px 0 rgb(219 234 254 / 28%), inset 0 -0.5rem 1rem rgb(2 6 23 / 28%);
   text-align: center;
@@ -119,24 +142,10 @@
 .number { font: clamp(0.5rem, 1.4cqw, 0.875rem) monospace; }
 .title { font-size: clamp(0.5rem, 1.8cqw, 1.125rem); line-height: 1.1; }
 
+.playback { display: contents; }
+
 .artViewport {
-  display: block;
-  height: 4lh;
-  overflow: hidden;
-  font: 700 clamp(0.375rem, 1.6cqw, 1rem)/1.05 monospace;
+  --ascii-height: 4lh;
+  --ascii-font: 700 clamp(0.375rem, 1.6cqw, 1rem)/1.05 monospace;
   text-shadow: 0 0 0.4rem #020617;
-}
-
-.artStrip {
-  display: block;
-  white-space: pre;
-  animation: card-art 1.5s steps(3, end) infinite;
-}
-
-@keyframes card-art {
-  to { transform: translateY(-100%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .artStrip { animation: none; }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { Bungee } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,7 +70,7 @@ export default function AboutSection() {
         <div className={rc.layout.leftColumn}>
           <p className={rc.text.eyebrow}>This is me:</p>
 
-          <h1 className={`${rc.text.title} lg:w-[144%]`} style={bungee.style}>
+          <SplitHeading as="h1" className={`${rc.text.title} lg:w-[144%]`} style={bungee.style}>
             M.Sc. in{" "}
             <span className="lg:whitespace-nowrap">
               <span className="text-[#2688FF]">Business</span>,{" "}
@@ -80,14 +81,14 @@ export default function AboutSection() {
             I love to <span className="text-[#2688FF]">code</span> &
             <br />
             to <span className="text-[#FFD22E]">create.</span>
-          </h1>
+          </SplitHeading>
 
           <div className={rc.text.divider} />
 
-          <h2 className={rc.text.subtitle}>
+          <SplitHeading as="h2" className={rc.text.subtitle}>
             Hi, I&apos;m Vincent creator of{" "}
             <span className="animate-rainbow-text font-semibold">Koyote</span>
-          </h2>
+          </SplitHeading>
 
           <p className={rc.text.paragraph}>
             I help people and projects turn rough ideas into digital concepts
@@ -108,18 +109,9 @@ export default function AboutSection() {
               Let&apos;s talk! <span>↗</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                window.scrollBy({
-                  top: window.innerHeight,
-                  behavior: "smooth",
-                });
-              }}
-              className={rc.cta.secondary}
-            >
-              See how I think <span>↓</span>
-            </button>
+            <a href="#process" className={rc.cta.secondary}>
+              See how I think <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
           <div className={rc.profile.mobileWrapper}>
@@ -129,7 +121,6 @@ export default function AboutSection() {
               width={500}
               height={500}
               className={rc.profile.mobileImage}
-              priority
               sizes="(max-width: 1023px) 230px, 0px"
             />
           </div>
@@ -140,9 +131,9 @@ export default function AboutSection() {
             <div className={rc.cards.card}>
               <Code2 className={rc.cards.icon} />
 
-              <h3 className={rc.cards.title}>
+              <SplitHeading as="h3" className={rc.cards.title}>
                 <span className="text-[#39D2E6]">Skills</span>
-              </h3>
+              </SplitHeading>
 
               <p className={rc.cards.body}>
                 Marketing strategy, business analysis, statistics, React,
@@ -153,9 +144,9 @@ export default function AboutSection() {
             <div className={rc.cards.card}>
               <Rocket className={rc.cards.icon} />
 
-              <h3 className={rc.cards.title}>
+              <SplitHeading as="h3" className={rc.cards.title}>
                 Currently <span className="text-[#FF2A8A]">working on</span>
-              </h3>
+              </SplitHeading>
 
               <p className={rc.cards.body}>
                 Koyote, Python-based apps, statistical data projects,
@@ -167,9 +158,9 @@ export default function AboutSection() {
             <div className={rc.cards.cardCentered}>
               <UserRound className={rc.cards.iconCentered} />
 
-              <h3 className={rc.cards.title}>
+              <SplitHeading as="h3" className={rc.cards.title}>
                 Find me <span className="text-[#FFD22E]">online</span>
-              </h3>
+              </SplitHeading>
 
               <p className={rc.cards.smallBody}>
                 Projects, code, experiments, and ways to reach me.

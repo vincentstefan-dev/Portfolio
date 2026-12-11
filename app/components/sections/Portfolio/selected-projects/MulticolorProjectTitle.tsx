@@ -59,6 +59,7 @@ export default function MulticolorProjectTitle({
 
                       return (
                         <span
+                          data-lab-glyph={letter}
                           key={`${letter}-${letterIndex}`}
                           className="inline-block"
                           style={{

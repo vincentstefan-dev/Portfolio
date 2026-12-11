@@ -1,9 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useMemo, useState, type CSSProperties } from "react";
 import { CardPack, themeOf } from "@react-cards-opening/ui";
 import "@react-cards-opening/ui/styles.css";
 import { pickWeightedLogo } from "@/app/components/template/theme/logoUtils";
+import { AsciiArt, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
 import styles from "./serviceCardPack.module.css";
 
 type Service = {
@@ -57,8 +60,8 @@ export default function ServiceCardPack({
   headingClass: string;
 }) {
   const [logo] = useState(pickWeightedLogo);
-  const [deal, setDeal] = useState(0);
   const [opened, setOpened] = useState<string[]>([]);
+  const sectionRef = useAsciiPlayback<HTMLDivElement>(opened.length);
   const [selectedId, setSelectedId] = useState<string>();
   const cards = useMemo(
     () => services.map((service) => ({ ...service, name: service.title, rarity: "common" })),
@@ -69,50 +72,37 @@ export default function ServiceCardPack({
 
   return (
     <>
-      <CardPack
-        key={deal}
-        className={styles.pack}
-        style={{ "--koyote-pack-logo": `url("${logo.src}")` } as CSSProperties}
-        classNames={{
-          backdrop: "[background:transparent]! [box-shadow:none]! [backdrop-filter:none]!",
-          sideButton: "hidden!",
-        }}
-        actions={
-          <button
-            type="button"
-            className="rounded-md border border-blue-300/35 px-3 py-1.5 font-mono text-sm text-blue-100"
-            onClick={() => {
-              setOpened([]);
-              setSelectedId(undefined);
-              setDeal((current) => current + 1);
-            }}
-          >
-            Reopen pack
-          </button>
-        }
-        cards={cards}
-        opened={opened}
-        onOpen={(id) => {
-          setOpened((current) => current.includes(id) ? current : [...current, id]);
-          setSelectedId(id);
-        }}
-        theme={theme}
-        effects={false}
-        labels={{ tear: "Tear open the Koyote service pack", flip: "Reveal a service", done: "Finish opening", hint: () => "" }}
-        readingOf={(card) => [card.title]}
-        renderBack={() => <img className={styles.backLogo} src={logo.src} alt="" draggable={false} />}
-        renderFace={(card) => opened.includes(card.id) ? (
-          <span className={styles.face} style={{ "--service-color": card.color } as CSSProperties}>
-            <span className={styles.number}>[{card.n}]</span>
-            {serviceArt[card.id] && (
-              <span className={styles.artViewport} aria-hidden="true">
-                <span className={styles.artStrip}>{serviceArt[card.id].join("\n")}</span>
-              </span>
-            )}
-            <strong className={`${styles.title} ${headingClass}`}>{card.title}</strong>
-          </span>
-        ) : null}
-      />
+      <div ref={sectionRef} className={styles.playback}>
+        <CardPack
+          className={styles.pack}
+          style={{ "--koyote-pack-logo": `url("${logo.src}")` } as CSSProperties}
+          classNames={{
+            backdrop: "[background:transparent]! [box-shadow:none]! [backdrop-filter:none]!",
+            foot: "hidden!",
+          }}
+          cards={cards}
+          opened={opened}
+          onOpen={(id) => {
+            setOpened((current) => current.includes(id) ? current : [...current, id]);
+            setSelectedId(id);
+          }}
+          theme={theme}
+          effects={false}
+          labels={{ tear: "Tear open the Koyote service pack", flip: "Reveal a service" }}
+          readingOf={(card) => [card.title]}
+          renderBack={() => <Image width={1536} height={1024} sizes="180px" className={styles.backLogo} src={logo.src} alt="" draggable={false} />}
+          renderFace={(card) => opened.includes(card.id) ? (
+            <span className={styles.face} style={{ "--service-color": card.color } as CSSProperties}>
+              <span className={styles.number}>[{card.n}]</span>
+              {serviceArt[card.id] && (
+                <AsciiArt frames={serviceArt[card.id]} className={styles.artViewport} />
+              )}
+              <strong className={`${styles.title} ${headingClass}`}>{card.title}</strong>
+            </span>
+          ) : null}
+        />
+      </div>
+      <span className="sr-only" role="status">{opened.length === cards.length ? "All services revealed" : ""}</span>
       {selected && (
         <div className={`${styles.details} rounded-xl border border-blue-300/25 bg-slate-950/55 p-3 text-slate-100`}>
           <div role="group" aria-label="Read a revealed service" className="mb-2 flex flex-wrap gap-2">
@@ -130,7 +120,7 @@ export default function ServiceCardPack({
             ))}
           </div>
           <div aria-live="polite">
-            <h3 className={`${headingClass} text-base`} style={{ color: selected.color }}>{selected.title}</h3>
+            <SplitHeading as="h3" className={`${headingClass} text-base`} style={{ color: selected.color }}>{selected.title}</SplitHeading>
             <p className="mt-1 font-mono text-sm leading-snug sm:text-base">{selected.text}</p>
           </div>
         </div>

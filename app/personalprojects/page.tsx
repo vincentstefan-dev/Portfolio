@@ -42,7 +42,7 @@ const menuItems: MenuItem[] = [
     label: "Astronaut",
     icon: Eye,
     href: "/coolstuff/Astronaut",
-    gif: "/Images/Astronaut/main.png",
+    gif: "/Images/Astronaut/main.webp",
   },
 ];
 

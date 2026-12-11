@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import dynamic from "next/dynamic";
 import { Bungee } from "next/font/google";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
@@ -89,10 +91,10 @@ export default function ServicesSection() {
           <div className={rc.mobile.panel}>
             <p className={rc.mobile.eyebrow}>02 &gt; What I do</p>
 
-            <h2 className={rc.mobile.heading}>
+            <SplitHeading as="h2" className={rc.mobile.heading}>
               From strategy to interface, I help brands shape digital concepts
               that are clear, functional, and ready to grow.
-            </h2>
+            </SplitHeading>
 
             <Link href="/contact" className={rc.cta.project}>
               ● Start a project
@@ -104,7 +106,7 @@ export default function ServicesSection() {
           <div className={rc.mobile.panel}>
             <div className={rc.mobile.aboutHeader}>
               <div className={rc.mobile.aboutImageWrapper}>
-                <img
+                <Image width={120} height={120}
                   src="/aboutme/about-me3.png"
                   alt="Vincent"
                   className={rc.mobile.aboutImage}
@@ -147,7 +149,7 @@ export default function ServicesSection() {
             <div className={rc.desktop.aboutBlock}>
               <div className={rc.desktop.aboutHeader}>
                 <div className={rc.desktop.aboutImageWrapper}>
-                  <img
+                  <Image width={120} height={120}
                     src="/aboutme/about-me3.png"
                     alt="Vincent"
                     className={rc.desktop.aboutImage}
@@ -175,10 +177,10 @@ export default function ServicesSection() {
             <div className={rc.desktop.mainGlow} />
 
             <div className={rc.desktop.mainContent}>
-              <h1 className={rc.desktop.headline}>
+              <SplitHeading as="h1" className={rc.desktop.headline}>
                 A six-part system for shaping ideas into clear, functional, and
                 ready to launch digital work.
-              </h1>
+              </SplitHeading>
             </div>
 
             {desktop === true && pack}
@@ -208,13 +210,13 @@ function AsciiMishi() {
     if (!stage || !frame) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const frameDuration = 7_000 / mishiFrames.length;
+    const frameDuration = Math.max(1000 / 30, 7_000 / mishiFrames.length);
     let visible = false;
     let index = 0;
     let timer: number | undefined;
 
     function updatePlayback() {
-      window.clearInterval(timer);
+      if (timer !== undefined) cancelAnimationFrame(timer);
       timer = undefined;
       const active = visible && !document.hidden && !reducedMotion.matches;
       if (stage) stage.dataset.playing = String(active);
@@ -226,10 +228,15 @@ function AsciiMishi() {
       if (!active) return;
 
       const start = performance.now() - index * frameDuration;
-      timer = window.setInterval(() => {
-        index = Math.floor((performance.now() - start) / frameDuration) % mishiFrames.length;
-        frame.textContent = mishiFrames[index];
-      }, frameDuration);
+      function tick(now: number) {
+        const next = Math.floor((now - start) / frameDuration) % mishiFrames.length;
+        if (next !== index && frame) {
+          index = next;
+          frame.textContent = mishiFrames[index];
+        }
+        timer = requestAnimationFrame(tick);
+      }
+      timer = requestAnimationFrame(tick);
     }
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -242,7 +249,7 @@ function AsciiMishi() {
 
     return () => {
       observer.disconnect();
-      window.clearInterval(timer);
+      if (timer !== undefined) cancelAnimationFrame(timer);
       reducedMotion.removeEventListener("change", updatePlayback);
       document.removeEventListener("visibilitychange", updatePlayback);
     };

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import { useCallback, useEffect, useState } from "react";
 
 type UpdatePopupProps = {
   id: string;
@@ -19,10 +20,10 @@ export default function UpdatePopup({
   const [visible, setVisible] = useState(false);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     sessionStorage.setItem(`popup-${id}`, "true");
     setVisible(false);
-  };
+  }, [id]);
 
   const playOkSound = () => {
     const audio = new Audio("/Audio/logoaudio.mp3");
@@ -42,15 +43,15 @@ export default function UpdatePopup({
     const dismissed = sessionStorage.getItem(`popup-${id}`);
 
     if (!dismissed) {
-      setVisible(true);
+      const cancelOpen = onNextFrame(() => setVisible(true));
+      const timer = setTimeout(handleClose, duration);
 
-      const timer = setTimeout(() => {
-        handleClose();
-      }, duration);
-
-      return () => clearTimeout(timer);
+      return () => {
+        cancelOpen();
+        clearTimeout(timer);
+      };
     }
-  }, [id, duration]);
+  }, [id, duration, handleClose]);
 
   return (
     <AnimatePresence>

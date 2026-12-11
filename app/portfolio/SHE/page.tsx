@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useAnimationFrame } from "framer-motion";
@@ -37,6 +39,7 @@ type FloatingWord = {
   duration: number;
   delay: number;
   opacity: number;
+  repeatDelay: number;
   driftX: number;
   driftY: number;
 };
@@ -95,6 +98,7 @@ function generateFloatingWords(): FloatingWord[] {
     duration: Math.random() * 8 + 8,
     delay: Math.random() * 5,
     opacity: Math.random() * 0.12 + 0.04,
+    repeatDelay: Math.random() * 4 + 2,
     driftX: Math.random() * 24 - 12,
     driftY: Math.random() * 20 - 10,
   }));
@@ -173,12 +177,12 @@ export default function SheLandingHero() {
   const [stars, setStars] = useState<Star[]>([]);
   const [floatingWords, setFloatingWords] = useState<FloatingWord[]>([]);
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setMounted(true);
     setPlayIntro(true);
     setStars(generateStars());
     setFloatingWords(generateFloatingWords());
-  }, []);
+  }), []);
 
   // ============================
   // RIPPLE + CURSOR SHIMMER SYSTEM
@@ -330,7 +334,7 @@ export default function SheLandingHero() {
               duration: word.duration,
               delay: word.delay,
               repeat: Infinity,
-              repeatDelay: Math.random() * 4 + 2,
+              repeatDelay: word.repeatDelay,
               ease: "easeInOut",
             }}
           >
@@ -422,7 +426,8 @@ export default function SheLandingHero() {
 
       <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2">
         <div className="flex items-center gap-2">
-          <img
+          <Image
+            width={20} height={20}
             src="/Gifs/mystar.gif"
             alt="Vincent Lambour logo"
             className="h-5 w-5 object-contain opacity-90"

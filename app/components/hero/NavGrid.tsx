@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import ThemedNavIcon from "@/app/components/template/theme/ThemedNavIcon";
 
@@ -72,7 +73,8 @@ export default function NavGrid({ items, glow, onOpenTheme }: NavGridProps) {
           "
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-xl">
-            <img
+            <Image
+              width={50} height={50}
               src={themeButtonGif}
               alt=""
               className="pointer-events-none h-[50px] w-[50px] object-contain transition duration-300 md:group-hover:scale-[1.35]"

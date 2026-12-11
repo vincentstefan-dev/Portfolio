@@ -1,9 +1,12 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { coolstuffRc as rc } from "@/app/coolstuff/coolstuffResponsiveConfig";
 
+import { Bungee } from "next/font/google";
+import PointerEffect, { PointerSprite, PointerWord } from "@/app/components/motion/PointerEffect";
 import "./cool-stuff-intro.css";
+
+const bungee = Bungee({ subsets: ["latin"], weight: "400" });
 
 type EnterLabLetterData = {
   char: string;
@@ -270,7 +273,7 @@ function getFloatingAssetStyle(
 
 function EnterLabTitle() {
   return (
-    <span aria-hidden="true" className={rc.introduction.enterTitle}>
+    <PointerEffect aria-hidden="true" className={rc.introduction.enterTitle}>
       {enterLabLetters.map((letter, index) => {
         if (letter.char === " ") {
           return (
@@ -296,12 +299,13 @@ function EnterLabTitle() {
             key={`enter-lab-${index}`}
             className={rc.introduction.enterLetter}
             style={letterStyle}
+            data-lab-glyph={letter.char}
           >
             {letter.char}
           </span>
         );
       })}
-    </span>
+    </PointerEffect>
   );
 }
 
@@ -314,15 +318,10 @@ export default function Introduction() {
       <div className={rc.introduction.contentRow}>
         <div className={rc.introduction.leftColumn}>
           <div className={rc.introduction.leftContent}>
-            <Image
-              src="/website-icons/coolstuff.webp"
-              alt="Cool Stuff"
-              width={1672}
-              height={941}
-              priority
-              draggable={false}
-              className={rc.introduction.heroImage}
-            />
+            <PointerEffect as="h1" aria-label="Cool Stuff!" className={`cool-stuff-heading ${bungee.className}`}>
+              <span className="cool-stuff-heading__row" aria-hidden="true"><PointerWord text="COOL" /></span>
+              <span className="cool-stuff-heading__row" aria-hidden="true"><PointerWord text="STUFF!" /></span>
+            </PointerEffect>
 
             <a
               href="#lab-introduction"
@@ -345,10 +344,10 @@ export default function Introduction() {
           className={rc.introduction.rightColumn}
           aria-hidden="true"
         >
-          <div className={rc.introduction.assetStage}>
+          <PointerEffect as="div" className={rc.introduction.assetStage}>
             {floatingAssets.map(({ name, ...image }) => (
               <div key={name} className={rc.introduction.assets[name]}>
-                <Image
+                <PointerSprite
                   {...image}
                   alt=""
                   className={rc.introduction.assetImage}
@@ -357,7 +356,7 @@ export default function Introduction() {
                 />
               </div>
             ))}
-          </div>
+          </PointerEffect>
         </div>
       </div>
     </section>

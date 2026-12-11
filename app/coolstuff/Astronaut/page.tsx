@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 export default function AstronautIntroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Background image */}
-      <img
-        src="/Images/Astronaut/astronaut-intro 2.png"
+      <Image fill sizes="100vw" loading="eager"
+        src="/Images/Astronaut/astronaut-intro 2.webp"
         alt="Pixel astronaut portrait"
         className="absolute inset-0 h-full w-full object-cover object-center image-render-pixel"
         draggable={false}

@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ReactNode, CSSProperties, MouseEvent } from "react";
 import Link from "next/link";
+import { Bungee } from "next/font/google";
 import {
   ArrowUpRight,
   Mail,
@@ -13,6 +16,22 @@ import {
   Plus,
 } from "lucide-react";
 import { goodbyeRc as rc } from "./config/goodbyeConfig";
+import { AsciiArt, AsciiLine, AsciiStar, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
+
+const bungee = Bungee({ subsets: ["latin"], weight: "400" });
+
+
+const heartFrames = [
+  " .+. .+. \n +++++++ \n  +++++  \n   +++   \n    +    ",
+  " .*.*.*. \n ******* \n  *****  \n   ***   \n    *    ",
+  " .#.#.#. \n ####### \n  #####  \n   ###   \n    #    ",
+];
+
+const catFrames = [
+  "  /\\_/\\  \n ( o.o ) \n  > ^ <  \n  /   \\  \n (_____) ",
+  "  /\\_/\\  \n ( -.- ) \n  > ^ <  \n  /   \\  \n (_____) ",
+  "  /\\_/\\  \n ( o.o ) \n  > ^ <  \n  /   \\~ \n (_____) ",
+];
 
 type FireworkSpark = {
   id: number;
@@ -21,33 +40,26 @@ type FireworkSpark = {
   tx: number;
   ty: number;
   size: number;
+  glyph: string;
   color: string;
 };
 
 export default function GoodbyeSection() {
+  const sectionRef = useAsciiPlayback();
+
   return (
-    <section className={rc.section}>
+    <section ref={sectionRef} className={rc.section}>
       <BackgroundDecor />
 
       <div className={rc.shell}>
-        <div className={rc.mobile.wrapper}>
-          <div className={rc.mobile.introPanel}>
+        <div className={rc.layout}>
+          <div className={rc.introPanel}>
             <IntroContent />
           </div>
-
-          <ContactPanel />
-
-          <div className={rc.mobile.blobPanel}>
-            <BlobStatus />
-          </div>
-        </div>
-
-        <div className={rc.desktop.wrapper}>
-          <IntroContent />
           <ContactPanel />
         </div>
 
-        <div className={rc.desktop.blobWrapper}>
+        <div className={rc.signoff}>
           <BlobStatus />
         </div>
       </div>
@@ -69,9 +81,9 @@ function BackgroundDecor() {
 
       <div className={rc.background.smallDot} />
 
-      <div className={rc.background.star}>✶</div>
+      <div className={rc.background.star}><AsciiStar className="text-[#FFD22E]/70" /></div>
 
-      <div className={rc.background.sparkle}>✧</div>
+      <div className={rc.background.sparkle}><AsciiStar className="text-[#39D2E6]/65" /></div>
     </>
   );
 }
@@ -84,12 +96,11 @@ function IntroContent() {
         Final Signal
       </div>
 
-      <h2 className={rc.intro.title}>
-        Goodbye,
+      <SplitHeading as="h2" className={`${rc.intro.title} ${bungee.className}`}>
+        <span className="text-[#2688FF]">Goodbye,</span>
         <br />
-        for now
-        <span className={rc.intro.titleDot}>.</span>
-      </h2>
+        for <span className="text-[#39D2E6]">now.</span>
+      </SplitHeading>
 
       <p className={rc.intro.subtitle}>
         If you like my work, let&apos;s build something meaningful together.
@@ -144,16 +155,10 @@ function IntroContent() {
 }
 
 function FireworkPortal({ sparks }: { sparks: FireworkSpark[] }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted || sparks.length === 0) return null;
+  if (sparks.length === 0) return null;
 
   return createPortal(
-    <div className={rc.fireworks.portal}>
+    <div className={rc.fireworks.portal} aria-hidden="true">
       {sparks.map((spark) => (
         <span
           key={spark.id}
@@ -162,15 +167,16 @@ function FireworkPortal({ sparks }: { sparks: FireworkSpark[] }) {
             {
               left: `${spark.x}px`,
               top: `${spark.y}px`,
-              width: `${spark.size}px`,
-              height: `${spark.size}px`,
-              backgroundColor: spark.color,
-              boxShadow: `0 0 12px ${spark.color}, 0 0 28px ${spark.color}`,
+              fontSize: `${spark.size}px`,
+              color: spark.color,
+              textShadow: `0 0 8px ${spark.color}`,
               "--tx": `${spark.tx}px`,
               "--ty": `${spark.ty}px`,
             } as CSSProperties
           }
-        />
+        >
+          {spark.glyph}
+        </span>
       ))}
     </div>,
     document.body
@@ -179,6 +185,9 @@ function FireworkPortal({ sparks }: { sparks: FireworkSpark[] }) {
 
 function ContactPanel() {
   const [fireworks, setFireworks] = useState<FireworkSpark[]>([]);
+  const clearBurst = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(clearBurst.current), []);
 
   const triggerFireworks = (event: MouseEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -195,11 +204,13 @@ function ContactPanel() {
       "#4ade80",
     ];
 
-    const sparkCount = 90;
+    const sparkCount = 32;
+    const glyphs = ["*", "+", ".", "x"];
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const burst = Array.from({ length: sparkCount }, (_, i) => {
       const angle = (Math.PI * 2 * i) / sparkCount;
-      const distance = 90 + Math.random() * 190;
+      const distance = reducedMotion ? 0 : 65 + Math.random() * 140;
 
       return {
         id: Date.now() + i,
@@ -207,14 +218,16 @@ function ContactPanel() {
         y: originY,
         tx: Math.cos(angle) * distance,
         ty: Math.sin(angle) * distance,
-        size: 4 + Math.random() * 7,
+        size: 10 + Math.random() * 9,
+        glyph: glyphs[i % glyphs.length],
         color: colors[Math.floor(Math.random() * colors.length)],
       };
     });
 
     setFireworks(burst);
 
-    window.setTimeout(() => {
+    window.clearTimeout(clearBurst.current);
+    clearBurst.current = window.setTimeout(() => {
       setFireworks([]);
     }, 1200);
   };
@@ -227,10 +240,10 @@ function ContactPanel() {
         <div className={rc.contact.glow} />
 
         <div className={rc.contact.header}>
-          <div className={rc.contact.badge}>
+          <SplitHeading as="h3" className={`${rc.contact.badge} ${bungee.className}`}>
             Let&apos;s Talk!
             <span className={rc.contact.badgeDot} />
-          </div>
+          </SplitHeading>
 
           <button
             type="button"
@@ -246,6 +259,7 @@ function ContactPanel() {
           <ContactRow
             icon={<Mail className="h-5 w-5 sm:h-6 sm:w-6" />}
             label="Email"
+            accent="text-[#39D2E6]"
             value="Vincentstefan@Icloud.com"
             href="mailto:Vincentstefan@Icloud.com"
           />
@@ -253,6 +267,7 @@ function ContactPanel() {
           <ContactRow
             icon={<Globe className="h-5 w-5 sm:h-6 sm:w-6" />}
             label="Portfolio"
+            accent="text-[#FF2A8A]"
             value="The studio."
             href="/portfolio"
           />
@@ -260,6 +275,7 @@ function ContactPanel() {
           <ContactRow
             icon={<Clock3 className="h-5 w-5 text-emerald-400 sm:h-6 sm:w-6" />}
             label="Availability"
+            accent="text-[#FFD22E]"
             value="Open for freelance & collaborations"
             href="/contact"
           />
@@ -267,6 +283,7 @@ function ContactPanel() {
           <ContactRow
             icon={<Sparkles className="h-5 w-5 text-cyan-300 sm:h-6 sm:w-6" />}
             label="Let’s start somewhere"
+            accent="text-[#2688FF]"
             value="Send me your idea, even if it’s messy, we can shape it together 👾 ."
             href="/contact"
           />
@@ -281,11 +298,7 @@ function ContactPanel() {
               </span>
             </div>
 
-            <img
-              src="/Gifs/REDHEART.gif"
-              alt=""
-              className={rc.contact.footerHeart}
-            />
+            <AsciiArt frames={heartFrames} className="shrink-0 text-[#FF2A8A]" />
           </div>
         </div>
       </div>
@@ -297,7 +310,7 @@ function BlobStatus() {
   return (
     <>
         <div className={rc.blob.imageWrapper}>
-          <img
+          <Image width={1536} height={1024} sizes="180px"
             src="/logos/8BIT.webp"
             alt=""
             className={`${rc.blob.image} scale-[1.2] object-contain`}
@@ -308,16 +321,12 @@ function BlobStatus() {
         <span>Thanks for Watching</span>
 
         <div className={rc.blob.line}>
-          <span className={rc.blob.lineDot} />
+          <AsciiLine className="w-full" />
         </div>
 
         <span className={rc.blob.seeYou}>
           See you!
-          <img
-            src="/Gifs/Mishi/MISHI1.gif"
-            alt=""
-            className={rc.blob.mishiIcon}
-          />
+          <AsciiArt frames={catFrames} className="shrink-0 text-[#FFD22E]" />
         </span>
       </div>
     </>
@@ -327,18 +336,19 @@ function BlobStatus() {
 type ContactRowProps = {
   icon: ReactNode;
   label: string;
+  accent: string;
   value: string;
   href: string;
 };
 
-function ContactRow({ icon, label, value, href }: ContactRowProps) {
+function ContactRow({ icon, label, accent, value, href }: ContactRowProps) {
   return (
     <Link href={href} className={rc.contactRow.link}>
       <div className={rc.contactRow.left}>
         <div className={rc.contactRow.iconBox}>{icon}</div>
 
         <div className={rc.contactRow.textBox}>
-          <h3 className={rc.contactRow.label}>{label}</h3>
+          <h4 className={`${rc.contactRow.label} ${bungee.className} ${accent}`}>{label}</h4>
 
           <p className={rc.contactRow.value}>{value}</p>
         </div>

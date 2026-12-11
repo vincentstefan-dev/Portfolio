@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 import { useRotatingCTA } from "@/app/components/template/layout/useRotatingCTA";
@@ -30,7 +31,8 @@ export default function HeroCTA({ fontClass }: HeroCTAProps) {
           className="flex items-center justify-center"
         >
           {cta.type === "image" ? (
-            <img
+            <Image
+              width={100} height={100}
               src={cta.value}
               alt=""
               aria-hidden="true"

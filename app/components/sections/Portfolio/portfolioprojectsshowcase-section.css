@@ -855,15 +855,11 @@
   h3 {
   margin: 0;
 
-  color: white;
-
-  font-family:
-    Arial,
-    sans-serif;
+  color: color-mix(in srgb, var(--project-accent) 78%, white);
 
   font-size: 22px;
 
-  font-weight: 600;
+  font-weight: 400;
 
   line-height: 1.05;
 }
@@ -1149,8 +1145,16 @@
 
   .portfolio-projects-showcase-card--featured
     .portfolio-projects-showcase-card__body {
-    padding:
-      26px 18px 20px;
+    padding: 26px 18px 20px;
+  }
+
+  .portfolio-projects-showcase-card .portfolio-projects-showcase-card__description {
+    font-size: 13px;
+  }
+
+  .portfolio-projects-showcase-card__category,
+  .portfolio-projects-showcase-card__footer {
+    font-size: 11px;
   }
 
   .portfolio-projects-showcase-card--featured

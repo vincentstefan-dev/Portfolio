@@ -241,7 +241,7 @@ export default function RankingBarChart({
       </div>
 
       <div className="h-[460px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 460 }}>
           <BarChart
             data={data}
             layout="vertical"

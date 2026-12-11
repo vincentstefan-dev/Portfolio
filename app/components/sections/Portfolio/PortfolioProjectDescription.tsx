@@ -1,13 +1,14 @@
 "use client";
 
+import PointerEffect, { SplitHeading } from "@/app/components/motion/PointerEffect";
 import {
   type ReactNode,
   useRef,
   useState,
 } from "react";
 
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { Bungee } from "next/font/google";
 import {
   ArrowLeft,
@@ -117,7 +118,9 @@ function MulticolorTitle({
   title: string;
   offset?: number;
 }) {
-  let letterIndex = 0;
+  const wordOffsets = title.split(" ").map((_, index, words) =>
+    words.slice(0, index).reduce((length, word) => length + word.length, 0)
+  );
 
   return (
     <span aria-label={title}>
@@ -140,15 +143,15 @@ function MulticolorTitle({
                 ) => {
                   const color =
                     TITLE_COLORS[
-                      (letterIndex +
+                      (wordOffsets[wordIndex] + index +
                         offset) %
                         TITLE_COLORS.length
                     ];
 
-                  letterIndex += 1;
 
                   return (
                     <span
+                      data-lab-glyph={letter}
                       key={`${letter}-${index}`}
                       className={
                         rc.infoTitleLetter
@@ -273,7 +276,7 @@ export default function PortfolioProjectDescription() {
   }
 
   return (
-    <section
+    <PointerEffect as="section" spritesOnly trackScroll
       className={rc.section}
     >
       <div
@@ -622,7 +625,7 @@ export default function PortfolioProjectDescription() {
           )}
         </div>
       </div>
-    </section>
+    </PointerEffect>
   );
 }
 
@@ -645,14 +648,14 @@ function InfoBlock({
         rc.infoBlock
       }
     >
-      <h2
+      <SplitHeading as="h2" aria-label={title}
         className={`${rc.infoTitle} ${bungee.className}`}
       >
         <MulticolorTitle
           title={title}
           offset={colorOffset}
         />
-      </h2>
+      </SplitHeading>
 
       <div
         className={
@@ -702,6 +705,7 @@ function XpImageWindow({
 }) {
   return (
     <div
+      data-lab-window
       className={`${rc.xpWindow} ${
         mobile
           ? rc.xpWindowMobile
@@ -737,6 +741,7 @@ function XpImageWindow({
           className={
             rc.xpControls
           }
+          aria-hidden="true"
         >
           <span
             className={
@@ -769,11 +774,7 @@ function XpImageWindow({
           rc.xpBody
         }
       >
-        <div
-          className={
-            rc.xpImageFrame
-          }
-        >
+        <div className={rc.xpImageFrame}>
           <Image
             src={src}
             alt={alt}

@@ -29,7 +29,9 @@
   z-index: 2147483647;
 
   display: block;
-  border-radius: 999px;
+  font-family: monospace;
+  font-weight: 700;
+  line-height: 1;
 
   pointer-events: none;
   will-change: transform, opacity;

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -60,7 +61,7 @@ export default function AstronautIntroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Background image carousel */}
-      <img
+      <Image fill sizes="100vw" loading="eager"
         key={activeImage.src}
         src={activeImage.src}
         alt={activeImage.alt}

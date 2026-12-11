@@ -1,5 +1,6 @@
 "use client";
 
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -171,10 +172,10 @@ export default function SheDiagnosisPage() {
   const [activeNode, setActiveNode] = useState<NodeKey>("language");
   const [activeStep, setActiveStep] = useState<ProcessStepId>("source");
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setMounted(true);
     setStars(generateStars());
-  }, []);
+  }), []);
 
   const activeNodeData = useMemo(
     () => capsuleNodes.find((node) => node.id === activeNode) ?? capsuleNodes[0],

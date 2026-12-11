@@ -1,0 +1,50 @@
+.word { white-space: nowrap; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lettering :is([data-lab-glyph], [data-lab-sprite]) {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    translate: var(--split-x, 0px) var(--split-y, 0px);
+    rotate: var(--split-angle, 0deg);
+    transition: translate 140ms ease-out, rotate 140ms ease-out;
+  }
+
+  .lettering :is([data-lab-glyph], [data-lab-sprite])::after {
+    content: attr(data-lab-glyph);
+    content: attr(data-lab-glyph) / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: inherit;
+    opacity: calc(var(--split-strength, 0) * 0.55);
+    text-shadow: none;
+    translate: calc(var(--split-x, 0px) * -0.75 + 2px)
+      calc(var(--split-y, 0px) * -0.7);
+    transition: opacity 140ms ease-out, translate 140ms ease-out;
+    pointer-events: none;
+  }
+  .lettering [data-lab-sprite] {
+    display: block;
+  }
+
+  .lettering [data-lab-sprite]::after {
+    content: "";
+    background: var(--lab-sprite) center / contain no-repeat;
+    image-rendering: pixelated;
+    opacity: calc(var(--split-strength, 0) * 0.3);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lettering [data-lab-window] {
+    transform: translate(var(--split-x, 0px), var(--split-y, 0px))
+      rotate(var(--split-angle, 0deg));
+    box-shadow:
+      calc(var(--split-x, 0px) * -0.75) calc(var(--split-y, 0px) * -0.7)
+        rgb(120 178 255 / calc(var(--split-strength, 0) * 0.4)),
+      4px 6px 0 rgb(0 0 0 / 28%),
+      0 0 18px rgb(164 92 255 / 14%);
+    transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+  }
+}

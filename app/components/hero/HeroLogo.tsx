@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 type Logo = {
@@ -23,7 +24,8 @@ export default function HeroLogo({ logo }: HeroLogoProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, ease: "easeOut" }}
       >
-        <img
+        <Image
+          width={1536} height={1024} sizes="(min-width: 1024px) 520px, (min-width: 768px) 450px, 190px"
           src={logo.src}
           alt="Koyote"
           className={logo.className ?? ""}

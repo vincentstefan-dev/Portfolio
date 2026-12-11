@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
+import PointerEffect, { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bungee } from "next/font/google";
@@ -141,7 +144,7 @@ export default function PortfolioHeroSection() {
   |--------------------------------------------------------------------------
   */
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     const totalWeight = LOGO_BANK.reduce(
       (sum, logo) => sum + (logo.weight ?? 1),
       0,
@@ -159,7 +162,7 @@ export default function PortfolioHeroSection() {
     }
 
     setActiveLogo(LOGO_BANK[0]);
-  }, []);
+  }), []);
 
   /*
   |--------------------------------------------------------------------------
@@ -167,18 +170,18 @@ export default function PortfolioHeroSection() {
   |--------------------------------------------------------------------------
   */
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setWordColors(createRandomWordColors());
-  }, []);
+  }), []);
 
   return (
-    <section className={rc.section}>
+    <PointerEffect as="section" spritesOnly className={rc.section}>
       {/* ========================================
           LOGO
       ======================================== */}
 
       <Link href="/portfolio" className={rc.logoLink}>
-        <img
+        <Image width={1536} height={1024} sizes="135px"
           src={activeLogo.src}
           alt={activeLogo.alt}
           className={`${rc.logoImage} ${activeLogo.glow}`}
@@ -207,7 +210,7 @@ export default function PortfolioHeroSection() {
             ======================================== */}
 
             <PortfolioHeroDecorations mode="mobile">
-              <h1 className={`${rc.title} ${bungee.className}`}>
+              <SplitHeading as="h1" aria-label={HERO_WORDS.map(({ word }) => word).join(" ")} className={`${rc.title} ${bungee.className}`}>
                 {HERO_WORDS.map(
                   ({ word, className }, wordIndex) => (
                     <span
@@ -216,6 +219,7 @@ export default function PortfolioHeroSection() {
                     >
                       {word.split("").map((letter, letterIndex) => (
                         <span
+                          data-lab-glyph={letter}
                           key={`${word}-${letterIndex}`}
                           className="inline-block"
                           style={{
@@ -231,7 +235,7 @@ export default function PortfolioHeroSection() {
                     </span>
                   ),
                 )}
-              </h1>
+              </SplitHeading>
             </PortfolioHeroDecorations>
 
             {/* ========================================
@@ -288,6 +292,6 @@ export default function PortfolioHeroSection() {
           </PortfolioHeroDecorations>
         </div>
       </main>
-    </section>
+    </PointerEffect>
   );
 }

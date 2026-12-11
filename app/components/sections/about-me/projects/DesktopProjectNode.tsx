@@ -1,3 +1,4 @@
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import type { ProjectItem } from "./types";
 import { getColorClasses } from "./colors";
 import TiltImage from "./TiltImage";
@@ -17,23 +18,20 @@ export default function DesktopProjectNode({
     <button
       type="button"
       onClick={onSelect}
-      className={`group relative z-10 block rounded-[24px] border bg-white/5 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_48px_rgba(34,211,238,0.25)] ${
-      project.size === "featured" ? "w-[250px] min-h-[410px] p-7" : "w-[185px] min-h-[390px] p-5"      } ${
-        isSelected
-          ? colors.selected
-          : "border-white/10 shadow-[0_0_22px_rgba(59,130,246,0.16)]"
+      aria-pressed={isSelected}
+      className={`group relative z-10 block h-full w-full overflow-hidden rounded-2xl border bg-slate-950/65 p-3 text-left transition-colors duration-200 hover:bg-slate-900/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${
+        isSelected ? colors.selected : "border-white/15"
       }`}
     >
       <span
         className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-sm transition group-hover:scale-110 ${colors.badge}`}
       >
-        ↗
+        <span aria-hidden="true">↗</span>
       </span>
 
       <TiltImage
         src={project.img}
         alt={project.title}
-        isFeatured={project.size === "featured"}
       />
 
       <p
@@ -42,15 +40,14 @@ export default function DesktopProjectNode({
         {project.type}
       </p>
 
-      <h3
-        className={`mt-2 font-semibold text-white ${
-          project.size === "featured" ? "text-xl" : "text-base"
+      <SplitHeading as="h3"
+        className={`mt-2 break-words leading-tight [font-family:var(--about-project-heading)] ${colors.label} ${
+          project.size === "featured" ? "text-lg" : "text-[clamp(0.65rem,1vw,0.9rem)]"
         }`}
       >
         {project.title}
-      </h3>
+      </SplitHeading>
 
-      <p className="mt-3 text-xs leading-5 text-white/55">{project.text}</p>
     </button>
   );
 }

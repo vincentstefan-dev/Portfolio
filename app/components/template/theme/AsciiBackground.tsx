@@ -6,7 +6,7 @@ import { useAsciiSettings } from "./AsciiProvider";
 import { defaultAsciiSettings, getAsciiColors } from "./asciiSettings";
 
 const glyphs = " .,:;-~=+*ox%#@";
-const frameInterval = 1000 / 15;
+const frameInterval = 1000 / 30;
 
 export default function AsciiBackground({ paused = false }: { paused?: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -34,7 +34,9 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
     let timer: number | undefined;
     let columns = 0;
     let rows = 0;
-    let samples: Sample[] = [];
+    let lines: string[] = [];
+    let stars: Float64Array;
+    let dither: Float64Array;
     let renderScene: ReturnType<typeof prepareAsciiScene> | undefined;
 
     function draw() {
@@ -57,20 +59,18 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
           };
         }) : [],
       };
-      const lines: string[] = [];
       for (let row = 0; row < rows; row++) {
         let line = "";
         for (let col = 0; col < columns; col++) {
           const index = row * columns + col;
-          const sample = samples[index];
           const value = renderScene(index, frame);
           const shadow = typeof value !== "number" && value.shadow;
-          const star = !shadow && sample.seed > .992 ? .11 + .16 * (sample.seed - .992) / .008 : 0;
+          const star = shadow ? 0 : stars[index];
           const light = (typeof value === "number" ? value : value.light) + star;
-          const glyph = Math.floor(light * 11 + (sample.seed - .5) * 1.15);
+          const glyph = Math.floor(light * 11 + dither[index]);
           line += glyphs[Math.min(glyphs.length - 1, Math.max(0, glyph))];
         }
-        lines.push(line);
+        lines[row] = line;
       }
       const next = lines.join("\n");
       if (display.data !== next) display.data = next;
@@ -100,12 +100,18 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
       const verticalCenter = window.matchMedia("(width < 1280px), (pointer: coarse)").matches
         ? rows / 2
         : rows * .56;
-      samples = [];
+      const samples: Sample[] = [];
+      lines = new Array<string>(rows);
+      stars = new Float64Array(columns * rows);
+      dither = new Float64Array(stars.length);
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < columns; col++) {
           const x = ((col + .5 - columns / 2) * cellWidth) / scale;
           const y = ((row + .5 - verticalCenter) * fontSize) / scale;
           const seed = ((col * 73856093 ^ row * 19349663) >>> 0) % 997 / 997;
+          const index = samples.length;
+          stars[index] = seed > .992 ? .11 + .16 * (seed - .992) / .008 : 0;
+          dither[index] = (seed - .5) * 1.15;
           samples.push({ x, y, radius: Math.hypot(x, y), angle: Math.atan2(y, x), seed });
         }
       }
@@ -114,12 +120,21 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
     }
 
     function syncPlayback() {
-      window.clearInterval(timer);
+      if (timer !== undefined) cancelAnimationFrame(timer);
+      timer = undefined;
       if (!pausedRef.current && !reducedMotion.matches && !document.hidden) {
-        timer = window.setInterval(() => {
-          time += frameInterval / 1000;
-          draw();
-        }, frameInterval);
+        let lastFrame: number | undefined;
+        let nextFrame: number | undefined;
+        function tick(now: number) {
+          if (nextFrame === undefined || now + 1 >= nextFrame) {
+            time += Math.min(50, now - (lastFrame ?? now)) / 1000;
+            lastFrame = now;
+            nextFrame = Math.max((nextFrame ?? now) + frameInterval, now + 1);
+            draw();
+          }
+          timer = requestAnimationFrame(tick);
+        }
+        timer = requestAnimationFrame(tick);
       }
     }
 
@@ -134,7 +149,7 @@ export default function AsciiBackground({ paused = false }: { paused?: boolean }
       observer.disconnect();
       reducedMotion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
-      window.clearInterval(timer);
+      if (timer !== undefined) cancelAnimationFrame(timer);
     };
   }, [scene]);
 

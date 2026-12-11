@@ -29,9 +29,6 @@ export const coolstuffRc = {
     leftContent:
       "w-full translate-x-0 sm:translate-x-[5%] lg:translate-x-[20%]",
 
-    heroImage:
-      "cool-stuff-float block h-auto w-full max-w-[760px] object-contain sm:max-w-[850px] lg:max-w-none",
-
     enterLink:
       "group mt-3 inline-flex items-center gap-3 text-[clamp(1.25rem,2.2vw,2.5rem)] no-underline transition-transform duration-200 hover:translate-x-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1265d8] sm:mt-5",
 
@@ -224,8 +221,6 @@ export const coolstuffRc = {
 
       arrow: "lab-project-card__arrow",
 
-      placeholderIcon:
-        "relative z-[2] h-12 w-12 sm:h-14 sm:w-14 lg:h-[58px] lg:w-[58px]",
     },
 
     note: {

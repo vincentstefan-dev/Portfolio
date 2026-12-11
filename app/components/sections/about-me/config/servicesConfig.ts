@@ -48,7 +48,7 @@ export const servicesRc = {
   // Desktop layout, only visible from lg upward.
   desktop: {
     wrapper:
-      "hidden min-h-[calc(100svh-1.5rem)] grid-cols-[minmax(13rem,1fr)_minmax(0,4fr)] gap-2 rounded-[28px] border border-blue-300/25 bg-gradient-to-br from-blue-400/10 via-transparent to-fuchsia-400/10 p-2 xl:p-3 shadow-[0_0_30px_rgba(96,165,250,0.10)] lg:grid",
+      "hidden min-h-[calc(100svh-1.5rem)] [@media(min-height:36rem)]:h-[calc(100svh-1.5rem)] grid-cols-[minmax(13rem,1fr)_minmax(0,4fr)] gap-2 rounded-[28px] border border-blue-300/25 bg-gradient-to-br from-blue-400/10 via-transparent to-fuchsia-400/10 p-2 xl:p-3 shadow-[0_0_30px_rgba(96,165,250,0.10)] lg:grid",
 
     // Left desktop sidebar.
     leftAside: `${glassPanel} p-3 font-mono text-xs xl:p-4`,
@@ -69,7 +69,7 @@ export const servicesRc = {
 
     // Desktop center panel.
     mainPanel:
-      `${glassPanel} relative flex min-w-0 flex-col p-3 font-mono xl:p-5`,
+      `${glassPanel} relative flex min-h-0 min-w-0 flex-col p-3 font-mono xl:p-5`,
     mainGlow:
       "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,255,255,0.08),transparent_55%)]",
     mainContent: "relative z-10",

@@ -104,7 +104,7 @@ export default function CategoryDistributionChart({
       </div>
 
       <div className="h-[280px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 280 }}>
           <PieChart>
             <Pie
               data={data}

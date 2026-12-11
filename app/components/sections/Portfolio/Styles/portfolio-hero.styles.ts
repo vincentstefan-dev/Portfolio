@@ -54,7 +54,7 @@ export const portfolioHeroStyles = {
   ======================================== */
 
   title:
-    "neon-sign w-full text-[44px] uppercase leading-[0.94] tracking-[-0.035em] sm:text-[56px] md:text-[64px] lg:text-[clamp(56px,4.2vw,74px)] xl:text-[clamp(62px,4.25vw,80px)]",
+    "neon-sign w-full text-[clamp(32px,11vw,44px)] uppercase leading-[0.94] tracking-[-0.035em] sm:text-[56px] md:text-[64px] lg:text-[clamp(56px,4.2vw,74px)] xl:text-[clamp(62px,4.25vw,80px)]",
 
   /* ========================================
      INTRODUCTION

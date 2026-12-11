@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PointerSprite } from "@/app/components/motion/PointerEffect";
 
 import { portfolioSelectedProjectsStyles as rc } from "../Styles/portfolio-selected-projects.styles";
 import { decorativeWebps } from "./data";
@@ -47,7 +47,7 @@ export default function SelectedProjectsBackground() {
               <div
                 className={`selected-projects-png-float ${asset.animationClass}`}
               >
-                <Image
+                <PointerSprite
                   src={asset.src}
                   alt=""
                   width={240}

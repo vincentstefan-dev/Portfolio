@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import type { ProjectItem } from "./types";
 import { getColorClasses } from "./colors";
 
@@ -16,23 +18,26 @@ export default function MobileProjectCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`group relative z-10 block w-full rounded-[24px] border bg-white/5 p-5 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_60px_rgba(34,211,238,0.25)] ${
+      aria-expanded={isSelected}
+      className={`group relative z-10 block w-full rounded-2xl border bg-slate-950/65 p-3 text-left transition-colors hover:bg-slate-900/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${
         isSelected
           ? colors.selected
           : "border-white/10 shadow-[0_0_28px_rgba(59,130,246,0.16)]"
       }`}
     >
       <span
-        className={`absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition group-hover:scale-110 ${colors.badge}`}
+        className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 transition group-hover:scale-110 ${colors.badge}`}
       >
-        ↗
+        <span aria-hidden="true">{isSelected ? "↓" : "↗"}</span>
       </span>
 
-      <div className="flex items-start gap-4">
-        <div className="flex h-[116px] w-[116px] shrink-0 items-center justify-center overflow-visible rounded-xl">
-          <img
+      <div className="flex items-center gap-3">
+        <div className="flex h-24 w-[clamp(5rem,27vw,10rem)] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-950/25 p-2">
+          <Image width={160} height={120} sizes="160px"
             src={project.img}
             alt={project.title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain drop-shadow-[0_0_24px_rgba(34,211,238,0.18)]"
           />
         </div>
@@ -44,13 +49,10 @@ export default function MobileProjectCard({
             {project.type}
           </p>
 
-          <h3 className="mt-3 text-xl font-semibold leading-tight text-white">
+          <SplitHeading as="h3" className={`mt-3 break-words text-base leading-tight [font-family:var(--about-project-heading)] sm:text-xl ${colors.label}`}>
             {project.title}
-          </h3>
+          </SplitHeading>
 
-          <p className="mt-4 text-sm leading-6 text-white/55">
-            {project.text}
-          </p>
         </div>
       </div>
     </button>

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { onNextFrame } from "@/app/components/motion/afterPaint";
 import {
   type CSSProperties,
   type ReactNode,
@@ -19,6 +21,8 @@ type PngPosition = {
 type DecorativePngConfig = {
   id: string;
   src: string;
+  width: number;
+  height: number;
   mobile: PngPosition;
   small: PngPosition;
   medium: PngPosition;
@@ -56,6 +60,8 @@ const decorativePngs: DecorativePngConfig[] = [
   {
     id: "bluestarthingy-top",
     src: "/website-icons/bluestarthingy.webp",
+    width: 2100,
+    height: 1500,
 
     mobile: {
       left: "70%",
@@ -101,6 +107,8 @@ const decorativePngs: DecorativePngConfig[] = [
   {
     id: "star-thing-bottom",
     src: "/website-icons/star%20thing.webp",
+    width: 576,
+    height: 561,
 
     mobile: {
       left: "77%",
@@ -146,6 +154,8 @@ const decorativePngs: DecorativePngConfig[] = [
   {
     id: "bluestarthingy-left",
     src: "/website-icons/bluestarthingy.webp",
+    width: 2100,
+    height: 1500,
 
     mobile: {
       left: "-7%",
@@ -191,6 +201,8 @@ const decorativePngs: DecorativePngConfig[] = [
   {
     id: "star-thing-right",
     src: "/website-icons/star%20thing.webp",
+    width: 576,
+    height: 561,
 
     mobile: {
       left: "80%",
@@ -338,11 +350,11 @@ function DecorativePng({
       null,
     );
 
-  useEffect(() => {
+  useEffect(() => onNextFrame(() => {
     setMotionStyle(
       createRandomMotion(),
     );
-  }, []);
+  }), []);
 
   const pngStyle: PngCssVariables = {
     "--png-mobile-left":
@@ -412,18 +424,15 @@ function DecorativePng({
   };
 
   return (
-    <img
-      src={config.src}
-      alt=""
+    <div
       aria-hidden="true"
-      draggable={false}
       style={pngStyle}
-      className={`decorative-png ${
-        motionStyle
-          ? "decorative-png--ready"
-          : ""
-      }`}
-    />
+      className={`decorative-png ${motionStyle ? "decorative-png--ready" : ""}`}
+    >
+      <div data-lab-sprite style={{ "--lab-sprite": `url("${config.src}")` } as CSSProperties}>
+        <Image width={config.width} height={config.height} sizes="(min-width: 1024px) 160px, 100px" src={config.src} alt="" draggable={false} className="block h-auto w-full" />
+      </div>
+    </div>
   );
 }
 

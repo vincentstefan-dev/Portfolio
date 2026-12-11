@@ -186,10 +186,7 @@ export default function PixelLabV2() {
   const [presetsOpen, setPresetsOpen] = useState(true);
 
   useEffect(() => {
-    if (!imageUrl) {
-      setImageElement(null);
-      return;
-    }
+    if (!imageUrl) return;
 
     const img = new window.Image();
     img.onload = () => setImageElement(img);
@@ -251,7 +248,7 @@ export default function PixelLabV2() {
       let r = data[i];
       let g = data[i + 1];
       let b = data[i + 2];
-      let a = data[i + 3];
+      const a = data[i + 3];
 
       if (a === 0) continue;
 
@@ -273,7 +270,6 @@ export default function PixelLabV2() {
       data[i] = clamp(Math.round(r), 0, 255);
       data[i + 1] = clamp(Math.round(g), 0, 255);
       data[i + 2] = clamp(Math.round(b), 0, 255);
-      data[i + 3] = clamp(Math.round(a), 0, 255);
     }
 
     if (ditherMode) {
@@ -284,7 +280,7 @@ export default function PixelLabV2() {
       let r = data[i];
       let g = data[i + 1];
       let b = data[i + 2];
-      let a = data[i + 3];
+      const a = data[i + 3];
 
       if (thresholdMode) {
         const v = r >= thresholdValue ? 255 : 0;
@@ -306,14 +302,11 @@ export default function PixelLabV2() {
         b = tint.b * normalized;
       }
 
-      if (transparentBg && thresholdMode && r === 0 && g === 0 && b === 0) {
-        a = 0;
-      }
-
+      const clearPixel = transparentBg && thresholdMode && r === 0 && g === 0 && b === 0;
       data[i] = clamp(Math.round(r), 0, 255);
       data[i + 1] = clamp(Math.round(g), 0, 255);
       data[i + 2] = clamp(Math.round(b), 0, 255);
-      data[i + 3] = clamp(Math.round(a), 0, 255);
+      data[i + 3] = clearPixel ? 0 : a;
     }
 
     smallCtx.putImageData(imageData, 0, 0);
@@ -349,6 +342,7 @@ export default function PixelLabV2() {
   function loadFile(file: File | null | undefined) {
     if (!file) return;
     const nextUrl = URL.createObjectURL(file);
+    setImageElement(null);
     setImageUrl((current) => {
       if (current) URL.revokeObjectURL(current);
       return nextUrl;
