@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { House, Eye } from "lucide-react";
+import { House, Eye, Gamepad2 } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -43,6 +43,12 @@ const menuItems: MenuItem[] = [
     icon: Eye,
     href: "/coolstuff/Astronaut",
     gif: "/Images/Astronaut/main.webp",
+  },
+  {
+    label: "The Second Screen",
+    icon: Gamepad2,
+    href: "/coolstuff/second-screen",
+    gif: "/second-screen/thor.png",
   },
 ];
 

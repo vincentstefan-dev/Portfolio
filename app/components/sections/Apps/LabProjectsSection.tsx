@@ -256,14 +256,14 @@ const projectItems: ProjectItem[] = [
     accent: "#1caeaa",
   },
   {
-    label: "New App Example 01",
-    href: "/coolstuff/new-app-example-01",
-    category: "NEW APP",
-    status: "COMING SOON",
+    label: "The Second Screen",
+    href: "/coolstuff/second-screen",
+    art: "game",
+    category: "GAME UX",
+    status: "INTERACTIVE DEMO",
     description:
-      "This is an empty project slot. Replace this text with the description of your new application.",
-    accent: "#ff5f87",
-    placeholder: true,
+      "Explore three dual-screen retro game companions through an interactive data replay.",
+    accent: "#b294ff",
   },
   {
     label: "New App Example 02",
