@@ -9,7 +9,6 @@ import DesktopProjectNode from "./projects/DesktopProjectNode";
 import MobileProjectCard from "./projects/MobileProjectCard";
 import SelectedProjectPanel from "./projects/SelectedProjectPanel";
 
-import { AsciiLine, AsciiStar, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
 import ascii from "@/app/components/motion/asciiArt.module.css";
 
 const bungee = Bungee({ subsets: ["latin"], weight: "400", variable: "--about-project-heading" });
@@ -72,18 +71,7 @@ function ProjectSignals({ selectedIndex }: { selectedIndex: number }) {
   );
 }
 
-function ProjectDivider({ className }: { className: string }) {
-  return (
-    <div className={`mx-auto flex max-w-3xl items-center gap-6 ${className}`}>
-      <AsciiLine className="min-w-0 flex-1" />
-      <AsciiStar className="shrink-0 text-[#FFD22E]" />
-      <AsciiLine className="min-w-0 flex-1" />
-    </div>
-  );
-}
-
 export default function ProjectsSection() {
-  const sectionRef = useAsciiPlayback();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedProject = projects[selectedIndex];
 
@@ -92,7 +80,7 @@ export default function ProjectsSection() {
   }
 
   return (
-    <section ref={sectionRef} className={`${bungee.variable} relative min-h-screen w-full overflow-hidden px-5 py-16 text-white sm:px-8 lg:px-6 lg:py-20`}>
+    <section className={`${bungee.variable} relative min-h-screen w-full overflow-hidden px-5 py-16 text-white sm:px-8 lg:px-6 lg:py-20`}>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.08)_1px,transparent_1px)] bg-[size:42px_42px] opacity-70" />
 
       <div className="relative mx-auto max-w-[1500px]">
@@ -101,7 +89,7 @@ export default function ProjectsSection() {
 
           <header className="relative rounded-[28px] border border-blue-300/20 bg-blue-950/20 p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pt-4">
             <p className="font-mono text-xs text-blue-400 sm:text-sm">/ selected work</p>
-            <SplitHeading as="h2" className="mt-4 text-[clamp(1.7rem,2.2vw,2.65rem)] leading-tight [font-family:var(--about-project-heading)]">
+            <SplitHeading as="h2" className="neon-heading mt-4 text-[clamp(1.7rem,2.2vw,2.65rem)] leading-tight [font-family:var(--about-project-heading)]">
               <span className="text-[#2688FF]">Current</span>{" "}
               <span className="text-[#FF2A8A]">Projects</span>
             </SplitHeading>
@@ -157,11 +145,6 @@ export default function ProjectsSection() {
             />
           </div>
         </div>
-
-        <ProjectDivider className="mt-12" />
-        <p className="mt-5 text-center text-sm leading-7 text-white/40">
-          More projects, experiments and ideas are always in the works.
-        </p>
       </div>
     </section>
   );

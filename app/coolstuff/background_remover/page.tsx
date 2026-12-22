@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { House, Upload, Trash2, Scissors, FileImage } from "lucide-react";
 
@@ -11,6 +11,33 @@ export default function RemoveBgPage() {
   const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const backgroundVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = backgroundVideoRef.current;
+    if (!video) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function sync() {
+      if (!video) return;
+      if (document.hidden || motion.matches) {
+        video.pause();
+        return;
+      }
+      if (!video.getAttribute("src")) video.src = "/videos/aboutmebackground-720.mp4";
+      if (video.paused) void video.play().catch(() => {});
+    }
+
+    const timer = window.setTimeout(sync, 200);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+      video.pause();
+    };
+  }, []);
 
   // ============================
   // FRONTEND SAFEGUARDS
@@ -173,14 +200,15 @@ export default function RemoveBgPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-black text-white">
       <video
-        autoPlay
+        ref={backgroundVideoRef}
+        aria-hidden="true"
+        poster="/videos/aboutmebackground-poster.webp"
+        preload="none"
         loop
         muted
         playsInline
         className="absolute inset-0 h-full w-full object-cover"
-      >
-        <source src="/videos/aboutmebackground.mp4" type="video/mp4" />
-      </video>
+      />
 
       <div className="pointer-events-none absolute inset-0 animate-[bgPulse_10s_ease-in-out_infinite] bg-[radial-gradient(circle_at_50%_45%,rgba(94,234,212,0.08),transparent_36%),radial-gradient(circle_at_60%_55%,rgba(34,211,238,0.06),transparent_26%),radial-gradient(circle_at_40%_60%,rgba(255,255,255,0.04),transparent_24%)] blur-2xl" />
 

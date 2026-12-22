@@ -62,3 +62,19 @@
 .animate-message-glow {
   animation: messageGlow 2.8s infinite ease-in-out;
 }
+
+:root {
+  --heading-neon: 0 0 clamp(8px, 1vw, 10px) color-mix(in srgb, currentColor 82%, transparent);
+}
+
+.neon-heading [data-lab-glyph] {
+  text-shadow: var(--heading-neon);
+}
+
+.neon-heading--soft-white [data-lab-glyph] {
+  text-shadow: 0 0 8px rgb(255 255 255 / 0.32);
+}
+
+.neon-heading--soft-white .neon-heading-accent [data-lab-glyph] {
+  text-shadow: var(--heading-neon);
+}

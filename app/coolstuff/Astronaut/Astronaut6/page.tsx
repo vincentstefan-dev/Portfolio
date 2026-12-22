@@ -4,7 +4,7 @@ export default function Astronaut6Page() {
   return (
     <AstronautDialogueScene
       dialogueLine="Maybe..."
-      backgroundSrc="/Images/Astronaut/god2.webp"
+      backgroundSrc="/Images/Astronaut/optimized/god2.webp"
       nextHref="/coolstuff/Astronaut/Astronaut7"
     />
   );

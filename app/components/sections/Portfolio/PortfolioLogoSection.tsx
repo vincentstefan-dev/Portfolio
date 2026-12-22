@@ -1,11 +1,7 @@
-"use client";
-
 import { SplitHeading } from "@/app/components/motion/PointerEffect";
-import {
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import type { ReactNode } from "react";
+
+import { PortfolioLogoRotation, PortfolioWordmark } from "./PortfolioLogoMotion";
 
 import Image from "next/image";
 import { Bungee } from "next/font/google";
@@ -36,97 +32,6 @@ const TITLE_COLORS = [
   "#FF9F1C",
   "#39D2E6",
 ] as const;
-
-/* ========================================
-   ROTATING LOGOS
-======================================== */
-
-const rotatingLogos = [
-  {
-    src: "/logos/8BIT.webp",
-    alt: "Koyote 8-bit logo",
-  },
-  {
-    src: "/logos/16bit.webp",
-    alt: "Koyote 16-bit logo",
-  },
-  {
-    src: "/logos/alien.webp",
-    alt: "Koyote alien logo",
-  },
-  {
-    src: "/logos/bluecrt.webp",
-    alt: "Koyote blue CRT logo",
-  },
-  {
-    src: "/logos/default.webp",
-    alt: "Koyote default logo",
-  },
-  {
-    src: "/logos/frutigerclean.webp",
-    alt: "Koyote frutigerclean logo",
-  },
-  {
-    src: "/logos/gamecube.webp",
-    alt: "Koyote GameCube logo",
-  },
-  {
-    src: "/logos/IOS.webp",
-    alt: "Koyote iOS logo",
-  },
-  {
-    src: "/logos/LINES.webp",
-    alt: "Koyote lines logo",
-  },
-  {
-    src: "/logos/liquidmetal.webp",
-    alt: "Koyote liquid metal logo",
-  },
-  {
-    src: "/logos/microsoft.webp",
-    alt: "Koyote Microsoft logo",
-  },
-  {
-    src: "/logos/minecraft.webp",
-    alt: "Koyote Minecraft logo",
-  },
-  {
-    src: "/logos/N64.webp",
-    alt: "Koyote N64 logo",
-  },
-  {
-    src: "/logos/plasma.webp",
-    alt: "Koyote plasma logo",
-  },
-  {
-    src: "/logos/polygon.webp",
-    alt: "Koyote polygon logo",
-  },
-  {
-    src: "/logos/purpleplasma.webp",
-    alt: "Koyote purple plasma logo",
-  },
-  {
-    src: "/logos/shineblue.webp",
-    alt: "Koyote shine blue logo",
-  },
-  {
-    src: "/logos/sleekps2.webp",
-    alt: "Koyote sleek PS2 logo",
-  },
-  {
-    src: "/logos/voxel.webp",
-    alt: "Koyote voxel logo",
-  },
-  {
-    src: "/logos/web2.0.webp",
-    alt: "Koyote web 2.0 logo",
-  },
-  {
-    src: "/logos/whitelines.webp",
-    alt: "Koyote white lines logo",
-  },
-];
 
 /* ========================================
    MULTICOLOR BUNGEE TITLE
@@ -200,35 +105,6 @@ function MulticolorTitle({
 ======================================== */
 
 export default function PortfolioLogoSection() {
-  const [
-    activeIndex,
-    setActiveIndex,
-  ] = useState(0);
-
-  /* ========================================
-     AUTOMATIC LOGO ROTATION
-  ======================================== */
-
-  useEffect(() => {
-    const interval =
-      window.setInterval(() => {
-        setActiveIndex(
-          (currentIndex) =>
-            (currentIndex + 1) %
-            rotatingLogos.length
-        );
-      }, 600);
-
-    return () => {
-      window.clearInterval(
-        interval
-      );
-    };
-  }, []);
-
-  const activeLogo =
-    rotatingLogos[activeIndex];
-
   return (
     <section
       className={rc.section}
@@ -328,7 +204,7 @@ export default function PortfolioLogoSection() {
           ======================================== */}
 
           <SplitHeading as="h2" aria-label="Logo"
-            className={`${rc.title} ${bungee.className}`}
+            className={`${rc.title} ${bungee.className} neon-heading`}
           >
             <MulticolorTitle
               title="Logo"
@@ -473,55 +349,8 @@ export default function PortfolioLogoSection() {
               ROTATING LOGO
           ======================================== */}
 
-          <div
-            className={
-              rc.logoFrame
-            }
-          >
-            <Image width={1536} height={1024} sizes="(min-width: 1024px) 30vw, 65vw"
-              key={
-                activeLogo.src
-              }
-              src={
-                activeLogo.src
-              }
-              alt={
-                activeLogo.alt
-              }
-              className={
-                rc.logoImage
-              }
-              onError={() => {
-                console.error(
-                  "Logo failed to load:",
-                  activeLogo.src
-                );
-              }}
-            />
-          </div>
-
-          {/* ========================================
-              WORDMARK
-          ======================================== */}
-
-          <div
-            className={
-              rc.wordmarkFrame
-            }
-          >
-            <Image width={1672} height={941} sizes="(min-width: 1024px) 30vw, 65vw"
-              src="/OSnames/16bit.webp"
-              alt="Koyote 16-bit wordmark"
-              className={
-                rc.wordmarkImage
-              }
-              onError={() => {
-                console.error(
-                  "Wordmark failed to load: /OSnames/16bit.webp"
-                );
-              }}
-            />
-          </div>
+          <PortfolioLogoRotation />
+          <PortfolioWordmark />
         </div>
       </div>
     </section>

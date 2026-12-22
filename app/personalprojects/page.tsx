@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { House, Eye, Gamepad2 } from "lucide-react";
+import { House, Eye, Gamepad2, Clapperboard } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -30,25 +30,31 @@ const menuItems: MenuItem[] = [
     label: "Home",
     icon: House,
     href: "/",
-    gif: "/Gifs/mystar.gif",
+    gif: "/nav/mystar.webp",
   },
       {
     label: "The Concept of I",
     icon: Eye,
     href: "/personalprojects/blog",
-    gif: "/Gifs/babyfinal.gif",
+    gif: "/nav/babyfinal.webp",
+  },
+  {
+    label: "Vlog",
+    icon: Clapperboard,
+    href: "/personalprojects/vlog",
+    gif: "/vlog/coyote.png",
   },
   {
     label: "Astronaut",
     icon: Eye,
     href: "/coolstuff/Astronaut",
-    gif: "/Images/Astronaut/main.webp",
+    gif: "/nav/astronaut.webp",
   },
   {
     label: "The Second Screen",
     icon: Gamepad2,
     href: "/coolstuff/second-screen",
-    gif: "/second-screen/thor.png",
+    gif: "/second-screen/thor.webp",
   },
 ];
 

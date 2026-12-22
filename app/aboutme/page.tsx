@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { House } from "lucide-react";
 
@@ -7,7 +5,6 @@ import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
 import SiteSignature from "@/app/components/hero/SiteSignature";
 
-import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 
 import AboutSection from "@/app/components/sections/about-me/AboutSection";
 import ServicesSection from "@/app/components/sections/about-me/ServicesSection";
@@ -16,13 +13,11 @@ import ProjectsSection from "@/app/components/sections/about-me/ProjectsSection"
 import GoodbyeSection from "@/app/components/sections/about-me/GoodbyeSection";
 
 export default function CleanPage() {
-  const isInitialBlur = usePageTransition();
-
   return (
     <main className="relative overflow-x-clip text-white">
       <ThemedBackground />
 
-      <PageTransitionWrapper isBlurred={isInitialBlur}>
+      <PageTransitionWrapper>
         <AboutSection />
         <ServicesSection />
         <ProcessSection />

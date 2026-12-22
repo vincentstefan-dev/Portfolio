@@ -995,6 +995,14 @@
   line-height: 1.5;
 }
 
+.portfolio-projects-showcase-footer {
+  box-shadow: 0 0 13px rgb(255 225 44 / 0.30);
+}
+
+.portfolio-projects-showcase-footer :is(.portfolio-projects-showcase-footer__icon, .portfolio-projects-showcase-footer__spark) {
+  text-shadow: 0 0 10px currentColor;
+}
+
 .portfolio-projects-showcase-footer
   strong {
   color: white;

@@ -7,7 +7,6 @@ import { House } from "lucide-react";
 import ThemedBackground from "../components/template/theme/ThemedBackground";
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
 
-import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 
 import { contactRc as rc } from "./contactResponsiveConfig";
 import Image from "next/image";
@@ -45,7 +44,6 @@ const CONTACT_CARTRIDGES = [
 export default function ContactPage() {
   const touchStartX = useRef(0);
 
-  const isInitialBlur = usePageTransition();
   const [activeIndex, setActiveIndex] = useState(1);
 
   const [sendStatus, setSendStatus] = useState<
@@ -116,7 +114,7 @@ export default function ContactPage() {
         <div className="stars stars-near" />
       </div>
 
-      <PageTransitionWrapper isBlurred={isInitialBlur}>
+      <PageTransitionWrapper>
         <section className={rc.section}>
           <div className={rc.header}>
             <p className={rc.eyebrow}>Hey! Let&apos;s Build It</p>

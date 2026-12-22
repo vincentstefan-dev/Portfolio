@@ -16,11 +16,11 @@ const mainBackground = {
 /* Small center-screen carousel */
 const screenImages = [
   {
-    src: "/Images/Astronaut/family.webp",
+    src: "/Images/Astronaut/optimized/family.webp",
     alt: "Pixel astronaut portrait",
   },
   {
-    src: "/Images/Astronaut/mendelbrot.webp",
+    src: "/Images/Astronaut/optimized/mendelbrot.webp",
     alt: "Pixel astronaut intro",
   },
   {
@@ -28,19 +28,19 @@ const screenImages = [
     alt: "Pixel crater scene",
   },
     {
-    src: "/Images/Astronaut/eye1.webp",
+    src: "/Images/Astronaut/optimized/eye1.webp",
     alt: "Pixel crater scene",
   },
       {
-    src: "/Images/Astronaut/sil1.webp",
+    src: "/Images/Astronaut/optimized/sil1.webp",
     alt: "Pixel crater scene",
   },
         {
-    src: "/Images/Astronaut/cry.webp",
+    src: "/Images/Astronaut/optimized/cry.webp",
     alt: "Pixel crater scene",
   },
           {
-    src: "/Images/Astronaut/family2.webp",
+    src: "/Images/Astronaut/optimized/family2.webp",
     alt: "Pixel crater scene",
   },
 ];

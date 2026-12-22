@@ -74,7 +74,8 @@
   transform-origin: center;
   text-shadow:
     0.012em 0.012em 0 rgba(0, 0, 0, 0.14),
-    0.025em 0.025em 0 rgba(0, 0, 0, 0.1);
+    0.025em 0.025em 0 rgba(0, 0, 0, 0.1),
+    var(--heading-neon);
 }
 
 /* ========================================
@@ -378,7 +379,8 @@
   transform: rotate(-4deg);
   text-shadow:
     4px 5px 0 #38fe8a,
-    8px 10px 0 rgba(5, 27, 73, 0.2);
+    8px 10px 0 rgba(5, 27, 73, 0.2),
+    var(--heading-neon);
 }
 
 .lab-intro__word--build::after {
@@ -401,7 +403,8 @@
   transform: rotate(4deg);
   text-shadow:
     4px 5px 0 #f5941c,
-    8px 10px 0 rgba(5, 27, 73, 0.17);
+    8px 10px 0 rgba(5, 27, 73, 0.17),
+    var(--heading-neon);
 }
 
 /* ========================================

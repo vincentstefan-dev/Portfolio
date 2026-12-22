@@ -105,12 +105,8 @@ export const goodbyeRc = {
       "h-5 w-5 shrink-0 text-white/70 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyan-200",
   },
 
-  // Bottom blob/status area.
+  // Sign-off status.
   blob: {
-    imageWrapper:
-      "pointer-events-none relative z-10 mx-auto flex max-w-7xl justify-center lg:mt-16",
-    image:
-      "h-auto w-[210px] opacity-90 drop-shadow-[0_0_28px_rgba(34,211,238,0.45)] sm:w-[260px] md:w-[360px] md:opacity-95",
     status:
       "relative z-10 mx-auto mt-8 flex max-w-4xl flex-col items-center justify-center gap-4 text-center text-[10px] uppercase tracking-[0.28em] text-cyan-100/60 sm:flex-row sm:gap-8 sm:text-xs sm:tracking-[0.35em]",
     line: "hidden w-40 min-w-0 sm:block md:w-72",

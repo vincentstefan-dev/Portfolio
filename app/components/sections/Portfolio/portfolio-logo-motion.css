@@ -1,0 +1,38 @@
+.portfolio-logo-variant {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms ease-in-out;
+}
+
+.portfolio-logo-variant[data-logo-state="active"] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.portfolio-wordmark-glow {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(
+    calc(-2px - 1px * var(--wordmark-glow, 0)) -1px
+    calc(4px + 2px * var(--wordmark-glow, 0)) rgb(57 210 230 / calc(.08 + .54 * var(--wordmark-glow, 0)))
+  ) drop-shadow(
+    calc(2px + 1px * var(--wordmark-glow, 0)) 1px
+    calc(6px + 4px * var(--wordmark-glow, 0)) rgb(185 115 255 / calc(.08 + .42 * var(--wordmark-glow, 0)))
+  ) drop-shadow(
+    0 calc(2px + 1px * var(--wordmark-glow, 0))
+    calc(9px + 5px * var(--wordmark-glow, 0)) rgb(255 80 173 / calc(.03 + .25 * var(--wordmark-glow, 0)))
+  );
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-logo-variant {
+    transition: none;
+  }
+
+  .portfolio-wordmark-glow {
+    filter: drop-shadow(-2px -1px 5px rgb(57 210 230 / 0.38))
+      drop-shadow(2px 1px 8px rgb(185 115 255 / 0.34));
+  }
+}

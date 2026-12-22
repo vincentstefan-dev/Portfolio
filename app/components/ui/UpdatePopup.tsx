@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { onNextFrame } from "@/app/components/motion/afterPaint";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type UpdatePopupProps = {
   id: string;
@@ -18,7 +17,7 @@ export default function UpdatePopup({
   duration = 600000,
 }: UpdatePopupProps) {
   const [visible, setVisible] = useState(false);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
+  const card = useRef<HTMLDivElement>(null);
 
   const handleClose = useCallback(() => {
     sessionStorage.setItem(`popup-${id}`, "true");
@@ -53,15 +52,11 @@ export default function UpdatePopup({
     }
   }, [id, duration, handleClose]);
 
+  if (!visible) return null;
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.96 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed left-1/2 top-1/2 z-[9999] w-[min(360px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2"
+        <div
+          className="koyote-popup-enter fixed left-1/2 top-1/2 z-[9999] w-[min(360px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2"
         >
           <div
             className="relative [perspective:900px]"
@@ -74,15 +69,13 @@ export default function UpdatePopup({
               const rotateY = (x / rect.width - 0.5) * 18;
               const rotateX = -(y / rect.height - 0.5) * 18;
 
-              setRotate({ x: rotateX, y: rotateY });
+              if (card.current) card.current.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
             }}
-            onMouseLeave={() => setRotate({ x: 0, y: 0 })}
+            onMouseLeave={() => { if (card.current) card.current.style.transform = ""; }}
           >
             <div
               className="relative transition-transform duration-200 ease-out [transform-style:preserve-3d] group"
-              style={{
-                transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
-              }}
+              ref={card}
             >
               {/* RAINBOW GLOW */}
               <div className="pointer-events-none absolute -inset-4 -z-10 rounded-xl opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-80 hover-rainbow-glow" />
@@ -130,8 +123,6 @@ export default function UpdatePopup({
               </div>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
   );
 }

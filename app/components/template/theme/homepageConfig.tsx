@@ -21,12 +21,12 @@ export type GlowStyle = {
 };
 
 export const menuItems: MenuItem[] = [
-  { label: "Home", icon: House, href: "/", gif: "/Gifs/mystar.gif" },
-  { label: "Portfolio", icon: Dna, href: "/portfolio", gif: "/Gifs/portfolio.gif" },
-  { label: "About me", icon: Bug, href: "/aboutme", gif: "/Gifs/eyes.gif" },
-  { label: "The Laboratory", icon: Cpu, href: "/coolstuff", gif: "/Gifs/MUSIC.gif" },
-  { label: "Blog", icon: BookImage, href: "/personalprojects", gif: "/Gifs/mariostar.gif" },
-  { label: "Contact me", icon: AtSign, href: "/contact", gif: "/Gifs/at.gif" },
+  { label: "Home", icon: House, href: "/", gif: "/nav/mystar.webp" },
+  { label: "Portfolio", icon: Dna, href: "/portfolio", gif: "/nav/portfolio.webp" },
+  { label: "About me", icon: Bug, href: "/aboutme", gif: "/nav/eyes.webp" },
+  { label: "The Laboratory", icon: Cpu, href: "/coolstuff", gif: "/nav/MUSIC.webp" },
+  { label: "Project Archive", icon: BookImage, href: "/personalprojects", gif: "/nav/mariostar.webp" },
+  { label: "Contact me", icon: AtSign, href: "/contact", gif: "/nav/at.webp" },
 ];
 
 const glowStyles: GlowStyle[] = [

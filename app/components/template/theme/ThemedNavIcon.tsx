@@ -51,6 +51,7 @@ export default function ThemedNavIcon({
       {isRandomMode && (
         <Image width={48} height={48}
           src={gif}
+          unoptimized={gif.startsWith("/nav/")}
           alt=""
           className="h-12 w-12 object-contain transition-transform duration-200 group-hover:scale-[4]"
         />

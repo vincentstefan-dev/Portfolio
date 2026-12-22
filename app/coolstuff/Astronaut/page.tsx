@@ -8,7 +8,7 @@ export default function AstronautIntroSection() {
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-[#f1dcc0]">
       {/* Background image */}
       <Image fill sizes="100vw" loading="eager"
-        src="/Images/Astronaut/astronaut-intro 2.webp"
+        src="/Images/Astronaut/optimized/astronaut-intro 2.webp"
         alt="Pixel astronaut portrait"
         className="absolute inset-0 h-full w-full object-cover object-center image-render-pixel"
         draggable={false}

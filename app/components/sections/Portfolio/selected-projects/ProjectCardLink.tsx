@@ -54,9 +54,8 @@ export default function ProjectCardLink({
             }
             alt={`${project.title} project preview`}
             fill
-            priority={
-              priority
-            }
+            loading="lazy"
+            fetchPriority={priority ? "auto" : "low"}
             className={
               rc.image
             }

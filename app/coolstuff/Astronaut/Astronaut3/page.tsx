@@ -9,7 +9,7 @@ const dialogueLine =
 
 const rotatingAstronautImages = [
   {
-    src: "/Images/Astronaut/Explore1.webp",
+    src: "/Images/Astronaut/optimized/Explore1.webp",
     alt: "Pixel astronaut crater scene",
   },
   {
@@ -21,7 +21,7 @@ const rotatingAstronautImages = [
     alt: "Pixel astronaut intro",
   },
     {
-    src: "/Images/Astronaut/explore3.webp",
+    src: "/Images/Astronaut/optimized/explore3.webp",
     alt: "Pixel astronaut intro",
   },
 ];

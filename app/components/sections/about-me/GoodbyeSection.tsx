@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -308,28 +307,18 @@ function ContactPanel() {
 
 function BlobStatus() {
   return (
-    <>
-        <div className={rc.blob.imageWrapper}>
-          <Image width={1536} height={1024} sizes="180px"
-            src="/logos/8BIT.webp"
-            alt=""
-            className={`${rc.blob.image} scale-[1.2] object-contain`}
-          />
-        </div>
+    <div className={rc.blob.status}>
+      <span>Thanks for Watching</span>
 
-      <div className={rc.blob.status}>
-        <span>Thanks for Watching</span>
-
-        <div className={rc.blob.line}>
-          <AsciiLine className="w-full" />
-        </div>
-
-        <span className={rc.blob.seeYou}>
-          See you!
-          <AsciiArt frames={catFrames} className="shrink-0 text-[#FFD22E]" />
-        </span>
+      <div className={rc.blob.line}>
+        <AsciiLine className="w-full" />
       </div>
-    </>
+
+      <span className={rc.blob.seeYou}>
+        See you!
+        <AsciiArt frames={catFrames} className="shrink-0 text-[#FFD22E]" />
+      </span>
+    </div>
   );
 }
 

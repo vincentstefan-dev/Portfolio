@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import styles from "./selectedProjectPanel.module.css";
 import type { ProjectItem } from "./types";
 import { getColorClasses } from "./colors";
 import { projects } from "./projectsData";
@@ -19,7 +19,6 @@ export default function SelectedProjectPanel({
   onNext?: () => void;
   mobile?: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
   const colors = getColorClasses(selectedProject.color);
 
   return (
@@ -29,12 +28,7 @@ export default function SelectedProjectPanel({
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-300">Selected project</p>
 
-      <motion.div
-        key={selectedProject.title}
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: reduceMotion ? 0 : 0.18 }}
-      >
+      <div key={selectedProject.title} className={styles.content}>
         <div className="mt-4 flex items-start gap-4">
           <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-2 shadow-[0_0_24px_rgba(34,211,238,0.18)] sm:h-[94px] sm:w-[94px]">
             <Image width={94} height={94} sizes="94px"
@@ -105,7 +99,7 @@ export default function SelectedProjectPanel({
           View case study <span>↗</span>
         </Link>
 
-      </motion.div>
+      </div>
 
       {!mobile && (
         <div className="mt-4 flex items-center justify-between">

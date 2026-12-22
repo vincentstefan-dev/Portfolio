@@ -1,0 +1,65 @@
+.page { background: #0a1020; color: #dfe6f5; min-height: 100vh; width: 100%; overflow-x: hidden; line-height: 1.6; }
+.page button { cursor: pointer; font-family: inherit; }
+.page button:hover { filter: brightness(1.12); }
+.page button:focus-visible, .page a:focus-visible { outline: 3px dashed #ffd38a; outline-offset: 3px; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #000080; border: 4px solid #c0c0c0; padding: 8px 16px; color: #fff; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav a, .card a { display: inline-block; background: #c0c0c0; color: #000; border: 3px outset #fff; padding: 8px 14px; }
+
+.stage { position: relative; min-height: 720px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px; }
+.backdrop { object-fit: cover; image-rendering: pixelated; }
+.stageTop { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.titleCard { background: #0a1020; border: 4px solid #dfe6f5; box-shadow: 8px 8px 0 #000; padding: 24px 28px; max-width: 100%; }
+.titleCard p { margin-top: 16px; max-width: 380px; }
+.title { font-size: clamp(30px, 5vw, 60px); line-height: 1.3; color: #ffd38a; text-shadow: 5px 5px 0 #9c3f6b; }
+.picker { display: grid; grid-template-columns: repeat(2, minmax(0, 132px)); gap: 16px; }
+.pick { min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #0a1020; color: #dfe6f5; border: 3px solid #dfe6f5; box-shadow: 5px 5px 0 #000; font-size: 13px; }
+.pick[aria-pressed="true"] { background: #ffd38a; color: #0a1020; }
+.glyph { font-size: 20px; }
+
+.window { position: relative; align-self: center; width: 100%; max-width: 680px; margin-bottom: 40px; background: #c0c0c0; color: #000; border: 4px outset #fff; box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55); }
+.windowBar { display: flex; justify-content: space-between; gap: 12px; margin: 3px; padding: 8px 12px; background: #000080; color: #fff; font-weight: 700; }
+.windowBody { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 16px 20px 20px; }
+.play { width: 88px; height: 88px; background: #0a1020; color: #7de3f4; border: 4px inset #fff; font-size: 22px; }
+.episode { flex: 1 1 260px; min-width: 0; }
+.episode h2 { font-size: 22px; line-height: 1.35; font-weight: 700; margin-bottom: 8px; }
+.episode p { margin-bottom: 12px; }
+.track { height: 18px; border: 3px inset #fff; background: #fff; }
+.track div { height: 100%; background: #000080; transition: width 0.4s steps(8); }
+
+.map { padding: 64px 32px 88px; border-top: 8px solid #000; }
+.heading { font-size: 28px; line-height: 1.5; color: #7de3f4; margin-bottom: 8px; }
+.nodes { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 40px; }
+.node { flex: 1 1 220px; min-width: 0; }
+.node:nth-child(even) { padding-top: 64px; }
+.node button { width: 100%; min-height: 128px; text-align: left; padding: 20px; color: #fff; border: 4px solid #dfe6f5; box-shadow: 8px 8px 0 #000; }
+.node button[aria-pressed="true"] { border-color: #ffd38a; }
+.node button span { display: block; margin-bottom: 12px; font-size: 13px; color: #ffd38a; }
+.node > div { height: 32px; margin-left: 24px; border-left: 6px dashed #5d719a; }
+.detail { border: 4px solid #dfe6f5; background: #1a2744; padding: 24px; }
+.detail strong { color: #ffd38a; }
+
+.levels { padding: 64px 32px; background: #1a2744; border-top: 8px solid #000; }
+.levels .heading { color: #ffd38a; margin-bottom: 32px; }
+.cards { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.card { flex: 1 1 280px; min-width: 0; border: 4px solid #000; background: #0a1020; }
+.card img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.card > div { padding: 16px 18px 20px; }
+.card p { font-size: 11px; color: #7de3f4; margin-bottom: 8px; }
+.card h3 { font-size: 17px; line-height: 1.4; margin-bottom: 12px; }
+
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 32px; background: #000; font-size: 14px; }
+.press { color: #ffd38a; animation: bob 1.6s steps(3) infinite; }
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+@media (max-width: 600px) {
+  .stage, .map, .levels { padding-left: 16px; padding-right: 16px; }
+  .node:nth-child(even) { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press { animation: none; }
+  .track div { transition: none; }
+}

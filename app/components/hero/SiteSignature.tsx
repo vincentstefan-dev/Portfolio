@@ -10,7 +10,7 @@ export default function SiteSignature({ fontClass }: SiteSignatureProps) {
     <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 -translate-x-1/2 md:bottom-4">
       <div className="flex items-center gap-2">
         <Image width={20} height={20}
-          src="/Gifs/mystar.gif"
+          src="/nav/mystar.webp"
           alt=""
           aria-hidden="true"
           className="h-5 w-5 object-contain opacity-90"

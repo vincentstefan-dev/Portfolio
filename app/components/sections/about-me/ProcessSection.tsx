@@ -4,7 +4,7 @@ import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { Bungee } from "next/font/google";
 import DiscountEgg from "@/app/components/Discounts/DiscountEggSection";
 import { processRc as rc } from "./config/processConfig";
-import { AsciiArt, AsciiLine, AsciiStar, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
+import { AsciiArt, AsciiLine, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
 
 const bungee = Bungee({ subsets: ["latin"], weight: "400" });
 
@@ -119,7 +119,7 @@ export default function ProcessSection() {
         <div className={rc.header.wrapper}>
           <p className={rc.header.eyebrow}>/ my process</p>
 
-          <SplitHeading as="h2" className={`${rc.header.title} ${bungee.className}`}>
+          <SplitHeading as="h2" className={`${rc.header.title} ${bungee.className} neon-heading`}>
             How I <span className="text-[#2688FF]">think</span> &amp;{" "}
             <span className="text-[#39D2E6]">build</span>
           </SplitHeading>
@@ -151,17 +151,6 @@ export default function ProcessSection() {
             ))}
           </div>
         </div>
-
-        <div className={rc.footer.divider}>
-          <AsciiLine className={rc.footer.line} />
-          <AsciiStar className={rc.footer.star} />
-          <AsciiLine className={rc.footer.line} />
-        </div>
-
-        <p className={rc.footer.text}>
-          A practical operating system for translating ideas into structure, and
-          prototypes.
-        </p>
       </div>
     </section>
   );

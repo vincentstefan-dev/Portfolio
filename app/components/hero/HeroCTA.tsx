@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 import { useRotatingCTA } from "@/app/components/template/layout/useRotatingCTA";
 
@@ -15,21 +14,7 @@ export default function HeroCTA({ fontClass }: HeroCTAProps) {
   return (
     <div className="pointer-events-none z-20 max-w-full -mt-8 mb-8 md:-mt-14 md:mb-10">
       <div className="flex min-h-[40px] flex-col items-center justify-center">
-        <motion.div
-          key={cta.value}
-          initial={{ opacity: 0.35, y: 3 }}
-          animate={{
-            opacity: [0.45, 0.78, 0.55],
-            y: [-1.4, 1.4, -1],
-            x: [-0.6, 0.5, -0.3],
-          }}
-          transition={{
-            duration: 1,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="flex items-center justify-center"
-        >
+        <div key={cta.value} className="koyote-cta-float flex items-center justify-center">
           {cta.type === "image" ? (
             <Image
               width={100} height={100}
@@ -49,7 +34,7 @@ export default function HeroCTA({ fontClass }: HeroCTAProps) {
               {cta.value}
             </span>
           )}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

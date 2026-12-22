@@ -70,13 +70,4 @@ export const processRc = {
       "mt-8 w-full max-w-[260px] rounded-xl border border-blue-400/20 bg-blue-950/20 p-5 shadow-[inset_0_0_28px_rgba(59,130,246,0.06)] backdrop-blur-md",
     itemStack: "space-y-3 text-sm text-white/65",
   },
-
-  // Bottom divider and final process note.
-  footer: {
-    divider:
-      "mx-auto mt-14 flex max-w-3xl items-center gap-6 text-blue-500/50 md:mt-10 md:gap-8",
-    line: "min-w-0 flex-1",
-    star: "shrink-0 text-[#FFD22E]",
-    text: "mx-auto mt-8 max-w-2xl text-center text-sm leading-7 text-white/35 sm:text-base md:text-lg",
-  },
 };

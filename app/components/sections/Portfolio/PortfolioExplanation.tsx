@@ -401,7 +401,7 @@ export default function PortfolioExplanation() {
             </p>
 
             <SplitHeading as="h1"
-              className={`${rc.title} ${bungee.className}`}
+              className={`${rc.title} ${bungee.className} neon-heading`}
               aria-label={
                 SECTION_TITLE
               }

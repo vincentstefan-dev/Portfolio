@@ -11,7 +11,9 @@ import {
   type BackgroundTheme,
 } from "@/app/components/template/theme/backgroundThemes";
 
-import AsciiBackground from "./AsciiBackground";
+import dynamic from "next/dynamic";
+
+const AsciiBackground = dynamic(() => import("./AsciiBackground"), { ssr: false });
 
 const BASIC_THEME_SESSION_KEY = "koyote-basic-theme-name";
 
@@ -62,12 +64,12 @@ export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: 
     <div className="pointer-events-none fixed inset-0 z-0 isolate overflow-hidden max-xl:bg-[#070c18] pointer-coarse:bg-[#070c18]">
       {/* BASE COLOR LAYER */}
       <div
-        className={`pointer-events-none absolute inset-0 transition-all duration-700 ${activeTheme.base}`}
+        className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${activeTheme.base}`}
       />
 
       {/* MAIN GRADIENT LAYER */}
       <div
-        className={`pointer-events-none absolute inset-0 transition-all duration-700 ${activeTheme.mainGradient}`}
+        className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${activeTheme.mainGradient}`}
       />
 
       <AsciiBackground paused={pauseAscii} />
@@ -75,19 +77,19 @@ export default function ThemedBackground({ pauseAscii = false }: { pauseAscii?: 
       {/* EXTRA GLOW / STREAK LAYERS */}
       <div className="pointer-events-none absolute inset-0">
         <div
-          className={`absolute left-0 top-0 h-40 w-full transition-all duration-700 ${activeTheme.topGlow}`}
+          className={`absolute left-0 top-0 h-40 w-full transition-colors duration-200 ${activeTheme.topGlow}`}
         />
 
         <div
-          className={`absolute left-0 top-[23%] h-20 w-full blur-2xl transition-all duration-700 ${activeTheme.midBand}`}
+          className={`absolute left-0 top-[23%] h-20 w-full blur-2xl transition-colors duration-200 ${activeTheme.midBand}`}
         />
 
         <div
-          className={`absolute left-[-10%] top-[34%] h-32 w-[130%] rotate-[-3deg] blur-3xl transition-all duration-700 ${activeTheme.streakOne}`}
+          className={`absolute left-[-10%] top-[34%] h-32 w-[130%] rotate-[-3deg] blur-3xl transition-colors duration-200 ${activeTheme.streakOne}`}
         />
 
         <div
-          className={`absolute left-[-10%] top-[55%] h-36 w-[130%] rotate-[1deg] blur-3xl transition-all duration-700 ${activeTheme.streakTwo}`}
+          className={`absolute left-[-10%] top-[55%] h-36 w-[130%] rotate-[1deg] blur-3xl transition-colors duration-200 ${activeTheme.streakTwo}`}
         />
       </div>
 

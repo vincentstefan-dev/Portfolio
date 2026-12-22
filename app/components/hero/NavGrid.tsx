@@ -29,7 +29,7 @@ type NavGridProps = {
   onOpenTheme: () => void;
 };
 
-const themeButtonGif = "/Gifs/questionmark.gif";
+const themeButtonGif = "/nav/questionmark.webp";
 
 export default function NavGrid({ items, glow, onOpenTheme }: NavGridProps) {
   return (

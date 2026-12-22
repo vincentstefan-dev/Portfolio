@@ -152,3 +152,24 @@
     transform: none;
   }
 }
+/* Keep primary content readable while decorative entrances play. */
+@media (prefers-reduced-motion: no-preference) {
+  .koyote-page-enter { animation: koyo-page-in 170ms ease-out; }
+  .koyote-popup-enter { animation: koyo-popup-in 160ms ease-out both; }
+  .koyote-cta-float { animation: koyo-cta-float 2s ease-in-out infinite; }
+}
+
+@keyframes koyo-page-in {
+  from { transform: translateY(3px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes koyo-popup-in {
+  from { opacity: .65; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes koyo-cta-float {
+  0%, 100% { opacity: .55; transform: translateY(-1px); }
+  50% { opacity: .78; transform: translateY(1px); }
+}

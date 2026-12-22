@@ -18,7 +18,6 @@ import NavGrid from "@/app/components/hero/NavGrid";
 import SiteSignature from "@/app/components/hero/SiteSignature";
 
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
-import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 
 import { useEscapeClose } from "@/app/components/template/layout/useEscapeClose";
 import { useThemeGlow } from "@/app/components/template/layout/useThemeGlow";
@@ -46,8 +45,6 @@ export default function HomeClient({
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [activeLogo, setActiveLogo] = useState(LOGO_BANK[0]);
 
-  const isInitialBlur = usePageTransition();
-
   const closeThemeMenu = useCallback(() => setIsThemeMenuOpen(false), []);
   useEscapeClose({
     isOpen: isThemeMenuOpen,
@@ -66,10 +63,10 @@ export default function HomeClient({
       <UpdatePopup
         id="early-access-v-0.3"
         title="Koyote Systems | v-0.3"
-        message="HI! sorry but the site is currently in early access and may contain bugs or unfinished features. Feel free to explore and report any issues you find. Thanks for your understanding! -vs"
+        message="Koyote is in early access. Explore the site and let me know if something breaks. — Vincent"
       />
 
-      <PageTransitionWrapper isBlurred={isInitialBlur}>
+      <PageTransitionWrapper>
         <div className="flex min-h-svh flex-col items-center px-[clamp(1rem,5vw,1.5rem)] pb-24 pt-8 md:pb-20 md:pt-10">
           <HeroLogo logo={activeLogo} />
 

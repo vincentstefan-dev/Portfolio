@@ -611,14 +611,6 @@ export default function LabProjectsSection() {
               rc.labProjects.header.headingGroup,
             )}
           >
-            <p
-              className={classNames(
-                rc.labProjects.header.eyebrow,
-              )}
-            >
-              KOYOTE PROJECT ARCHIVE
-            </p>
-
             <LabProjectsTitle />
 
             <div
@@ -729,35 +721,6 @@ export default function LabProjectsSection() {
             ))}
           </div>
         </nav>
-
-        <div
-          className={classNames(
-            rc.labProjects.note.wrapper,
-          )}
-        >
-          <span
-            className={classNames(
-              rc.labProjects.note.icon,
-            )}
-            aria-hidden="true"
-          >
-            ⚗
-          </span>
-
-          <p>
-            New ideas. Small builds. Frequent experiments.
-            <strong>This lab is always open.</strong>
-          </p>
-
-          <span
-            className={classNames(
-              rc.labProjects.note.spark,
-            )}
-            aria-hidden="true"
-          >
-            ✦
-          </span>
-        </div>
       </div>
     </PointerEffect>
   );

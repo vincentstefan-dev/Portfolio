@@ -1,0 +1,59 @@
+.world { --ink: #2a1c18; --cream: #fff1c4; --edge: 0px; position: relative; isolation: isolate; width: 100%; min-height: 100vh; overflow-x: hidden; color: var(--ink); line-height: 1.6; background: #a8dc48 url("/vlog-forest/grass.png") repeat; image-rendering: pixelated; }
+.world button { cursor: pointer; font-family: inherit; }
+.world a:focus-visible, .world button:focus-visible { outline: 4px dashed #14342a; outline-offset: 4px; }
+
+.canopy { min-height: 190px; display: flex; justify-content: center; align-items: flex-start; padding: 18px 12px 0; background: url("/vlog-forest/treeline.png") repeat-x left top; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.nav a, .button { display: inline-block; padding: 8px 16px; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 5px 0 var(--ink); font-weight: 700; }
+.nav a:hover, .button:hover { background: #ffd34a; }
+.button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+
+.edge { position: absolute; top: 144px; bottom: 0; width: 168px; z-index: -1; display: none; }
+.edgeLeft { left: 0; background: url("/vlog-forest/edge-left.png") repeat-y left top; }
+.edgeRight { right: 0; background: url("/vlog-forest/edge-right.png") repeat-y right top; }
+
+.column { width: min(880px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0; }
+.sprite { image-rendering: pixelated; }
+.hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 12px; padding-top: 0; }
+.hero .dialog { flex: 1 1 360px; text-align: center; }
+.hero h1 { font-size: clamp(24px, 5vw, 44px); line-height: 1.4; color: #3fa257; text-shadow: 3px 3px 0 var(--ink); }
+.hero p { margin: 12px auto 20px; max-width: 420px; }
+.hop { animation: hop 1.4s steps(4) infinite; }
+
+.dialog { background: var(--cream); border: 5px solid var(--ink); border-radius: 18px; box-shadow: inset 0 0 0 4px #c89a5e, 0 9px 0 rgba(20, 52, 42, 0.35); padding: 24px 26px; }
+.dialog h3 { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 4px 0; }
+.sign { display: table; margin: 0 auto 24px; padding: 12px 20px; font-size: clamp(14px, 2.6vw, 20px); background: #9a6236; color: #fff6c8; border: 4px solid var(--ink); border-radius: 8px; box-shadow: inset 0 0 0 3px #c89a5e, 0 6px 0 var(--ink); text-shadow: 2px 2px 0 var(--ink); }
+
+.player { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; border: 4px solid var(--ink); border-radius: 10px; background: #63b9a8 url("/vlog-forest/water.png") repeat; }
+.play { width: 92px; height: 92px; border-radius: 50%; background: #3fa257; color: #fff; border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); font-size: 22px; }
+.track { height: 16px; margin: 14px 0; border: 3px solid var(--ink); border-radius: 8px; background: #fff; overflow: hidden; }
+.track div { height: 100%; background: #f0503c; transition: width 0.4s steps(8); }
+
+.cliff { height: 120px; background: url("/vlog-forest/cliff.png") repeat-x left top; }
+
+.list { display: flex; flex-direction: column; gap: 22px; list-style: none; padding: 0; margin: 0; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.list li > div { flex: 1 1 260px; min-width: 0; }
+
+.pond { position: relative; background: #63b9a8 url("/vlog-forest/water.png") repeat; border-top: 8px solid #2a6a70; border-bottom: 8px solid #2a6a70; padding: 12px 0; }
+.trail { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; padding: 22px; border: 5px solid var(--ink); border-radius: 26px; background: #e4c648 url("/vlog-forest/path.png") repeat; }
+.trail button { min-height: 116px; padding: 14px; background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: 50% 50% 14px 14px; box-shadow: 0 7px 0 var(--ink); font-weight: 700; }
+.trail button span { display: block; margin-bottom: 8px; color: #14522f; }
+.trail button[aria-pressed="true"] { background: #ffd34a; transform: translateY(-6px); }
+
+.footer { padding: 120px 16px 28px; text-align: center; color: #fff6c8; background: #1f5a68 url("/vlog-forest/treeline.png") repeat-x left top; font-weight: 700; }
+
+@keyframes hop { 50% { transform: translateY(-10px); } }
+
+/* canopy edges only where there is room beside the content */
+@media (min-width: 1100px) {
+  .edge { display: block; }
+  .column { width: min(880px, calc(100% - 300px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hop { animation: none; }
+  .track div { transition: none; }
+}
+
+.about .button { margin-top: 16px; }

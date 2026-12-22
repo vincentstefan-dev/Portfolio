@@ -223,14 +223,6 @@
   min-width: 0;
 }
 
-.lab-projects__eyebrow {
-  margin: 0 0 1.4rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.67rem;
-  letter-spacing: 0.28em;
-  color: rgba(255, 255, 255, 0.55);
-}
-
 /* ========================================
    STACKED TITLE
 ======================================== */
@@ -272,7 +264,8 @@
   transform-origin: center bottom;
   text-shadow:
     3px 3px 0 rgba(0, 0, 0, 0.18),
-    6px 6px 0 rgba(0, 0, 0, 0.09);
+    6px 6px 0 rgba(0, 0, 0, 0.09),
+    var(--heading-neon);
 }
 
 /* ========================================
@@ -873,47 +866,6 @@
 }
 
 /* ========================================
-   BOTTOM NOTE
-======================================== */
-
-.lab-projects__note {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-  padding: 0.85rem 1.4rem;
-  border: 1px dashed rgba(255, 223, 34, 0.42);
-  border-radius: 999px;
-  background: rgba(3, 16, 29, 0.6);
-}
-
-.lab-projects__note p {
-  margin: 0;
-  font-family: "Space Mono", monospace;
-  font-size: 0.69rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.63);
-}
-
-.lab-projects__note strong {
-  margin-left: 1.5rem;
-  color: rgba(255, 255, 255, 0.82);
-  font-weight: 400;
-}
-
-.lab-projects__note-icon {
-  color: #b8a1ff;
-  font-size: 1.4rem;
-}
-
-.lab-projects__note-spark {
-  color: #ff3ec2;
-  font-size: 1.3rem;
-}
-
-/* ========================================
    TABLET
 ======================================== */
 
@@ -1079,16 +1031,6 @@
     .lab-project-card__visual {
     width: 135px;
     min-height: 135px;
-  }
-
-  .lab-projects__note {
-    align-items: flex-start;
-    border-radius: 18px;
-  }
-
-  .lab-projects__note strong {
-    display: block;
-    margin: 0.35rem 0 0;
   }
 }
 

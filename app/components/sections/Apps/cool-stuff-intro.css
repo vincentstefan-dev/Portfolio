@@ -140,7 +140,7 @@
 .cool-stuff-heading__row > span {
   display: inline-block;
   color: #8fb9ff;
-  text-shadow: 0.035em 0.055em #385389;
+  text-shadow: 0.035em 0.055em #385389, var(--heading-neon);
 }
 
 .cool-stuff-heading__row > span:nth-child(2) { color: #ffc975; }

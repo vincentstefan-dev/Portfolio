@@ -52,7 +52,7 @@ export default function ArchitectureFlow() {
 
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setRunStep(runStep + 1), 1150);
+    const timer = window.setTimeout(() => setRunStep(runStep + 1), 850);
     return () => window.clearTimeout(timer);
   }, [running, runStep]);
 

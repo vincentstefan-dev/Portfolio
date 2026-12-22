@@ -270,7 +270,7 @@ export default function SheLandingHero() {
         <div className="flex items-center gap-2">
           <Image
             width={20} height={20}
-            src="/Gifs/mystar.gif"
+            src="/nav/mystar.webp"
             alt="Decorative star"
             className="h-5 w-5 opacity-90"
           />

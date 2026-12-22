@@ -142,8 +142,6 @@ export const coolstuffRc = {
 
       headingGroup: "lab-projects__heading-group",
 
-      eyebrow: "lab-projects__eyebrow",
-
       title:
         "lab-projects__title flex w-fit max-w-full flex-col flex-nowrap items-start",
 
@@ -221,14 +219,6 @@ export const coolstuffRc = {
 
       arrow: "lab-project-card__arrow",
 
-    },
-
-    note: {
-      wrapper: "lab-projects__note",
-
-      icon: "lab-projects__note-icon",
-
-      spark: "lab-projects__note-spark",
     },
   },
 

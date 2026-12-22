@@ -2,9 +2,10 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 
-import { importedPapers, STORAGE_KEY } from "./data/papers";
+import { loadOriginalPapers, STORAGE_KEY } from "./data/papers";
 import type { CollapsedSections, FitScores, Paper } from "./types/paper";
 import {
   emptyFitScores,
@@ -25,7 +26,10 @@ import PaperInformationSection from "./components/PaperInformationSection";
 import PaperDataSection from "./components/PaperDataSection";
 import FitScoringSection from "./components/FitScoringSection";
 import JsonPreviewSection from "./components/JsonPreviewSection";
-import PaperRankingCharts from "./components/charts/PaperRankingCharts";
+const PaperRankingCharts = dynamic(() => import("./components/charts/PaperRankingCharts"), {
+  ssr: false,
+  loading: () => <p role="status">Loading charts…</p>,
+});
 
 function isValidPaperArray(value: unknown): value is Partial<Paper>[] {
   return Array.isArray(value);
@@ -36,7 +40,8 @@ function getPaperNumber(paperId: string) {
   return Number.isFinite(number) ? number : 0;
 }
 
-function getInitialPapers() {
+async function getInitialPapers() {
+  const importedPapers = await loadOriginalPapers();
   if (Array.isArray(importedPapers) && importedPapers.length > 0) {
     return importedPapers.map((paper, index) => normalizePaper(paper, index));
   }
@@ -45,10 +50,11 @@ function getInitialPapers() {
 }
 
 export default function PaperDatasetPage() {
-  const [papers, setPapers] = useState(getInitialPapers);
-  const [selectedPaperId, setSelectedPaperId] = useState(
-    () => papers[0]?.paper_id ?? "P001"
-  );
+  const [papers, setPapers] = useState<Paper[]>([]);
+  const [selectedPaperId, setSelectedPaperId] = useState("P001");
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [showCharts, setShowCharts] = useState(false);
+  const chartRegion = useRef<HTMLDivElement>(null);
   const [isDark, setIsDark] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
   const [isPaperSidebarCollapsed, setIsPaperSidebarCollapsed] =
@@ -65,27 +71,48 @@ export default function PaperDatasetPage() {
   const theme = getTheme(isDark);
 
   useEffect(() => {
-    try {
-      const savedData = window.localStorage.getItem(STORAGE_KEY);
+    let cancelled = false;
 
-      if (savedData) {
-        const parsedData: unknown = JSON.parse(savedData);
+    async function load() {
+      let initialPapers: Paper[] | undefined;
 
-        if (isValidPaperArray(parsedData) && parsedData.length > 0) {
-          const normalizedPapers = parsedData.map((paper, index) =>
-            normalizePaper(paper, index)
-          );
-
-          setPapers(normalizedPapers);
-          setSelectedPaperId(normalizedPapers[0].paper_id);
+      try {
+        const savedData = window.localStorage.getItem(STORAGE_KEY);
+        const parsed: unknown = savedData ? JSON.parse(savedData) : undefined;
+        if (isValidPaperArray(parsed) && parsed.length > 0) {
+          initialPapers = parsed.map((paper, index) => normalizePaper(paper, index));
         }
+      } catch (error) {
+        console.error("Could not read the saved thesis dataset:", error);
       }
-    } catch (error) {
-      console.error("Could not load saved thesis paper dataset:", error);
-    } finally {
-      setHasMounted(true);
+
+      try {
+        initialPapers ??= await getInitialPapers();
+        if (cancelled) return;
+        setPapers(initialPapers);
+        setSelectedPaperId(initialPapers[0]?.paper_id ?? "P001");
+        setHasMounted(true);
+      } catch (error) {
+        console.error("Could not load the original thesis dataset:", error);
+        if (!cancelled) setLoadFailed(true);
+      }
     }
+
+    void load();
+    return () => { cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    if (!hasMounted || showCharts || !chartRegion.current) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setShowCharts(true);
+    }, { rootMargin: "300px" });
+    observer.observe(chartRegion.current);
+    return () => observer.disconnect();
+  }, [hasMounted, showCharts]);
 
   useEffect(() => {
     if (!hasMounted) return;
@@ -124,7 +151,13 @@ export default function PaperDatasetPage() {
   );
 
   if (!selectedPaper) {
-    return null;
+    return (
+      <main className={`min-h-screen p-8 ${theme.page}`}>
+        <h1 className="mb-3 text-2xl font-semibold">Thesis paper dataset</h1>
+        <p role="status">{loadFailed ? "The dataset could not load." : "Loading the dataset…"}</p>
+        {loadFailed && <button type="button" className="mt-3 underline" onClick={() => window.location.reload()}>Retry</button>}
+      </main>
+    );
   }
 
   const liveScore = calculateWeightedScore(selectedPaper.fit_scores);
@@ -227,14 +260,21 @@ export default function PaperDatasetPage() {
     });
   }
 
-  function reloadPapersJson() {
+  async function reloadPapersJson() {
     const confirmed = window.confirm(
       "This will delete the browser-saved dataset and reload the original papers.json dataset. Continue?"
     );
 
     if (!confirmed) return;
 
-    const freshPapers = getInitialPapers();
+    let freshPapers: Paper[];
+    try {
+      freshPapers = await getInitialPapers();
+    } catch (error) {
+      console.error("Could not reload the thesis dataset:", error);
+      window.alert("The original dataset could not load. Your saved papers are still available.");
+      return;
+    }
 
     window.localStorage.removeItem(STORAGE_KEY);
     setPapers(freshPapers);
@@ -351,12 +391,16 @@ export default function PaperDatasetPage() {
               onToggle={() => toggleSection("jsonPreview")}
             />
 
-            <PaperRankingCharts
-              papers={scoredPapers}
-              selectedPaper={selectedScoredPaper ?? selectedPaper}
-              theme={theme}
-              isDark={isDark}
-            />
+            <div ref={chartRegion} className="min-h-28">
+              {showCharts && (
+                <PaperRankingCharts
+                  papers={scoredPapers}
+                  selectedPaper={selectedScoredPaper ?? selectedPaper}
+                  theme={theme}
+                  isDark={isDark}
+                />
+              )}
+            </div>
           </section>
         </section>
       </div>

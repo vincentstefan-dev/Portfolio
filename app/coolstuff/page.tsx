@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Space_Mono } from "next/font/google";
 import { House } from "lucide-react";
@@ -11,7 +9,6 @@ import LabIntroSection from "@/app/components/sections/Apps/LabIntroSection";
 import LabProjectsSection from "@/app/components/sections/Apps/LabProjectsSection";
 
 import PageTransitionWrapper from "@/app/components/template/layout/PageTransitionWrapper";
-import { usePageTransition } from "@/app/components/template/layout/usePageTransition";
 import ThemedBackground from "@/app/components/template/theme/ThemedBackground";
 
 import { coolstuffRc as rc } from "./coolstuffResponsiveConfig";
@@ -22,8 +19,6 @@ const spaceMono = Space_Mono({
 });
 
 export default function CleanPage() {
-  const isInitialBlur = usePageTransition();
-
   return (
     <main
       className={`${rc.main} !relative !h-auto !min-h-screen !overflow-x-hidden !overflow-y-visible`}
@@ -48,7 +43,7 @@ export default function CleanPage() {
   </Link>
 </div>
 
-      <PageTransitionWrapper isBlurred={isInitialBlur}>
+      <PageTransitionWrapper>
         <div className="relative z-10 flex w-full flex-col">
           {/* ========================================
               FIRST SECTION — COOL STUFF
