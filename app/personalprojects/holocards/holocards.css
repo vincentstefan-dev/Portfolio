@@ -55,6 +55,12 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
   .slot:nth-child(3n) .spin { animation-delay: -1.5s; }
   .tilt:hover .spin, .tilt:focus-visible .spin { animation-play-state: paused; }
   .open .spin { animation: none; }
+  .slot.off .spin { animation-play-state: paused; }
+  /* PC: the moving shine is only drawn for the card you are on */
+  @media (hover: hover) and (pointer: fine) {
+    .mover:not(.open) :is(.holo, .flare) { visibility: hidden; transition: visibility 0s .4s; }
+    .tilt:hover :is(.holo, .flare), .tilt:focus-visible :is(.holo, .flare) { visibility: visible; transition-delay: 0s; }
+  }
   @media (prefers-reduced-motion: reduce) { .spin, .xp { animation: none; } }
   .tilt:focus-visible .face { outline: 3px solid #8ad8ff; outline-offset: 2px; }
   .spin, .flipper { position: absolute; inset: 0; transform-style: preserve-3d; }

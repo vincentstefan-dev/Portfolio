@@ -19,11 +19,15 @@ export default function Deck({ count, children }: { count: number; children: Rea
       setFront(near);
     };
     const queue = () => { frame ||= requestAnimationFrame(find); };
+    /* cards you can't see stop swaying */
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
+    Array.from(deck.children).forEach((c) => seen.observe(c));
     find();
     deck.addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     return () => {
       cancelAnimationFrame(frame);
+      seen.disconnect();
       deck.removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
     };
