@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { onNextFrame } from "@/app/components/motion/afterPaint";
 import PointerEffect, { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useEffect, useState } from "react";
@@ -8,7 +7,6 @@ import Link from "next/link";
 import { Bungee } from "next/font/google";
 import { ArrowUpRight, UserRound } from "lucide-react";
 
-import { LOGO_BANK } from "@/app/components/template/theme/LOGO_BANK";
 
 import ProjectCarousel from "./ProjectCarousel";
 import PortfolioHeroDecorations from "./PortfolioHeroDecorations";
@@ -133,36 +131,8 @@ function createRandomWordColors() {
 }
 
 export default function PortfolioHeroSection() {
-  const [activeLogo, setActiveLogo] = useState(LOGO_BANK[0]);
-
   const [wordColors, setWordColors] =
     useState<string[][]>(DEFAULT_WORD_COLORS);
-
-  /*
-  |--------------------------------------------------------------------------
-  | RANDOM LOGO
-  |--------------------------------------------------------------------------
-  */
-
-  useEffect(() => onNextFrame(() => {
-    const totalWeight = LOGO_BANK.reduce(
-      (sum, logo) => sum + (logo.weight ?? 1),
-      0,
-    );
-
-    let random = Math.random() * totalWeight;
-
-    for (const logo of LOGO_BANK) {
-      random -= logo.weight ?? 1;
-
-      if (random <= 0) {
-        setActiveLogo(logo);
-        return;
-      }
-    }
-
-    setActiveLogo(LOGO_BANK[0]);
-  }), []);
 
   /*
   |--------------------------------------------------------------------------
@@ -176,21 +146,6 @@ export default function PortfolioHeroSection() {
 
   return (
     <PointerEffect as="section" spritesOnly className={rc.section}>
-      {/* ========================================
-          LOGO
-      ======================================== */}
-
-      <Link href="/portfolio" className={rc.logoLink}>
-        <Image width={1536} height={1024} sizes="135px"
-          src={activeLogo.src}
-          alt={activeLogo.alt}
-          className={`${rc.logoImage} ${activeLogo.glow}`}
-          style={{
-            opacity: activeLogo.opacity,
-          }}
-        />
-      </Link>
-
       {/* ========================================
           MAIN HERO
       ======================================== */}

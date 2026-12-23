@@ -3,7 +3,8 @@
 .page button:hover { filter: brightness(1.12); }
 .page button:focus-visible, .page a:focus-visible { outline: 3px dashed #ffd38a; outline-offset: 3px; }
 
-.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #000080; border: 4px solid #c0c0c0; padding: 8px 16px; color: #fff; }
+.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #000080; border: 4px solid #c0c0c0; padding: 8px 16px 8px 136px; color: #fff; }
+@media (max-width: 639px) { .topbar { padding: 64px 16px 8px; } }
 .nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .nav a, .card a { display: inline-block; background: #c0c0c0; color: #000; border: 3px outset #fff; padding: 8px 14px; }
 

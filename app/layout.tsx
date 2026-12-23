@@ -1,6 +1,7 @@
 import { AsciiProvider } from "./components/template/theme/AsciiProvider";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
+import SiteLogo from "./components/template/SiteLogo";
 import { ThemeProvider } from "./components/template/theme/ThemeProvider";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -78,6 +79,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <AsciiProvider>{children}</AsciiProvider>
+          <SiteLogo />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

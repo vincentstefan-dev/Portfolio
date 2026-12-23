@@ -3,7 +3,7 @@
 export const aboutMeRc = {
   // Main section wrapper: controls full section size, padding, overflow, and base text color.
   section:
-    "relative min-h-svh w-full overflow-hidden px-5 py-14 sm:py-20 text-white sm:px-8 md:px-10 lg:px-12 lg:py-[clamp(1.5rem,5svh,3.5rem)] xl:px-16",
+    "relative min-h-svh w-full overflow-hidden px-5 pb-14 pt-24 sm:pb-20 sm:pt-28 text-white sm:px-8 md:px-10 lg:px-12 lg:pb-[clamp(1.5rem,5svh,3.5rem)] lg:pt-24 xl:px-16",
 
   // Background visual layer: grid texture and glowing radial gradients.
   background: {
@@ -61,25 +61,25 @@ export const aboutMeRc = {
   // Main content layout.
   layout: {
     // Overall section grid: one column on mobile, two-column layout on desktop.
-    grid: "relative z-40 mx-auto grid min-h-0 w-full max-w-[1800px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(360px,500px)_1fr] lg:min-h-[calc(100svh-2*clamp(1.5rem,5svh,3.5rem))] lg:items-stretch",
+    grid: "relative z-40 mx-auto grid min-h-0 w-full max-w-[1800px] grid-cols-1 items-start gap-10",
 
     // Left column: headline, paragraph, CTA buttons, mobile profile image.
-    leftColumn: "flex max-w-[520px] flex-col justify-start",
+    leftColumn: "flex max-w-[620px] flex-col justify-start lg:min-h-[calc(100svh-6rem)]",
 
     // Right column: skill/project/contact cards.
     rightColumn:
-      "relative z-50 flex min-w-0 flex-col justify-end lg:pl-8 xl:pl-14",
+      "relative z-50 flex min-w-0 flex-col",
   },
 
   // Text styling for the main intro copy.
   text: {
     eyebrow: "mb-5 text-sm uppercase lg:mb-3 tracking-[0.42em] text-blue-200/60",
     title:
-      "text-[clamp(2rem,11vw,3rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[clamp(2.25rem,6.2svh,3.5rem)]",
+      "text-[clamp(2rem,11vw,3rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[clamp(2rem,5.4svh,3.5rem)]",
     divider:
       "mt-7 h-[3px] w-28 rounded-full lg:mt-4 bg-blue-400 shadow-[0_0_18px_rgba(96,165,250,0.9)]",
     subtitle: "mt-9 text-2xl font-semibold text-white lg:mt-5",
-    paragraph: "mt-5 text-base leading-8 text-white/70 lg:mt-3 lg:leading-6",
+    paragraph: "mt-5 text-base leading-8 text-white/70 lg:mt-4 lg:leading-7",
   },
 
   // CTA button layout and styles.
@@ -94,14 +94,14 @@ export const aboutMeRc = {
   // Bottom/right info cards.
   cards: {
     // Card grid: stacked on mobile, three columns from md upward.
-    grid: "grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3",
+    grid: "grid grid-cols-1 gap-4 md:grid-cols-3",
 
     // Regular card.
     card: "rounded-2xl border border-blue-300/20 bg-blue-950/30 p-4 backdrop-blur-md xl:p-5",
 
     // Center-aligned card, used for the online links card.
     cardCentered:
-      "rounded-2xl border border-blue-300/20 bg-blue-950/30 p-4 text-center backdrop-blur-md lg:col-span-2 xl:col-span-1 xl:p-5",
+      "rounded-2xl border border-blue-300/20 bg-blue-950/30 p-4 text-center backdrop-blur-md xl:p-5",
 
     icon: "mb-3 h-7 w-7 text-blue-300",
     iconCentered: "mx-auto mb-3 h-7 w-7 text-blue-300",

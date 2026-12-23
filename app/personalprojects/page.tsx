@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { House, Eye, Gamepad2, Clapperboard } from "lucide-react";
+import { House, Eye, Gamepad2, Clapperboard, Layers } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -43,6 +43,12 @@ const menuItems: MenuItem[] = [
     icon: Clapperboard,
     href: "/personalprojects/vlog",
     gif: "/vlog/coyote.png",
+  },
+  {
+    label: "HOLOCARDS",
+    icon: Layers,
+    href: "/personalprojects/holocards",
+    gif: "/holocards/icon.webp",
   },
   {
     label: "Astronaut",

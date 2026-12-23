@@ -222,7 +222,7 @@ export default function RemoveBgPage() {
 
       <div className="pointer-events-none absolute inset-6 rounded-[34px] border border-cyan-100/10 shadow-[0_0_80px_rgba(34,211,238,0.08)]" />
 
-      <div className="relative z-10 flex min-h-screen flex-col justify-between px-6 py-8 md:px-10 md:py-10">
+      <div className="relative z-10 flex min-h-screen flex-col justify-between px-6 pb-8 pt-20 md:px-10 md:pb-10">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.35em] text-cyan-100/50">

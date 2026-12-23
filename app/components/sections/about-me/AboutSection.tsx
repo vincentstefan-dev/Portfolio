@@ -70,7 +70,7 @@ export default function AboutSection() {
         <div className={rc.layout.leftColumn}>
           <p className={rc.text.eyebrow}>This is me:</p>
 
-          <SplitHeading as="h1" className={`${rc.text.title} neon-heading neon-heading--soft-white lg:w-[144%]`} style={bungee.style}>
+          <SplitHeading as="h1" className={`${rc.text.title} neon-heading neon-heading--soft-white`} style={bungee.style}>
             M.Sc. in{" "}
             <span className="lg:whitespace-nowrap">
               <span className="neon-heading-accent text-[#2688FF]">Business</span>,{" "}

@@ -621,7 +621,7 @@ export default function ThemeLabPage() {
       <ThemedBackground />
 
       <PageTransitionWrapper>
-        <div className="relative z-10 min-h-screen px-5 py-6 sm:px-8 lg:px-12">
+        <div className="relative z-10 min-h-screen px-5 pb-6 pt-20 sm:px-8 lg:px-12">
           <header className="sticky top-5 z-30 mx-auto max-w-7xl rounded-3xl border border-white/10 bg-black/30 px-5 py-4 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-4">

@@ -10,7 +10,7 @@ export const portfolioHeroStyles = {
   ======================================== */
 
   section:
-    "relative overflow-hidden px-6 py-6 text-white sm:px-10 sm:py-8 lg:min-h-[120vh] lg:px-14",
+    "relative overflow-hidden px-6 pb-6 pt-20 text-white sm:px-10 sm:pb-8 sm:pt-24 lg:min-h-[120vh] lg:px-14",
 
   /* ========================================
      BACKGROUND

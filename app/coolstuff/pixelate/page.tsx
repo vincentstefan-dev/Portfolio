@@ -446,7 +446,7 @@ export default function PixelLabV2() {
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.16),rgba(255,255,255,0.02)_10%,transparent_22%,transparent_78%,rgba(255,255,255,0.04))]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-4 py-8 md:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-4 pb-8 pt-20 md:px-6 lg:px-8">
         <header className="mb-8 rounded-[34px] border border-white/25 bg-[linear-gradient(180deg,rgba(255,255,255,0.34),rgba(255,255,255,0.12)_42%,rgba(255,255,255,0.06))] px-6 py-5 shadow-[0_14px_60px_rgba(34,98,194,0.22),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl">
           <div className="absolute inset-x-10 top-0 h-px bg-white/60" />
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
