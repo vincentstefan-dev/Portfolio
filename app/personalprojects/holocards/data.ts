@@ -31,19 +31,19 @@ export const ANATOMY: (CardInfo & { spots: Spot[] })[] = [
   ] },
   { id: "signal", name: "Signal", spots: [
     spot("Lettering", [3, 4, 95, 21], "Each letter of the name gets its own color."),
-    spot("Drawing", [22, 5, 76, 72], "A hand holding two antennae, over scattered blocks of color."),
+    spot("Drawing", [22, 5, 76, 72], "A self-portrait of the Koyote mascot."),
     spot("Moves", [4, 71, 96, 85], "Two attacks: Signal Jam and Double Reception."),
     spot("Mark", [68, 84, 98, 97], "A small multicolor figure closes the lower corner."),
   ] },
   { id: "lighter", name: "Lighter", spots: [
     spot("Lettering", [5, 7, 82, 26], "Tall teal capitals that the lighter cap breaks into."),
-    spot("Drawing", [20, 15, 80, 69], "A lighter with one bloodshot eye and a full set of yellow teeth."),
+    spot("Drawing", [20, 15, 80, 69], "One of my friends is always carrying a mean-looking lighter. It was about time it got a nice artwork."),
     spot("Moves", [4, 71, 96, 85], "Two attacks: Cheap Flick and Nicotine Glare."),
     spot("Signature", [68, 86, 97, 97], "Signed Koyote in the lower corner."),
   ] },
   { id: "wraithburst", name: "Wraithburst", spots: [
     spot("Lettering", [4, 7, 88, 22], "Narrow capitals running the full width of the card."),
-    spot("Drawing", [10, 20, 89, 71], "A skeleton caught inside a burst of blue and yellow."),
+    spot("Drawing", [10, 20, 89, 71], "This is how I feel with anxiety."),
     spot("Moves", [4, 71, 96, 85], "Two attacks: Soul Detonate and Echo Surge."),
     spot("Signature", [68, 87, 97, 97], "Signed Koyote in the lower corner."),
   ] },

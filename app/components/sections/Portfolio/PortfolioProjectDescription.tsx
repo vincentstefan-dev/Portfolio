@@ -484,6 +484,43 @@ export default function PortfolioProjectDescription() {
           }
         >
           <div
+            ref={
+              mobileTrackRef
+            }
+            onScroll={
+              handleMobileScroll
+            }
+            className={
+              rc.mobileWindowsTrack
+            }
+          >
+            {portraitWindows.map(
+              (item) => (
+                <div
+                  key={`${item.title}-mobile`}
+                  className={
+                    rc.mobileWindowSlide
+                  }
+                >
+                  <XpImageWindow
+                    title={
+                      item.title
+                    }
+                    src={
+                      item.src
+                    }
+                    alt={
+                      item.alt
+                    }
+                    className=""
+                    mobile
+                  />
+                </div>
+              )
+            )}
+          </div>
+
+          <div
             className={
               rc.mobileWindowButtons
             }
@@ -523,43 +560,6 @@ export default function PortfolioProjectDescription() {
                 }
               />
             </button>
-          </div>
-
-          <div
-            ref={
-              mobileTrackRef
-            }
-            onScroll={
-              handleMobileScroll
-            }
-            className={
-              rc.mobileWindowsTrack
-            }
-          >
-            {portraitWindows.map(
-              (item) => (
-                <div
-                  key={`${item.title}-mobile`}
-                  className={
-                    rc.mobileWindowSlide
-                  }
-                >
-                  <XpImageWindow
-                    title={
-                      item.title
-                    }
-                    src={
-                      item.src
-                    }
-                    alt={
-                      item.alt
-                    }
-                    className=""
-                    mobile
-                  />
-                </div>
-              )
-            )}
           </div>
 
           <div

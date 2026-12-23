@@ -29,26 +29,12 @@ export default function SelectedProjectPanel({
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-300">Selected project</p>
 
       <div key={selectedProject.title} className={styles.content}>
-        <div className="mt-4 flex items-start gap-4">
-          <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-2 shadow-[0_0_24px_rgba(34,211,238,0.18)] sm:h-[94px] sm:w-[94px]">
-            <Image width={94} height={94} sizes="94px"
-              src={selectedProject.img}
-              alt={selectedProject.title}
-              className="h-full w-full object-contain"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-2 pt-1">
-            <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] text-emerald-200">
-              ● Active
-            </span>
-
-            <span
-              className={`rounded-full border px-2.5 py-1 text-[10px] ${colors.pill}`}
-            >
-              {selectedProject.status}
-            </span>
-          </div>
+        <div className="mt-3 flex h-56 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-2 shadow-[0_0_24px_rgba(34,211,238,0.18)] lg:h-44">
+          <Image width={400} height={300} sizes="(max-width: 1023px) 90vw, 320px"
+            src={selectedProject.img}
+            alt={selectedProject.title}
+            className="h-full w-full object-contain"
+          />
         </div>
 
         <SplitHeading as="h3" className={`mt-5 break-words text-xl leading-tight [font-family:var(--about-project-heading)] ${colors.label}`}>

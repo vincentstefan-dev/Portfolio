@@ -55,7 +55,7 @@ export const aboutMeRc = {
       mobileWrapper:
         "pointer-events-none relative z-10 -mt-2 flex justify-center lg:hidden",
       mobileImage:
-        "h-[230px] w-auto object-contain opacity-75 drop-shadow-[0_0_45px_rgba(59,130,246,0.35)]",
+        "h-auto w-full max-w-[460px] object-contain opacity-80 drop-shadow-[0_0_45px_rgba(59,130,246,0.35)]",
     },
 
   // Main content layout.

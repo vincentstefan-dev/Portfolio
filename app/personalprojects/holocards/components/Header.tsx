@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MEDIA, TAGS } from "../data";
+import NeonText from "./NeonText";
 import Title from "./Title";
 
 export default function Header() {
@@ -17,8 +18,11 @@ export default function Header() {
       <div className="about">
         <section>
           <h2>About</h2>
-          <p>A collection of trading cards I drew by hand and made holographic. This is the digital display: each card tilts and shines as you move across it.</p>
-          <p className="hint">Click a card to bring it forward. Shake your cursor over it to see the back.</p>
+          <p>I am generally bad at gift giving, so this Christmas I decided to give my friends a self-made gift.</p>
+          <p>This is a small collection of trading cards that were originally drawn in my doodlebook and then got turned into holographic prints.</p>
+          <p>In this digital display you can see how they shine and look.</p>
+          <p className="how">Please <NeonText text="HOVER" /> over or click on a card to see its effect.</p>
+          <p className="hint">Shake your cursor over a card to see the back.</p>
         </section>
         <aside>
           <h2>Tags</h2>

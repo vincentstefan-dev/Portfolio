@@ -156,3 +156,9 @@
 @media (min-width: 64rem) {
   .cool-stuff-heading { font-size: clamp(4rem, 9vw, 9rem); }
 }
+
+/* Phone spacing only */
+@media (max-width: 700px) {
+  section[aria-label="Cool Stuff"] > section { min-height: 0; padding: 20svh 0 0; }
+  section[aria-label="Cool Stuff"] > section > div { translate: none; }
+}

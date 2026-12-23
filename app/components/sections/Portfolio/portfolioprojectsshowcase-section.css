@@ -796,6 +796,17 @@
     saturate(1.08);
 }
 
+/* cut-out artwork (card stack, handheld stack): show all of it on a filled stage */
+.portfolio-projects-showcase-card__image-wrap--stage {
+  background: linear-gradient(180deg, #3d1f6b 0%, #1b1240 60%, #070c18 100%);
+}
+
+.portfolio-projects-showcase-card__image-wrap--stage
+  .portfolio-projects-showcase-card__image {
+  object-fit: contain;
+  padding: 8px 6px;
+}
+
 .portfolio-projects-showcase-card__image-overlay {
   position: absolute;
 
@@ -862,6 +873,8 @@
   font-weight: 400;
 
   line-height: 1.05;
+
+  letter-spacing: 0.03em;
 }
 
 .portfolio-projects-showcase-card--featured

@@ -8,7 +8,7 @@ export default function Compare() {
   return (
     <section className="block">
       <h2>From design to reality</h2>
-      <p className="lead">The flat artwork on one side, the printed holographic card on the other.</p>
+      <p className="lead">You have seen the art. Here you can see the gift.</p>
       <Switch options={SETS} value={set} label={(s) => s.label} onChange={setSet} />
       <div className="compare">
         <div className="pane">

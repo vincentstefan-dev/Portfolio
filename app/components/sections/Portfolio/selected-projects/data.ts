@@ -9,6 +9,10 @@ export type ProjectCard = {
   href: string;
   image: string;
   imagePosition: string;
+  /* extra classes for the image area, e.g. to keep artwork above the title */
+  imageAreaClass?: string;
+  /* fill behind a cut-out image, covering the whole card */
+  backdrop?: string;
 };
 
 export type DecorativeWebp = {
@@ -42,12 +46,14 @@ export const SECTION_TITLE =
 export const projects: ProjectCard[] = [
   {
     number: "01",
-    title: "Koyote",
+    title: "Holographic Cards",
     category:
-      "Brand Identity • Small business Project",
-    href: "/portfolio",
-    image: "/3TO6/KOYOTEFINAL.webp",
+      "Illustration • Holographic prints",
+    href: "/personalprojects/holocards",
+    image: "/3TO6/holocards-stack.webp",
     imagePosition: "center",
+    imageAreaClass: "top-12! bottom-[38%]! inset-x-2! lg:top-3! lg:bottom-[50%]!",
+    backdrop: "bg-[linear-gradient(180deg,#3d1f6b_0%,#1b1240_55%,#070c18_100%)]",
   },
 
   {
@@ -72,12 +78,14 @@ export const projects: ProjectCard[] = [
 
   {
     number: "04",
-    title: "Astronaut",
+    title: "Dualscreen",
     category:
-      "Small click-based story • Built with Pixelate",
-    href: "/coolstuff/Astronaut",
-    image: "/3TO6/astronaut.webp",
+      "Game UX • Second-screen companions",
+    href: "/coolstuff/second-screen",
+    image: "/3TO6/dualscreen-stack.webp",
     imagePosition: "center",
+    imageAreaClass: "top-12! bottom-[38%]! inset-x-2! lg:top-3! lg:bottom-[50%]!",
+    backdrop: "bg-[linear-gradient(180deg,#3d1f6b_0%,#1b1240_55%,#070c18_100%)]",
   },
 
   {

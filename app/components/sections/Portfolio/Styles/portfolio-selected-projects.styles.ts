@@ -92,7 +92,7 @@ export const portfolioSelectedProjectsStyles = {
   ======================================== */
 
   mobileArrows:
-    "mb-6 flex justify-center gap-4 lg:hidden",
+    "mt-6 flex justify-center gap-4 lg:hidden",
 
   mobileArrow:
     "flex h-12 w-12 items-center justify-center rounded-full border border-[#2688FF]/40 bg-[#07111f]/90 text-[#8FC1FF] shadow-[0_0_12px_rgba(38,136,255,0.16)] transition-[transform,border-color,background-color,color] duration-200 ease-out hover:scale-105 hover:border-[#FF2A8A] hover:bg-[#FF2A8A]/10 hover:text-[#FF7DB8]",
@@ -177,7 +177,7 @@ export const portfolioSelectedProjectsStyles = {
     "absolute bottom-0 left-0 right-0 p-5 xl:p-7",
 
   cardTitle:
-    "max-w-[16rem] text-2xl font-black leading-[0.92] tracking-[-0.06em] text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 sm:text-3xl xl:text-4xl",
+    "max-w-[16rem] text-2xl font-black leading-[1.05] tracking-[0.03em] text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 sm:text-3xl xl:text-4xl",
 
   category:
     "mt-3 text-xs font-medium text-slate-200/85 transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:text-white/90 xl:mt-4",

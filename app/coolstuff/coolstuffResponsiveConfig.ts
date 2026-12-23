@@ -18,10 +18,10 @@ export const coolstuffRc = {
 
   introduction: {
     section:
-      "relative z-10 flex min-h-[75svh] w-full items-center overflow-hidden bg-transparent py-10 sm:py-14 lg:py-16",
+      "relative z-10 flex min-h-[100svh] w-full items-center overflow-hidden bg-transparent py-10 sm:py-14 lg:h-[100svh] lg:py-0",
 
     contentRow:
-      "flex w-full translate-y-[35px] items-center sm:translate-y-[45px] lg:translate-y-[55px]",
+      "flex w-full translate-y-[35px] items-center sm:translate-y-[45px] lg:translate-y-0",
 
     leftColumn:
       "flex w-full items-center justify-start px-5 sm:px-6 md:px-8 lg:w-1/2 lg:px-5 lg:pr-6",
@@ -46,35 +46,35 @@ export const coolstuffRc = {
       "relative hidden w-1/2 items-center justify-center px-5 lg:flex",
 
     assetStage:
-      "relative min-h-[680px] w-full max-w-[650px]",
+      "relative aspect-[650/690] w-[min(650px,100%,calc((100svh-80px)*0.94))]",
 
     assetImage:
       "cool-stuff-asset-image cool-stuff-asset-image--floating",
 
     assets: {
       starRainbow:
-        "absolute left-[2%] top-[-4%] z-[1] w-[clamp(280px,25vw,420px)] rotate-[3deg]",
+        "absolute left-[2%] top-[-4%] z-[1] w-[62%] rotate-[3deg]",
 
       books:
-        "absolute right-[-3%] top-[2%] z-[2] w-[clamp(220px,19vw,320px)] rotate-[-7deg]",
+        "absolute right-[-3%] top-[2%] z-[2] w-[49%] rotate-[-7deg]",
 
       moon:
-        "absolute left-[43%] top-[1%] z-[6] w-[clamp(68px,5.95vw,102px)] rotate-[-14deg]",
+        "absolute left-[43%] top-[1%] z-[6] w-[16%] rotate-[-14deg]",
 
       paperAirplane:
-        "absolute right-[20%] top-[10%] z-[4] w-[clamp(149px,13.6vw,225px)] rotate-[-8deg]",
+        "absolute right-[20%] top-[10%] z-[4] w-[35%] rotate-[-8deg]",
 
       atom:
-        "absolute left-[7%] top-[43%] z-[5] w-[clamp(80px,7vw,120px)] rotate-[12deg]",
+        "absolute left-[7%] top-[43%] z-[5] w-[18%] rotate-[12deg]",
 
       pc:
-        "absolute right-[8%] top-[28%] z-[3] w-[clamp(280px,24vw,400px)] rotate-[5deg]",
+        "absolute right-[8%] top-[28%] z-[3] w-[60%] rotate-[5deg]",
 
       ufo:
-        "absolute bottom-[-3%] left-[-2%] z-[2] w-[clamp(270px,25vw,410px)] rotate-[-4deg]",
+        "absolute bottom-[-3%] left-[-2%] z-[2] w-[60%] rotate-[-4deg]",
 
       lab:
-        "absolute bottom-[1%] right-[-3%] z-[4] w-[clamp(175px,16vw,265px)] rotate-[10deg]",
+        "absolute bottom-[1%] right-[-3%] z-[4] w-[40%] rotate-[10deg]",
     },
   },
 

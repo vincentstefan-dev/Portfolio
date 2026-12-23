@@ -38,10 +38,8 @@ export default function MulticolorProjectTitle({
                 );
 
             return (
-              <span
-                key={`${word}-${wordIndex}`}
-                className="inline-block whitespace-nowrap"
-              >
+              <span key={`${word}-${wordIndex}`}>
+              <span className="inline-block whitespace-nowrap">
                 {word
                   .split("")
                   .map(
@@ -74,14 +72,8 @@ export default function MulticolorProjectTitle({
                       );
                     },
                   )}
-
-                {wordIndex <
-                  words.length -
-                    1 && (
-                  <span>
-                    &nbsp;
-                  </span>
-                )}
+              </span>
+              {wordIndex < words.length - 1 && " "}
               </span>
             );
           },

@@ -3,7 +3,7 @@ import { onNextFrame } from "@/app/components/motion/afterPaint";
 import { bungee } from "@/app/components/sections/Portfolio/selected-projects/font";
 
 /* enough colours that no letter repeats within a name or the goodbye line */
-const COLORS = ["#2688FF", "#FF2A8A", "#31E626", "#FFD22E", "#B04DFF", "#39D2E6", "#FF9F1C", "#FF3048", "#2DFFB3", "#FF7AF0", "#B8FF2E", "#7D83FF", "#FF6B4A", "#F4FF61"];
+export const COLORS = ["#2688FF", "#FF2A8A", "#31E626", "#FFD22E", "#B04DFF", "#39D2E6", "#FF9F1C", "#FF3048", "#2DFFB3", "#FF7AF0", "#B8FF2E", "#7D83FF", "#FF6B4A", "#F4FF61"];
 
 function shuffle(list: string[]) {
   const out = [...list];

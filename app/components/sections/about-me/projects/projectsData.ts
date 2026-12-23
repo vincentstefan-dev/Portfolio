@@ -2,21 +2,34 @@ import type { ProjectItem } from "./types";
 
 export const projects: ProjectItem[] = [
   {
-    title: "KOYOTE",
+    title: "Holographic Cards",
     type: "PROJECT 1",
-    text: "Experimental portfolio and digital identity system for Koyote. UI design, brand logic, content architecture, and front-end development built to translate strategy, process, and creative work into an interactive web experience.",    
-    img: "/logos/16bit.webp",
+    text: "A small collection of trading cards that started in my doodlebook and got turned into holographic prints.",
+    img: "/3TO6/holocards-stack.webp",
     size: "featured",
+    color: "violet",
+    role: "Illustration + Front-end",
+    scope: "Card art / Holographic prints / Web showcase",
+    stack: "Hand drawing / React / CSS 3D",
+    status: "Featured",
+    href: "/personalprojects/holocards",
+  },
+  {
+    title: "KOYOTE",
+    type: "PROJECT 2",
+    text: "Experimental portfolio and digital identity system for Koyote. UI design, brand logic, content architecture, and front-end development built to translate strategy, process, and creative work into an interactive web experience.",
+    img: "/logos/koyote-stack.webp",
+    size: "normal",
     color: "violet",
     role: "Design + Development",
     scope: "Portfolio system / Digital identity / Interactive UI",    
     stack: "Python / Tailwind / Interactive UI",   
-    status: "Featured",
+    status: "Selected",
     href: "/portfolio"
   },
   {
     title: "Sacred Human Experience",
-    type: "PROJECT 2",
+    type: "PROJECT 3",
     text: "Website redesign and marketing strategy for Sacred Human Experience, an intimacy and embodiment coaching brand. Brand cohesion, visual direction, and content structure.",
     img: "/Icons/SHE.png",
     size: "normal",
@@ -29,7 +42,7 @@ export const projects: ProjectItem[] = [
   },
   {
     title: "PIXELATE",
-    type: "PROJECT 3",
+    type: "PROJECT 4",
     text: "Visual application concept for modifying images through CPU-based processing. Local image workflows, resource-aware tooling, and experimental creative utilities.",
     img: "/Icons/angel.png",
     size: "normal",
@@ -40,11 +53,11 @@ export const projects: ProjectItem[] = [
     status: "Prototype",
     href: "/coolstuff"
   },
-{
+  {
   title: "Friends and family",
-  type: "PROJECT 4",
+  type: "PROJECT 5",
   text: "Experimental visual system exploring potraits of friends and family",
-  img: "/potraits/babyvini.png",
+  img: "/potraits/family-stack.webp",
   size: "normal",
   color: "blue",
   role: "Brand Exploration",
@@ -53,33 +66,20 @@ export const projects: ProjectItem[] = [
   status: "Concept",
   href: "/portfolio"
 },
-{
-  title: "Austronaut",
-  type: "PROJECT 5",
-  text: "Click base comic story",
-  img: "/Images/Astronaut/astronaut-intro.png",
-  size: "normal",
-  color: "pink",
-  role: "Research System Design",
-  scope: "Paper review / Variable extraction / Insight mapping",
-  stack: "AI tools / Research methods / Data structure",
-  status: "Research Tool",
-  href: "/portfolio"
-},
-{
-  title: "Interface Experiments",
-  type: "PROJECT 6",
-  text: "A collection of interface studies using motion, grid systems, retro UI, visual effects, and interactive front-end components.",
-  img: "/catridges/bronce.png",
-  size: "normal",
-  color: "slate",
-  role: "Creative Development",
-  scope: "Motion UI / Visual effects / Interaction studies",
-  stack: "React / Tailwind / Framer Motion",
-  status: "Experiment",
-  href: "/portfolio"
-},
-{
+  {
+    title: "Dualscreen",
+    type: "PROJECT 6",
+    text: "Dual-screen retro game companions, explored through an interactive data replay.",
+    img: "/3TO6/dualscreen-stack.webp",
+    size: "normal",
+    color: "pink",
+    role: "Game UX + Design",
+    scope: "Second-screen companions / Data replay / Web showcase",
+    stack: "React / CSS / Game data",
+    status: "Interactive demo",
+    href: "/coolstuff/second-screen",
+  },
+  {
   title: "This could be you",
   type: "PROJECT 7",
   text: "Available project slot for a brand, website, prototype, or digital system built with strategy, visual direction, and front-end implementation.",

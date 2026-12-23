@@ -149,3 +149,28 @@
   --ascii-font: 700 clamp(0.375rem, 1.6cqw, 1rem)/1.05 monospace;
   text-shadow: 0 0 0.4rem #020617;
 }
+
+/* Phones and tablets: once opened, two columns by three rows, so each card is about twice as wide. */
+@media (max-width: 63.999rem) {
+  .pack:not([data-stage="sealed"]) :global(.rco-pack-table) {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+  }
+
+  .pack:not([data-stage="sealed"]) :global(.rco-pack-seat) { width: 45cqw; }
+
+  .pack :global(.rco-pack-seat:nth-last-child(6)) { --hex-x: 26%; --hex-y: 17%; }
+  .pack :global(.rco-pack-seat:nth-last-child(5)) { --hex-x: 74%; --hex-y: 17%; }
+  .pack :global(.rco-pack-seat:nth-last-child(4)) { --hex-x: 26%; --hex-y: 50%; }
+  .pack :global(.rco-pack-seat:nth-last-child(3)) { --hex-x: 74%; --hex-y: 50%; }
+  .pack :global(.rco-pack-seat:nth-last-child(2)) { --hex-x: 26%; --hex-y: 83%; }
+  .pack :global(.rco-pack-seat:last-child) { --hex-x: 74%; --hex-y: 83%; }
+
+  .number { font-size: 0.8rem; }
+  .title { font-size: clamp(0.8rem, 4.5cqw, 1.125rem); }
+  .artViewport { --ascii-font: 700 clamp(0.7rem, 4cqw, 1rem)/1.05 monospace; }
+}

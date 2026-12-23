@@ -255,14 +255,6 @@ export default function LabIntroSection() {
             </span>
           </PointerEffect>
 
-          <div
-            className="lab-intro__underline"
-            aria-hidden="true"
-          >
-            <span />
-            <span />
-          </div>
-
           <p className="lab-intro__description">
             The Lab is where I make small tools, apps, visual
             experiments, prototypes, and other things that begin
@@ -404,11 +396,6 @@ export default function LabIntroSection() {
             <span />
           </div>
 
-          {/* DECORATIVE ARROW */}
-          <div className="lab-doodle lab-doodle--arrow">
-            <span className="lab-doodle__arrow-line" />
-            <span className="lab-doodle__arrow-head" />
-          </div>
         </div>
       </div>
     </PointerEffect>

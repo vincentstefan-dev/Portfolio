@@ -1,0 +1,20 @@
+.phone-gifs { display: none; }
+
+@media (max-width: 700px) {
+  .phone-gifs { display: block; position: absolute; z-index: 1; pointer-events: none; }
+  .phone-gifs span { position: absolute; display: block; }
+  /* the globe picture has a wide empty border, so it is drawn larger than its box */
+  .phone-gifs img[src*="globe"] { scale: 2.5; }
+
+  /* Cool Stuff: the empty area above the title, on the right. Order: globe, rainbow star, PC */
+  .phone-gifs--hero { top: 20px; right: 12px; width: 240px; height: 150px; }
+  .phone-gifs--hero span:nth-child(1) { right: 6px; top: 42px; width: 112px; }
+  .phone-gifs--hero span:nth-child(2) { left: 34px; top: 0; width: 100px; }
+  .phone-gifs--hero span:nth-child(3) { left: 0; top: 94px; width: 66px; }
+
+  /* Lab Projects: beside the heading. Order: UFO, books, atom */
+  .phone-gifs--heading { top: -20px; right: 0; width: 170px; height: 140px; }
+  .phone-gifs--heading span:nth-child(1) { right: 0; top: 30px; width: 92px; }
+  .phone-gifs--heading span:nth-child(2) { left: 26px; top: 0; width: 62px; }
+  .phone-gifs--heading span:nth-child(3) { left: 42px; top: 82px; width: 40px; }
+}

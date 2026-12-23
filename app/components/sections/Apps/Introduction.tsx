@@ -4,6 +4,7 @@ import { coolstuffRc as rc } from "@/app/coolstuff/coolstuffResponsiveConfig";
 
 import { Bungee } from "next/font/google";
 import PointerEffect, { PointerSprite, PointerWord } from "@/app/components/motion/PointerEffect";
+import PhoneGifs from "./PhoneGifs";
 import "./cool-stuff-intro.css";
 
 const bungee = Bungee({ subsets: ["latin"], weight: "400" });
@@ -315,6 +316,8 @@ export default function Introduction() {
       aria-label="Cool Stuff"
       className={rc.introduction.section}
     >
+      <PhoneGifs place="hero" />
+
       <div className={rc.introduction.contentRow}>
         <div className={rc.introduction.leftColumn}>
           <div className={rc.introduction.leftContent}>

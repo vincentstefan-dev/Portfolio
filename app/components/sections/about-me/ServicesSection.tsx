@@ -18,7 +18,7 @@ const ServiceCardPack = dynamic(() => import("./ServiceCardPack"), {
 
 const bungee = Bungee({ subsets: ["latin"], weight: "400" });
 
-const serviceCards = [
+export const serviceCards = [
   {
     id: "build",
     color: "#2688FF",
@@ -96,9 +96,11 @@ export default function ServicesSection() {
               that are clear, functional, and ready to grow.
             </SplitHeading>
 
-            <Link href="/contact" className={rc.cta.project}>
-              ● Start a project
-            </Link>
+            <div className="flex justify-center">
+              <Link href="/contact" className={rc.cta.project}>
+                ● Start a project
+              </Link>
+            </div>
           </div>
 
           {desktop === false && pack}

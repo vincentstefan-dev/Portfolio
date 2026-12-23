@@ -13,6 +13,7 @@ import "./holocards.css";
 
 export default function HoloCards() {
   const [open, setOpen] = useState<string | null>(null);
+  const [party, setParty] = useState(false);
   const toggle = useCallback((id: string) => setOpen((o) => (o === id ? null : id)), []);
 
   useEffect(() => {
@@ -28,8 +29,8 @@ export default function HoloCards() {
 
   return (
     <div className="relative min-h-screen bg-[#070c18] text-white">
-      {/* the ASCII animation rests while a card is in front of it */}
-      <ThemedBackground pauseAscii={open !== null} />
+      {/* the ASCII animation rests while a card is in front of it, or while the fireworks play */}
+      <ThemedBackground pauseAscii={open !== null || party} />
       <main className="hc">
         <div className="wrap">
           <Header />
@@ -40,7 +41,7 @@ export default function HoloCards() {
           </Deck>
           <Compare />
           <Anatomy />
-          <Goodbye />
+          <Goodbye onParty={setParty} />
         </div>
       </main>
     </div>

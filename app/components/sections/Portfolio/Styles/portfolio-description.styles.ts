@@ -85,7 +85,7 @@ export const portfolioDescriptionStyles = {
     "relative z-20 mt-10 lg:hidden",
 
   mobileWindowButtons:
-    "mb-5 flex justify-center gap-4",
+    "mt-6 flex justify-center gap-4",
 
   mobileWindowButton:
     "flex h-12 w-12 items-center justify-center rounded-full border border-[#A45CFF]/45 bg-[#07111f]/60 text-[#C49AFF] shadow-[0_0_25px_rgba(164,92,255,0.18)] backdrop-blur-md transition hover:border-[#FF2A8A] hover:bg-[#FF2A8A]/10 hover:text-[#FF7DB8]",

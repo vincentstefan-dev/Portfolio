@@ -1,5 +1,7 @@
 "use client";
 
+import Fireworks from "@/app/personalprojects/holocards/components/Fireworks";
+
 import { SplitHeading } from "@/app/components/motion/PointerEffect";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -306,8 +308,19 @@ function ContactPanel() {
 }
 
 function BlobStatus() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [atEnd, setAtEnd] = useState(false);
+
+  /* fireworks start once the sign-off is fully on screen, i.e. the page is scrolled to the end */
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setAtEnd(entry.intersectionRatio > 0.9), { threshold: [0, 0.95] });
+    seen.observe(ref.current!);
+    return () => seen.disconnect();
+  }, []);
+
   return (
-    <div className={rc.blob.status}>
+    <div ref={ref} className={`${rc.blob.status} min-h-[190px] lg:min-h-[150px]`}>
+      <Fireworks on={atEnd} className="pointer-events-none absolute inset-0 h-full w-full" />
       <span>Thanks for Watching</span>
 
       <div className={rc.blob.line}>

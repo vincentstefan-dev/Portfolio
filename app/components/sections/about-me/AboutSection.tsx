@@ -116,12 +116,13 @@ export default function AboutSection() {
 
           <div className={rc.profile.mobileWrapper}>
             <Image
-              src="/aboutme/about-profile.webp"
-              alt="Vincent profile"
-              width={500}
-              height={500}
+              src="/aboutme/about-stack.webp"
+              alt="Three photos of Vincent, stacked"
+              width={1000}
+              height={660}
               className={rc.profile.mobileImage}
-              sizes="(max-width: 1023px) 230px, 0px"
+              loading="eager"
+              sizes="(max-width: 1023px) 100vw, 0px"
             />
           </div>
         </div>

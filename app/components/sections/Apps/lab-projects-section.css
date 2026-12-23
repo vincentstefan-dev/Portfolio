@@ -1117,3 +1117,44 @@
     transform: none;
   }
 }
+
+.lab-project-card__image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--project-accent) 45%, transparent));
+}
+
+/* keep the introduction text clear of the chip picture */
+@media (min-width: 1400px) {
+  .lab-projects__introduction p { max-width: 22rem; }
+}
+
+/* the picture leads each card; the title sits under it, smaller */
+.lab-project-card .lab-project-card__body { flex-direction: column; justify-content: center; gap: 1rem; padding: 1.4rem 0 1rem; text-align: center; }
+.lab-project-card .lab-project-card__visual { width: 100%; height: auto; min-height: 0; }
+.lab-project-card .lab-project-card__image { width: 100%; height: clamp(150px, 29svh, 280px); aspect-ratio: auto; }
+.lab-project-card--featured .lab-project-card__visual { width: 100%; min-height: 0; flex: 1 1 auto; }
+.lab-project-card--featured .lab-project-card__image { height: clamp(240px, 52svh, 560px); }
+.lab-project-card .lab-project-card__content { flex: 0 0 auto; }
+.lab-project-card .lab-project-card__title { font-size: clamp(1.15rem, 1.4vw, 1.5rem); }
+.lab-project-card--featured .lab-project-card__title { font-size: clamp(1.5rem, 2vw, 2.1rem); }
+.lab-project-card .lab-project-card__description { margin-inline: auto; }
+/* the big card is two rows tall, so its picture and title start at the top to stay on screen */
+@media (min-width: 1051px) { .lab-project-card--featured .lab-project-card__body { justify-content: flex-start; padding-top: 2.5rem; }
+  .lab-project-card--featured .lab-project-card__visual { flex: 0 0 auto; } }
+/* keep the space between words now that titles are centred */
+.lab-project-card .lab-project-card__title { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.28em; }
+
+/* Phone spacing only: no empty space inside the cards or around the heading */
+@media (max-width: 700px) {
+  .lab-projects { padding-block: 80px 48px; }
+  .lab-projects__header { gap: 1.25rem; margin-bottom: 2rem; }
+  .lab-projects__heading-group { position: relative; width: 100%; }
+  .lab-project-card.lab-project-card { min-height: 0; }
+  .lab-project-card .lab-project-card__body { padding: 1rem 0 0.75rem; }
+  .lab-project-card .lab-project-card__image, .lab-project-card--featured .lab-project-card__image { height: auto; aspect-ratio: 4 / 3; }
+}

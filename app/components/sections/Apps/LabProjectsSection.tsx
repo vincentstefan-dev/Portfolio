@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -8,7 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { coolstuffRc as rc } from "@/app/coolstuff/coolstuffResponsiveConfig";
 
 import PointerEffect, { PointerSprite, PointerWord } from "@/app/components/motion/PointerEffect";
-import { AsciiArt, useAsciiPlayback } from "@/app/components/motion/AsciiArt";
+import PhoneGifs from "./PhoneGifs";
 import "./lab-projects-section.css";
 
 /* ========================================
@@ -19,7 +20,7 @@ type ProjectItem = {
   label: string;
   href: string;
 
-  art?: keyof typeof projectArt;
+  image: string;
 
   category: string;
   status: string;
@@ -140,65 +141,22 @@ const titleWords: TitleLetter[][] = [
    PROJECT DATA
 ======================================== */
 
-const projectArt = {
-  file: [
-    "+----.  \n| :: |  \n| :: |  \n|____|  \n   [ ]  ",
-    "+----.  \n| :: |  \n| .: |  \n|____|  \n   [+]  ",
-    "+----.  \n|    |  \n|    |  \n|____|  \n   [*]  ",
-  ],
-  pixels: [
-    "# . # . \n. # . # \n# . # . \n. # . # \n# . # . ",
-    ". # . # \n# . # . \n. # . # \n# . # . \n. # . # ",
-    "# # . . \n# # . . \n. . # # \n. . # # \n# # . . ",
-  ],
-  eye: [
-    "   ___   \n /     \\ \n<   o   >\n \\ ___ / \n         ",
-    "   ___   \n /     \\ \n<   @   >\n \\ ___ / \n         ",
-    "         \n    _    \n<------- >\n         \n         ",
-  ],
-  data: [
-    "  _____  \n /_____\\ \n |: : :| \n |: : :| \n \\_____/ ",
-    "  _____  \n /_____\\ \n |# . .| \n |. # .| \n \\_____/ ",
-    "  _____  \n /_____\\ \n |. . #| \n |. . #| \n \\_____/ ",
-  ],
-  rocket: [
-    "    ^    \n   /o\\   \n  /_|_\\  \n    |    \n    .    ",
-    "    ^    \n   /o\\   \n  /_|_\\  \n   :|:   \n    *    ",
-    "    ^    \n   /o\\   \n  /_|_\\  \n    *    \n   . .   ",
-  ],
-  game: [
-    " +-----+ \n |o o o| \n |-----| \n <+>  o  \n +-----+ ",
-    " +-----+ \n | >   | \n |-----| \n <+>  *  \n +-----+ ",
-    " +-----+ \n |   < | \n |-----| \n <*>  o  \n +-----+ ",
-  ],
-  home: [
-    "    ^    \n   / \\   \n  /___\\  \n  | _ |  \n  |_|_|  ",
-    "    *    \n   / \\   \n  /___\\  \n  | o |  \n  |_|_|  ",
-    "    ^    \n   / \\   \n  /___\\  \n  | * |  \n  |_|_|  ",
-  ],
-  slot: [
-    "         \n    |    \n  --+--  \n    |    \n         ",
-    "         \n    :    \n  --*--  \n    :    \n         ",
-    "         \n    .    \n  ..+..  \n    .    \n         ",
-  ],
-} as const;
-
-const projectItems: ProjectItem[] = [
+export const projectItems: ProjectItem[] = [
   {
-    label: "Background Remover",
-    href: "/coolstuff/background_remover",
-    art: "file",
-    category: "WEB APP",
+    label: "Holographic Cards",
+    href: "/personalprojects/holocards",
+    image: "/3TO6/holocards-stack.webp",
+    category: "ILLUSTRATION",
     status: "LIVE",
     description:
-      "Remove image backgrounds and download the results in a ZIP file.",
+      "My hand-drawn trading cards, turned into holographic prints you can tilt and flip.",
     accent: "#1265d8",
     featured: true,
   },
   {
     label: "Pixelate",
     href: "/coolstuff/pixelate",
-    art: "pixels",
+    image: "/Icons/frog.png",
     category: "WEB APP",
     status: "LIVE",
     description:
@@ -208,7 +166,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Theme Viewer",
     href: "/coolstuff/theme-lab",
-    art: "eye",
+    image: "/logos/koyote-stack.webp",
     category: "THEME LAB",
     status: "EXPERIMENT",
     description:
@@ -218,7 +176,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "JSON Thesis Dataset",
     href: "/coolstuff/thesis-paper-dataset",
-    art: "data",
+    image: "/lab/lab-document.png",
     category: "DATASET",
     status: "ACTIVE",
     description:
@@ -228,7 +186,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Astronaut",
     href: "/coolstuff/Astronaut",
-    art: "rocket",
+    image: "/Images/Astronaut/astronaut-intro.png",
     category: "CANVAS",
     status: "PROTOTYPE",
     description:
@@ -238,7 +196,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Gameboy Portrait",
     href: "/coolstuff/gameboyprinter",
-    art: "game",
+    image: "/potraits/family-stack.webp",
     category: "WEB APP",
     status: "EXPERIMENT",
     description:
@@ -248,7 +206,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "Home",
     href: "/",
-    art: "home",
+    image: "/logos/home.webp",
     category: "LINK",
     status: "BASE",
     description:
@@ -258,7 +216,7 @@ const projectItems: ProjectItem[] = [
   {
     label: "The Second Screen",
     href: "/coolstuff/second-screen",
-    art: "game",
+    image: "/3TO6/dualscreen-stack.webp",
     category: "GAME UX",
     status: "INTERACTIVE DEMO",
     description:
@@ -266,14 +224,14 @@ const projectItems: ProjectItem[] = [
     accent: "#b294ff",
   },
   {
-    label: "New App Example 02",
-    href: "/coolstuff/new-app-example-02",
-    category: "NEW APP",
-    status: "COMING SOON",
+    label: "Background Remover",
+    href: "/coolstuff/background_remover",
+    image: "/lab/lab-usb.png",
+    category: "WEB APP",
+    status: "LIVE",
     description:
-      "This is another empty project slot. Replace this text when you add another application.",
+      "Remove image backgrounds and download the results in a ZIP file.",
     accent: "#69d9ff",
-    placeholder: true,
   },
 ];
 
@@ -394,7 +352,14 @@ function ProjectCard({
             aria-hidden="true"
           />
 
-          <AsciiArt frames={projectArt[item.art ?? "slot"]} className="lab-project-card__ascii" />
+          <Image
+            src={item.image}
+            alt=""
+            width={480}
+            height={360}
+            sizes="(max-width: 700px) 90px, 285px"
+            className="lab-project-card__image"
+          />
         </div>
 
         <div
@@ -474,11 +439,8 @@ function ProjectCard({
 ======================================== */
 
 export default function LabProjectsSection() {
-  const sectionRef = useAsciiPlayback();
-
   return (
     <PointerEffect as="section" spritesOnly
-      ref={sectionRef}
       id="lab-projects"
       aria-labelledby="apps-heading"
       className={classNames(rc.labProjects.section)}
@@ -612,6 +574,7 @@ export default function LabProjectsSection() {
             )}
           >
             <LabProjectsTitle />
+            <PhoneGifs place="heading" />
 
             <div
               className={classNames(
@@ -680,24 +643,6 @@ export default function LabProjectsSection() {
               </span>
             </div>
 
-            <div
-              className={classNames(
-                rc.labProjects.header.arrow,
-              )}
-              aria-hidden="true"
-            >
-              <span
-                className={classNames(
-                  rc.labProjects.header.arrowLine,
-                )}
-              />
-
-              <span
-                className={classNames(
-                  rc.labProjects.header.arrowHead,
-                )}
-              />
-            </div>
           </div>
         </header>
 

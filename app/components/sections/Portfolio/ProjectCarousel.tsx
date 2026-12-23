@@ -45,7 +45,7 @@ const carouselItems: CarouselItem[] = [
     subtitle: "Personal brand project",
     tag: "Completion:",
     value: "75%",
-    image: "/logos/16bit.webp",
+    image: "/logos/koyote-stack.webp",
     href: "#portfolio-index",
   },
   {

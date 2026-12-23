@@ -43,10 +43,12 @@ export default function ProjectCardLink({
             IMAGE
         ======================================== */}
 
+        {project.backdrop && (
+          <div aria-hidden="true" className={`absolute inset-0 ${project.backdrop}`} />
+        )}
+
         <div
-          className={
-            rc.imageWrap
-          }
+          className={`${rc.imageWrap} ${project.imageAreaClass ?? ""}`}
         >
           <Image
             src={

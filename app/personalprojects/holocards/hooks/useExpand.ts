@@ -17,12 +17,12 @@ export function useExpand(open: boolean, slot: RefObject<HTMLElement | null>, mo
     const at = (r: DOMRect) => `translate(${r.left - centre.left}px, ${r.top - centre.top}px) scale(${r.width / centre.width})`;
     const calm = reducedMotion();
     const anim = m.animate([{ transform: at(from) }, { transform: at(to) }], {
-      duration: calm ? 1 : open ? 800 : 500,
+      duration: calm ? 1 : open ? 520 : 320,
       easing: "cubic-bezier(.25,1.15,.35,1)",
       fill: open ? "none" : "forwards",
     });
     if (open && !calm) {
-      spin.current!.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(360deg)" }], { duration: 800, easing: "cubic-bezier(.3,.7,.25,1)" });
+      spin.current!.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(360deg)" }], { duration: 520, easing: "cubic-bezier(.3,.7,.25,1)" });
     }
     if (!open) anim.onfinish = () => { m.classList.remove("open"); anim.cancel(); };
   }, [open, slot, mover, spin]);

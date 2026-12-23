@@ -1,8 +1,11 @@
 /* HOLOCARDS: everything is scoped under .hc */
 /* one colour behind everything, including the areas under the phone's bars */
 html:has(.hc), html:has(.hc) body { background: #070c18; }
+/* the glow filter on the ASCII art is redrawn on every one of its frames: skip it on this page */
+html:has(.hc) [data-ascii-scene] pre { filter: none !important; }
 /* keyframes cannot be nested inside a rule */
-@keyframes sway { from { rotate: y -11deg; translate: -5px 0; } to { rotate: y 11deg; translate: 5px 0; } }
+@keyframes sway { from { rotate: y -7deg; translate: -3px 0; } to { rotate: y 7deg; translate: 3px 0; } }
+@keyframes glint { from { translate: -24% 0; } to { translate: 24% 0; } }
 @keyframes nudge { from { translate: 0 0; } to { translate: -9px 0; } }
 @keyframes drop { from { translate: 0 -5px; } to { translate: 0 6px; } }
 
@@ -25,13 +28,16 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; margin-top: 32px; }
   .about p, .lead, .anatomy p { color: #c9c9d8; line-height: 1.65; }
   .about .hint { color: #8d8da3; font-size: 14px; margin-top: 10px; }
+  .about p + p { margin-top: 10px; }
+  .about .how { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 18px; color: #fff; font-size: 17px; }
+  .how .neon { font-size: 26px; }
   .about ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .about li { font-size: 13px; padding: 5px 11px; border-radius: 8px; background: #ffffff12; border: 1px solid #ffffff1a; }
   .block { margin-top: 80px; content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
   /* card grid */
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 34px; justify-items: center; }
-  .slot { width: 100%; max-width: 300px; }
+  .slot { position: relative; width: 100%; max-width: 300px; }
   .slot:has(.open)::before { content: ""; display: block; aspect-ratio: 63 / 88; }
   .slot:has(.open) figcaption { visibility: hidden; }
   figcaption { text-align: center; margin-top: 18px; font-size: 19px; text-transform: uppercase; }
@@ -39,7 +45,7 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
   .neon [data-lab-glyph] { text-shadow: 0 0 10px color-mix(in srgb, currentColor 75%, transparent); }
   .mover { width: 100%; aspect-ratio: 63 / 88; transform-origin: 0 0; position: relative; }
   .mover.open { position: fixed; z-index: 20; --w: min(88vw, 500px, calc(80vh * 63 / 88)); width: var(--w); height: calc(var(--w) * 88 / 63); left: calc(50% - var(--w) / 2); top: calc(50% - var(--w) * 44 / 63); }
-  .backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(5, 5, 10, .9); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(5, 5, 10, .9); opacity: 0; pointer-events: none; transition: opacity .2s; }
   .backdrop.on { opacity: 1; pointer-events: auto; }
   .controls { position: fixed; z-index: 21; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
   .controls button { padding: 10px 22px; border-radius: 99px; border: 1px solid #ffffff40; background: #1c1c2c; color: #fff; cursor: pointer; }
@@ -50,21 +56,29 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
   .open .tilt { touch-action: none; }
   /* idle sway: invites a hover, rests while you play with the card */
   .tilt { transform: perspective(1100px); }
-  .spin { animation: sway 4.5s ease-in-out infinite alternate; }
-  .slot:nth-child(2n) .spin { animation-delay: -3s; }
-  .slot:nth-child(3n) .spin { animation-delay: -1.5s; }
-  .tilt:hover .spin, .tilt:focus-visible .spin { animation-play-state: paused; }
-  .open .spin { animation: none; }
-  .slot.off .spin { animation-play-state: paused; }
-  /* PC: the moving shine is only drawn for the card you are on */
+  .slot { --lag: 0s; }
+  .slot:nth-child(2n) { --lag: -4.7s; }
+  .slot:nth-child(3n) { --lag: -2.3s; }
+  .spin { animation: sway 7s cubic-bezier(.45, 0, .55, 1) var(--lag) infinite alternate; }
+  /* the glow that travels with the sway: a plain see-through layer that only slides, so it stays cheap */
+  .sheen { display: none; }
+  .tilt .sheen { display: block; inset: 0 -100%; border-radius: 0; transition: opacity .4s; animation: glint 7s cubic-bezier(.45, 0, .55, 1) var(--lag) infinite alternate;
+    background: linear-gradient(112deg, transparent 37%, #3d7bff26 41%, #22e6ff3d 44%, #3dff5a30 47%, #ffffff6b 50%, #fff31a33 53%, #ff2d6f36 56%, #b04dff29 59%, transparent 63%); }
+  .tilt:hover .sheen, .tilt:focus-visible .sheen, .open .sheen { opacity: 0; }
+  .tilt:hover .spin, .tilt:focus-visible .spin, .tilt:hover .sheen { animation-play-state: paused; }
+  .open .spin, .open .sheen { animation: none; }
+  .slot.off :is(.spin, .sheen) { animation-play-state: paused; }
+  /* PC: only the first card moves, to invite a hover; the moving shine is only drawn for the card you are on */
   @media (hover: hover) and (pointer: fine) {
+    .slot:not(:first-child) .spin { animation: none; }
+    .slot:not(:first-child) .tilt .sheen { display: none; }
     .mover:not(.open) :is(.holo, .flare) { visibility: hidden; transition: visibility 0s .4s; }
     .tilt:hover :is(.holo, .flare), .tilt:focus-visible :is(.holo, .flare) { visibility: visible; transition-delay: 0s; }
   }
-  @media (prefers-reduced-motion: reduce) { .spin, .xp { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .spin, .xp { animation: none; } .tilt .sheen { display: none; } }
   .tilt:focus-visible .face { outline: 3px solid #8ad8ff; outline-offset: 2px; }
   .spin, .flipper { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .flipper { transition: transform .7s cubic-bezier(.3, 1.3, .4, 1); }
+  .flipper { transition: transform .48s cubic-bezier(.3, 1.3, .4, 1); }
   .flipper.flipped { transform: rotateY(180deg); }
   .edge, .face { position: absolute; inset: 0; border-radius: 4.8% / 3.45%; }
   .edge { background: linear-gradient(135deg, #fffdf4, #b9b4a6 45%, #f4f0e2 70%, #8f8a7e); }
@@ -122,17 +136,31 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
   .xpbody { padding: 9px 10px; border: 2px solid; border-color: #fff #000 #000 #fff; }
 
   /* goodbye */
-  .goodbye { margin-top: 96px; text-align: center; overflow-x: clip; }
+  .goodbye { position: relative; margin-top: 96px; text-align: center; overflow-x: clip; }
+  .fireworks { position: absolute; z-index: 2; left: 0; top: -130px; width: 100%; height: 420px; pointer-events: none; }
   .fan { display: flex; justify-content: center; align-items: flex-end; height: 220px; margin-bottom: 56px; }
   /* --p comes from the scroll position (Goodbye.tsx) */
   .fan { --p: 1; --step: 89px; --spread: 29px; --turn: 14deg; }
-  .fan img { width: 125px; aspect-ratio: 63 / 88; object-fit: cover; margin: 0 -18px; border-radius: 4.8% / 3.45%; box-shadow: 0 6px 16px #0007; transform-origin: 50% 120%;
+  .fan > * { flex: none; display: block; position: relative; width: 125px; aspect-ratio: 63 / 88; margin: 0 -18px; transform-origin: 50% 120%;
     transform: translateX(calc(var(--n) * (var(--p) * var(--spread) - (1 - var(--p)) * var(--step)))) rotate(calc(var(--n) * var(--p) * var(--turn))) translateY(calc(var(--n) * var(--n) * var(--p) * 7px - var(--p) * 6px)); }
+  .fan img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4.8% / 3.45%; box-shadow: 0 6px 16px #0007; }
+  /* the middle card: turns over into the offer */
+  .fan .deal { z-index: 1; perspective: 700px; color: #fff; text-decoration: none; transition: scale .6s cubic-bezier(.3, 1.4, .4, 1); }
+  .turn { display: block; position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3, 1.2, .35, 1); }
+  .turn > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .offer { transform: rotateY(180deg); container-type: inline-size; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 4.8% / 3.45%; border: 4px solid transparent; box-shadow: 0 8px 24px #000a, 0 0 26px #b04dff66;
+    background: linear-gradient(160deg, #1b1f3d, #0b0e1f) padding-box, linear-gradient(135deg, #ff2d6f, #ffd22e, #3dff5a, #22e6ff, #3d7bff, #b04dff, #ff2d6f) border-box; }
+  .offer .neon { flex-direction: column; align-items: center; font-size: 27cqw; line-height: 1.05; }
+  .offer small { margin-top: 9cqw; font-size: 9cqw; letter-spacing: .2em; text-transform: uppercase; color: #a9a9bd; }
+  .offer b { font: 700 13cqw/1.3 ui-monospace, Consolas, monospace; letter-spacing: .06em; }
+  .fan.turned .turn { transform: rotateY(180deg); }
+  .fan.turned .deal { scale: 1.3; }
+  @media (prefers-reduced-motion: reduce) { .turn, .fan .deal { transition: none; } }
   .goodbye h2 { font-size: clamp(27px, 7vw, 46px); line-height: 1.2; border: 0; margin-bottom: 10px; padding: 0; text-transform: uppercase; }
   .goodbye p { color: #c9c9d8; margin-bottom: 26px; }
   .goodbye nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   /* glossy glass pills */
-  .cta { position: relative; overflow: hidden; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; border-radius: 99px; padding: 14px 28px; border: 1px solid #ffffff4d; background: linear-gradient(180deg, #ffffff30, #ffffff0a 55%, #ffffff1c); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); box-shadow: inset 0 1px 0 #ffffff99, inset 0 -5px 12px #ffffff17, 0 8px 22px #0006; transition: transform .2s, filter .2s; }
+  .cta { position: relative; overflow: hidden; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; border-radius: 99px; padding: 14px 28px; border: 1px solid #ffffff4d; background: linear-gradient(180deg, #ffffff30, #ffffff0a 55%, #ffffff1c); box-shadow: inset 0 1px 0 #ffffff99, inset 0 -5px 12px #ffffff17, 0 8px 22px #0006; transition: transform .2s, filter .2s; }
   .cta::before { content: ""; position: absolute; left: 9%; right: 9%; top: 2px; height: 45%; border-radius: 99px; background: linear-gradient(#ffffff73, #ffffff05); pointer-events: none; }
   .cta:hover { transform: translateY(-2px); filter: brightness(1.12); }
   .cta:active { transform: scale(.96); }
@@ -142,7 +170,8 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
 
   @media (max-width: 700px) {
     .fan { --step: 11vw; --spread: 0px; --turn: 12deg; }
-    .fan img { width: min(94px, 22vw); margin: 0 -5.5vw; }
+    .fan > * { width: min(94px, 22vw); margin: 0 -5.5vw; }
+    .fan.turned .deal { scale: 1.5; }
     .wrap { padding: 88px 16px 72px; }
     .home { top: 16px; left: 16px; width: 80px; }
     .about { grid-template-columns: 1fr; gap: 24px; }
@@ -163,7 +192,7 @@ html:has(.hc), html:has(.hc) body { background: #070c18; }
     @media (prefers-reduced-motion: reduce) { .arrow { animation: none; } }
     .about { order: 1; margin-top: 72px; }
     .goodbye { order: 2; }
-    .about .hint { display: none; }
+    .about :is(.how, .hint) { display: none; }
     .tagline { display: block; color: #c9c9d8; line-height: 1.5; margin: 14px 0 26px; }
 
     /* one card in front, neighbours peeking in; the browser does the swiping */

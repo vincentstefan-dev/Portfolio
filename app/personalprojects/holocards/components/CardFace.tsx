@@ -8,6 +8,7 @@ export default function CardFace({ src, alt, back, eager }: { src: string; alt: 
           <i className="fx silver" />
           <i className="fx holo" />
           <i className="fx flare" />
+          <i className="fx sheen" />
         </>
       )}
       <i className="fx bevel" />

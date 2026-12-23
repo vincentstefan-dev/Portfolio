@@ -24,6 +24,7 @@ const bungee = Bungee({
 ======================================== */
 
 type ProjectItem = {
+  stage?: boolean;
   id: string;
   number: string;
   label: string;
@@ -121,17 +122,18 @@ const pixelStars: PixelStar[] = [
 
 const projectItems: ProjectItem[] = [
   {
-    id: "koyote",
+    id: "holocards",
     number: "01",
-    label: "Brand Identity",
+    label: "Illustration",
     status: "Featured",
-    title: "Koyote",
-    category: "Small business project",
+    title: "Holographic Cards",
+    category: "Holographic prints",
     description:
-      "The creation of Koyote’s visual identity, digital language, logo system, and experimental creative direction.",
-    href: "/portfolio",
-    image: "/3TO6/KOYOTEFINAL.webp",
+      "A small collection of trading cards that started in my doodlebook and got turned into holographic prints.",
+    href: "/personalprojects/holocards",
+    image: "/3TO6/holocards-stack.webp",
     imagePosition: "center",
+    stage: true,
     accent: "#238cff",
     featured: true,
   },
@@ -167,17 +169,18 @@ const projectItems: ProjectItem[] = [
   },
 
   {
-    id: "astronaut",
+    id: "dualscreen",
     number: "04",
-    label: "Interactive Story",
-    status: "Experiment",
-    title: "Astronaut",
-    category: "Built with Pixelate",
+    label: "Game UX",
+    status: "Interactive demo",
+    title: "Dualscreen",
+    category: "Second-screen companions",
     description:
-      "A small click-based visual story combining space imagery, pixel graphics, interaction, and playful experimentation.",
-    href: "/coolstuff/Astronaut",
-    image: "/3TO6/astronaut.webp",
+      "Dual-screen retro game companions, explored through an interactive data replay.",
+    href: "/coolstuff/second-screen",
+    image: "/3TO6/dualscreen-stack.webp",
     imagePosition: "center",
+    stage: true,
     accent: "#ffae20",
   },
 
@@ -357,28 +360,6 @@ export default function PortfolioProjectsShowcaseSection() {
             />
           ))}
         </div>
-
-        {/* ========================================
-            BOTTOM MESSAGE
-        ======================================== */}
-
-        <div className="portfolio-projects-showcase-footer">
-          <span className="portfolio-projects-showcase-footer__icon">
-            ✦
-          </span>
-
-          <span>
-            Identity systems. Applications. Visual experiments.
-          </span>
-
-          <strong>
-            More projects are always being built.
-          </strong>
-
-          <span className="portfolio-projects-showcase-footer__spark">
-            ✦
-          </span>
-        </div>
       </div>
     </section>
   );
@@ -421,7 +402,11 @@ function ProjectCard({
             PROJECT IMAGE
         ======================================== */}
 
-        <div className="portfolio-projects-showcase-card__image-wrap">
+        <div
+          className={`portfolio-projects-showcase-card__image-wrap ${
+            project.stage ? "portfolio-projects-showcase-card__image-wrap--stage" : ""
+          }`}
+        >
           <Image
             src={project.image}
             alt={`${project.title} project preview`}

@@ -22,48 +22,6 @@ export default function MobileCarousel({
     <>
       <div
         className={
-          rc.mobileArrows
-        }
-      >
-        <button
-          type="button"
-          aria-label="Previous project"
-          onClick={
-            onPrevious
-          }
-          className={
-            rc.mobileArrow
-          }
-        >
-          <ArrowLeft
-            aria-hidden="true"
-            className={
-              rc.mobileArrowIcon
-            }
-          />
-        </button>
-
-        <button
-          type="button"
-          aria-label="Next project"
-          onClick={
-            onNext
-          }
-          className={
-            rc.mobileArrow
-          }
-        >
-          <ArrowRight
-            aria-hidden="true"
-            className={
-              rc.mobileArrowIcon
-            }
-          />
-        </button>
-      </div>
-
-      <div
-        className={
           rc.mobileCarousel
         }
       >
@@ -103,6 +61,47 @@ export default function MobileCarousel({
         </div>
       </div>
 
+      <div
+        className={
+          rc.mobileArrows
+        }
+      >
+        <button
+          type="button"
+          aria-label="Previous project"
+          onClick={
+            onPrevious
+          }
+          className={
+            rc.mobileArrow
+          }
+        >
+          <ArrowLeft
+            aria-hidden="true"
+            className={
+              rc.mobileArrowIcon
+            }
+          />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Next project"
+          onClick={
+            onNext
+          }
+          className={
+            rc.mobileArrow
+          }
+        >
+          <ArrowRight
+            aria-hidden="true"
+            className={
+              rc.mobileArrowIcon
+            }
+          />
+        </button>
+      </div>
     </>
   );
 }

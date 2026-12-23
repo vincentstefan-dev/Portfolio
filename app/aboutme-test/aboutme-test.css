@@ -1,0 +1,45 @@
+/* About me phone test. Builds on portfolio-test.css (.pt) */
+/* one section = one screen; the snap is gentle, so nothing can get trapped on small phones */
+html:has(.am) { scroll-snap-type: y proximity; }
+
+.am {
+  .pt-wrap { padding: 0 16px; }
+  section.am-screen, .am-screen { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; margin: 0; padding: 60px 0 20px; scroll-snap-align: start; scroll-margin-top: 0; }
+  .am-hero { text-align: left; }
+  .am-eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: #bcd3ff99; }
+  .am-hero h1 { margin: 0; font-weight: 400; font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; text-transform: uppercase; color: #fff; }
+  .am-hero h1 b { font-weight: inherit; text-shadow: 0 0 14px currentColor; }
+  .am-photo { display: block; width: auto; max-width: 100%; height: min(34svh, 290px); margin: 8px auto 14px; object-fit: contain; }
+  .am-cta { display: flex; justify-content: center; flex-wrap: wrap; }
+  .am-lead { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: #d8d8e4; }
+  .am-facts { --w: min(78vw, 360px); align-items: flex-start; overflow-y: hidden; transition: height .25s; }
+  .am-about { display: block; width: 100%; height: auto; height: min(17svh, 160px); margin-bottom: 12px; object-fit: cover; border: 1px solid #39d2e666; }
+
+  .am-step { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+  .am-step pre { margin: 0 0 8px; font: 13px/1.15 ui-monospace, Consolas, monospace; color: var(--c); }
+  .am-step h3 { color: var(--c); text-transform: uppercase; }
+  .am-egg { display: flex; justify-content: center; margin-top: 22px; }
+
+  .am-links { margin: 16px 0 0; padding: 0; list-style: none; text-align: left; }
+  .am-links a { display: block; margin-bottom: 8px; padding: 12px 16px; border-radius: 14px; border: 1px solid #39d2e633; background: #12162ce6; color: #9fe8f5; font-size: 13px; overflow-wrap: anywhere; text-decoration: none; }
+  .am-links b { display: block; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .am-from { margin: 14px 0 0; font-size: 12px; color: #a9a9bd; }
+
+  .am-center { display: flex; justify-content: center; }
+  /* the 2 x 3 grid is sized from the screen height, leaving room for the text of the open card */
+  .am-pack div.rco-pack-table { width: 100%; max-width: max(220px, calc((100svh - 360px) * 2 / 3)); margin-inline: auto; }
+  .am-pack [data-stage="sealed"] div.rco-pack-table { height: min(46svh, 360px); }
+  .am-pack [role="group"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .am-pack [role="group"] button { flex: none; }
+
+  .pt-deck .pt-card .pt-art { aspect-ratio: auto; height: min(36svh, 320px); }
+  .pt-deck .pt-art img { object-fit: contain; }
+  .pt-card .pt-cta { margin: 2px 0 0; padding: 10px 22px; font-size: 14px; }
+  .am-more { width: 100%; font-size: 13px; color: #d8d8e4; }
+  .am-more summary { cursor: pointer; color: #9fd2ff; padding: 4px; }
+  .am-more p { margin: 6px 0 0; text-align: left; }
+  .am-more b { color: #fff; }
+
+  .pt-bye { position: relative; }
+  .am-fireworks { position: absolute; left: 0; bottom: 0; width: 100%; height: 420px; pointer-events: none; }
+}
