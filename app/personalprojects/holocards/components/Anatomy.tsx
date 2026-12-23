@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { ANATOMY, art, SPECS } from "../data";
 import CardFace from "./CardFace";
+import Hint from "./Hint";
 import Switch from "./Switch";
 
 export default function Anatomy() {
   const [card, setCard] = useState(ANATOMY[0]);
   const [index, setIndex] = useState(0);
+  const [hint, setHint] = useState(true); /* gone for good once a number is tried */
+  const pick = (i: number) => { setIndex(i); setHint(false); };
   const spot = card.spots[index];
   const [x0, y0, x1, y1] = spot.area;
   const w = x1 - x0, h = y1 - y0;
@@ -22,15 +25,16 @@ export default function Anatomy() {
             <div className="focus" style={{ left: `${x0}%`, top: `${y0}%`, width: `${w}%`, height: `${h}%` }} />
           </div>
           {card.spots.map((s, i) => (
-            <button key={s.name} className="spot" aria-label={s.name} aria-pressed={i === index} onClick={() => setIndex(i)}
+            <button key={s.name} className="spot" aria-label={s.name} aria-pressed={i === index} onClick={() => pick(i)} onPointerEnter={() => setHint(false)}
               style={{ left: `${Math.max(s.area[0], 4)}%`, top: `${Math.max(s.area[1], 3)}%` }}>
               {i + 1}
             </button>
           ))}
+          {hint && <Hint />}
         </div>
         <div>
           <div className="chips">
-            {card.spots.map((s, i) => <button key={s.name} aria-pressed={i === index} onClick={() => setIndex(i)}>{s.name}</button>)}
+            {card.spots.map((s, i) => <button key={s.name} aria-pressed={i === index} onClick={() => pick(i)}>{s.name}</button>)}
           </div>
           <div className="zoom" role="img" aria-label={`Close-up: ${spot.name}`}>
             <div style={{

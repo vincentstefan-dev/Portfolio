@@ -27,7 +27,7 @@ export default function HoloCards() {
   }, [open]);
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-[#070c18] text-white">
       {/* the ASCII animation rests while a card is in front of it */}
       <ThemedBackground pauseAscii={open !== null} />
       <main className="hc">

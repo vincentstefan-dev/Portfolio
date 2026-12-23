@@ -9,7 +9,10 @@ export default function Header() {
         <img src={`${MEDIA}logo.webp`} alt="Koyote" />
       </Link>
       <Link className="backlink" href="/personalprojects">← Project Archive</Link>
-      <Title />
+      <div className="titlerow">
+        <Title />
+        <pre className="arrow" aria-hidden="true">{" |\n |\n\\|/\n V"}</pre>
+      </div>
       <p className="tagline">Swipe the deck. Tap a card, then tap again to flip it.</p>
       <div className="about">
         <section>

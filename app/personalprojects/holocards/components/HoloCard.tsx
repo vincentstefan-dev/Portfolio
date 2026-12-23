@@ -4,6 +4,7 @@ import { useCardMotion } from "../hooks/useCardMotion";
 import { useExpand } from "../hooks/useExpand";
 import { useGyro } from "../hooks/useGyro";
 import CardFace from "./CardFace";
+import NeonText from "./NeonText";
 
 type Props = { card: CardInfo; open: boolean; eager: boolean; onToggle: (id: string) => void };
 
@@ -42,7 +43,7 @@ function HoloCard({ card, open, eager, onToggle }: Props) {
           </div>
         </div>
       </div>
-      <figcaption>{card.name}</figcaption>
+      <figcaption><NeonText text={card.name} /></figcaption>
       {open && (
         <div className="controls">
           <button onClick={flip}>Flip</button>
