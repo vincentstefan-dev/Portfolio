@@ -12,6 +12,8 @@ export type MenuItem = {
   img?: string;
   icon?: NavIcon;
   gif: string;
+  /** A static page in /public: shown with its own picture and opened as a normal link. */
+  staticPage?: boolean;
 };
 
 export type GlowStyle = {
@@ -26,6 +28,7 @@ export const menuItems: MenuItem[] = [
   { label: "About me", icon: Bug, href: "/aboutme", gif: "/nav/eyes.webp" },
   { label: "The Laboratory", icon: Cpu, href: "/coolstuff", gif: "/nav/MUSIC.webp" },
   { label: "Project Archive", icon: BookImage, href: "/personalprojects", gif: "/nav/mariostar.webp" },
+  { label: "My World", href: "/world/index.html", img: "/world/avatar.webp", gif: "/world/avatar.webp", staticPage: true },
   { label: "Contact me", icon: AtSign, href: "/contact", gif: "/nav/at.webp" },
 ];
 

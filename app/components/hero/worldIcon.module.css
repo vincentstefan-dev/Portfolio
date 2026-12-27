@@ -1,0 +1,26 @@
+.avatar {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: none;
+  animation: float 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(120, 190, 255, 0.6));
+  transition: filter 0.2s;
+}
+
+:global(.group):hover .avatar,
+:global(.group):focus-visible .avatar {
+  filter: drop-shadow(0 0 16px rgba(160, 220, 255, 0.95));
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar {
+    animation: none;
+  }
+}
