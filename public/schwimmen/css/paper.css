@@ -1,0 +1,54 @@
+/* ---------- Paper look: light from the upper left, so every shadow falls right and down ---------- */
+:root { --edge:#fffdf6; --grain:url(../img/grain.webp); --shadow:drop-shadow(3px 4px 2px #3c281438); }
+body { background:var(--grain),var(--white); }
+.header,.action,.nav a,.menu,.motion,.eyebrow,.card { position:relative; }
+.header { z-index:4; }
+.nav a { display:inline-block; }
+.header,.action,.nav a,.menu,.motion,.eyebrow,.card,.dialog,.hero-photo,.hero-photo figcaption,.slide-arrow,.slide-dots { isolation:isolate; }
+.sheet { position:absolute; left:calc(-1 * var(--out,0px)); top:calc(-1 * var(--out,0px)); z-index:-1; overflow:visible; pointer-events:none; }
+.shade { fill:#3c2814; opacity:.13; }
+.sheet .face { fill:var(--sheet); stroke:var(--edge); stroke-width:2.5; stroke-linejoin:round; }
+.header .face { stroke:none; }
+.hero-photo { transform-origin:50% -12px; --out:12px; border-radius:7px; }
+.hero-photo > :not(.sheet) { --out:0px; }
+.hero-photo::after { content:""; position:absolute; top:-25px; left:50%; width:104px; height:27px; margin-left:-52px; transform:rotate(-3deg); pointer-events:none;
+  background:var(--grain),var(--yellow); opacity:.93; clip-path:polygon(0 0,97% 0,100% 14%,97% 28%,100% 42%,97% 56%,100% 70%,97% 85%,100% 100%,3% 100%,0 86%,3% 72%,0 58%,3% 43%,0 29%,3% 15%); }
+.brand-line i { border-radius:0; height:8px; background-image:var(--grain); clip-path:polygon(0 18%,14% 0,33% 12%,58% 2%,80% 14%,100% 4%,99% 84%,77% 100%,52% 86%,28% 98%,9% 88%,1% 96%); }
+h1,.programs h2,.levels h2,.locations h2 { -webkit-text-stroke:5px var(--edge); paint-order:stroke fill; text-shadow:2px 3px 1px #3c281440; }
+.dialog { background:none; }
+@media(min-height:520px) { .dialog { overflow:visible; } }
+/* Pieces */
+.host { position:absolute; right:14px; top:-70px; width:104px; height:122px; cursor:pointer; }
+.host-seat { position:absolute; left:0; right:0; bottom:9px; display:flex; justify-content:center; }
+.host svg { position:absolute; left:0; bottom:0; width:100%; overflow:visible; filter:var(--shadow); }
+.host path { stroke:var(--edge); stroke-width:3; paint-order:stroke; stroke-linejoin:round; }
+.program-card h3 { padding-right:106px; }
+.programs { padding-top:clamp(74px,8vw,104px); }
+.locations .grid-two { margin-top:46px; }
+.location-card { transform-origin:50% -34px; }
+.hook { position:absolute; left:50%; bottom:calc(100% - 5px); width:150px; height:40px; margin-left:-75px; overflow:visible;}
+@media(max-width:700px) {
+  .hero-photo { --out:8px; margin-top:16px; }
+  .host { width:88px; height:104px; top:-60px; }
+  .program-card h3 { padding-right:84px; }
+  .programs .grid-two { gap:40px; }
+  .locations .grid-two { gap:52px; }
+}
+/* Light scene: no grain, no soft shadows on moving art. */
+.lite { --grain:linear-gradient(#0000,#0000); }
+.lite .sheet .grain { display:none; }
+.lite .host svg { filter:none; }
+/* Yellow, red and black run through the whole page: under every title, on the pins and along the footer. */
+.brand-line.short { position:relative; z-index:2; max-width:210px; gap:7px; margin:-5px 0 20px; }
+.locations .brand-line.short { margin:2px 0 12px; }
+.brand-line.short i { height:7px; }
+.hook path { stroke:var(--ink); }
+.location-card:nth-child(1) .hook circle { fill:var(--yellow); }
+.location-card:nth-child(2) .hook circle { fill:var(--red); }
+.card .eyebrow { margin:9px 0 8px; }
+.footer { border-top:0; }
+.footer::before { content:""; position:absolute; left:0; right:0; top:-4px; height:8px;
+  background:var(--grain),linear-gradient(90deg,var(--yellow) 0 33.2%,var(--edge) 33.2% 33.5%,var(--red) 33.5% 66.5%,var(--edge) 66.5% 66.8%,var(--ink) 66.8%);
+  clip-path:polygon(0 12%,9% 0,21% 16%,36% 4%,52% 18%,67% 3%,81% 15%,92% 2%,100% 14%,100% 88%,90% 100%,76% 84%,61% 98%,45% 86%,30% 100%,14% 85%,0 96%); }
+.slide-dots { --sheet:var(--ink); }
+@media(max-width:1000px) { .programs .brand-line.short { margin-bottom:44px; } } /* headroom for the seahorse */

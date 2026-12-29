@@ -1,0 +1,38 @@
+/* The level map. Without scripts the stops are a simple row and every level is shown. */
+.levels { position:relative; padding-block:8px clamp(70px,7.4vw,96px); }
+.levels .intro { color:var(--muted); margin-bottom:18px; }
+.map { position:relative; isolation:isolate; border-radius:24px; --sheet:#a5e3f7; }
+.map::after { content:""; position:absolute; inset:14px; z-index:-1; border-radius:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150' fill='none' stroke='%23fffdf6' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M22 40q9-10 18 0t18 0t18 0M138 112q9-10 18 0t18 0t18 0'/%3E%3C/svg%3E"); opacity:.5; pointer-events:none; }
+.trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.trail circle { fill:var(--edge); transition:fill .25s; }
+.trail .passed { fill:var(--navy); }
+.stops { list-style:none; margin:0; padding:20px; display:flex; flex-wrap:wrap; justify-content:space-around; }
+.stop { position:relative; width:214px; height:246px; padding:0; border:0; background:none; color:var(--navy); transition:transform .28s cubic-bezier(.3,1.7,.5,1); }
+.ready .stops { display:block; padding:0; }
+.ready .stop { position:absolute; margin:-180px 0 0 -107px; transform:scale(var(--s,1)); transform-origin:50% 180px; }
+.ready .stop:hover { transform:translateY(-4px) scale(var(--s,1)); }
+.ready .stop:active { transform:scale(calc(var(--s,1) * .97)); transition-duration:.08s; }
+.map:not(.narrow) .stop-name { font-size:calc(17px / var(--s,1)); }
+.stop:focus-visible { outline-offset:-2px; border-radius:18px; }
+.island { position:absolute; left:4px; bottom:36px; width:206px; }
+.stop .host { display:block; left:26px; right:auto; top:auto; bottom:80px; width:146px; height:146px; }
+.stop .host-seat { bottom:0; }
+.pennant { position:absolute; right:-14px; bottom:88px; width:50px; overflow:visible; filter:var(--shadow); }
+.pennant text { font:400 15px "Alfa Slab One",Rockwell,serif; }
+.stop-name { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); white-space:nowrap; padding:5px 13px; border-radius:18px; background:var(--edge); font:600 18px/1.15 "Barlow Semi Condensed",Arial,sans-serif; box-shadow:2px 3px 1px #3c281430; transition:background .2s; }
+.stop[aria-pressed=true] .stop-name { background:var(--yellow); color:var(--ink); }
+.boat { position:absolute; left:0; top:0; pointer-events:none; overflow:visible; will-change:transform; }
+.map:not(.ready) .boat { display:none; }
+.level-panels { display:grid; gap:16px; margin-top:22px; }
+.level { --sheet:var(--white); }
+.level .eyebrow { margin:0 0 10px; }
+.level-baby .eyebrow { --sheet:var(--blue); }
+.level-intermedio .eyebrow { --sheet:var(--red); color:var(--white); }
+.level-avanzado .eyebrow { --sheet:var(--ink); color:var(--yellow); }
+/* Phone: a compact loop, so the level card is right below the map. */
+.narrow .stop { width:134px; height:166px; margin:-118px 0 0 -67px; transform-origin:50% 118px; }
+.narrow .island { left:3px; width:128px; bottom:30px; }
+.narrow .host { left:16px; bottom:56px; width:84px; height:84px; }
+.narrow .pennant { width:32px; bottom:66px; right:-7px; }
+.narrow .stop-name { font-size:15px; padding:4px 9px; }
+.lite .pennant { filter:none; }

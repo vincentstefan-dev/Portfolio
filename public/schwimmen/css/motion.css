@@ -1,0 +1,30 @@
+/* Movement. Only transform and opacity change, so phones can move pieces without repainting them. */
+.hero-photo,.location-card { will-change:transform; }
+/* Anything with words or buttons moves smoothly. Only small scenery keeps its held poses. */
+.hero-photo { animation:sway 3.4s ease-in-out infinite alternate; }
+.location-card { animation:sway 2.9s ease-in-out -1.45s infinite alternate; } /* starts upright */
+.location-card:nth-child(even) { animation-duration:3.3s; animation-delay:-1.65s; }
+@keyframes sway { from { transform:rotate(-.6deg); } to { transform:rotate(.6deg); } }
+.location-card.unfold,.unfold { animation:unfold .75s cubic-bezier(.25,.8,.35,1) both; transform-origin:50% 100%; }
+@keyframes unfold { 0% { opacity:0; transform:perspective(900px) rotateX(80deg); } 25% { opacity:1; } 62% { transform:perspective(900px) rotateX(-9deg); } 82% { transform:perspective(900px) rotateX(3deg); } 100% { opacity:1; transform:none; } }
+.dialog[open] { animation:unfold .45s cubic-bezier(.25,.8,.35,1); }
+.action,.nav a,.menu,.motion,.slide-arrow { transition:transform .28s cubic-bezier(.3,1.7,.5,1); }
+.action:hover,.nav a:hover,.menu:hover,.motion:hover { transform:translateY(-3px) rotate(-1deg); }
+.slide-arrow:hover { transform:scale(1.08); }
+.action:active,.nav a:active,.menu:active,.motion:active,.slide-arrow:active { transform:translate(1px,2px) scale(.97); transition-duration:.08s; }
+.face { transition:fill .2s; }
+.lap { animation:lap 1.6s ease-in-out infinite alternate; }
+@keyframes lap { from { transform:translateX(-4px); } to { transform:translateX(3px); } }
+
+/* Pop-up book entrance, a paper flip, and a lifted sheet on hover */
+.waiting { opacity:0; }
+.action:active .shade,.nav a:active .shade,.menu:active .shade,.motion:active .shade { opacity:0; }
+.hero-photo:hover,.hero-photo:focus-within,.location-card:hover,.location-card:focus-within { animation-play-state:paused; }
+
+
+/* Paused, reduced motion, or off screen */
+.motion-paused *,.motion-paused *::before { animation:none !important; transition:none !important; }
+.motion-paused .waiting { opacity:1; }
+.off * { animation-play-state:paused !important; }
+/* Light scene: keep the big gestures, drop the small ones that repaint. */
+.lite .lap { animation:none; }

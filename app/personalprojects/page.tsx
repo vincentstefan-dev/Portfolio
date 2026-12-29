@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { House, Eye, Gamepad2, Clapperboard, Layers } from "lucide-react";
+import { House, Eye, Gamepad2, Clapperboard, Layers, Waves } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -23,6 +23,8 @@ type MenuItem = {
   href: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   gif: string;
+  /** A static page in /public: opened as a normal link. */
+  staticPage?: boolean;
 };
 
 const menuItems: MenuItem[] = [
@@ -62,6 +64,13 @@ const menuItems: MenuItem[] = [
     href: "/coolstuff/second-screen",
     gif: "/second-screen/thor.webp",
   },
+  {
+    label: "Schwimmen",
+    icon: Waves,
+    href: "/schwimmen/index.html",
+    gif: "/schwimmen/icon.webp",
+    staticPage: true,
+  },
 ];
 
 export default function PersonalProjectsPage() {
@@ -77,17 +86,29 @@ export default function PersonalProjectsPage() {
         <div className={rc.centerWrap}>
           <nav aria-label="Page navigation" className={rc.nav}>
             <div className={rc.grid}>
-              {menuItems.map((item) => (
-                <Link key={item.href} href={item.href} className={rc.link}>
-                  <ThemedNavIcon
-                    icon={item.icon}
-                    gif={item.gif}
-                    glow={glow}
-                  />
+              {menuItems.map((item) => {
+                const content = (
+                  <>
+                    <ThemedNavIcon
+                      icon={item.icon}
+                      gif={item.gif}
+                      glow={glow}
+                    />
 
-                  <span className={rc.label}>{item.label}</span>
-                </Link>
-              ))}
+                    <span className={rc.label}>{item.label}</span>
+                  </>
+                );
+
+                return item.staticPage ? (
+                  <a key={item.href} href={item.href} className={rc.link}>
+                    {content}
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href} className={rc.link}>
+                    {content}
+                  </Link>
+                );
+              })}
             </div>
           </nav>
         </div>
