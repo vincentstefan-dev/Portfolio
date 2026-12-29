@@ -6,7 +6,7 @@
   --page:#1a2468; --paper:#283489; --edge:#7a88d2; --line:#5f6cb8;
   --aqua:#2a559c; --mist:#212d78; --lavender:#453f94;
   --soft-yellow:#6e4f1d; --soft-red:#722f43;
-  --chat:#86c795; --chat-hover:#9ad7a7; --chat-text:#08291a;
+  --chat:#a4e7a8; --chat-hover:#b8efbb; --chat-text:#08291a;
   --map:#28518a;
   --scatter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='500'%3E%3Cg opacity='0.42'%3E%3Cpath transform='translate(70 96) rotate(-14) scale(1.1)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%23d58ba6' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(300 60) rotate(12) scale(1)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%23dfbd6e' stroke='%23dfbd6e' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath transform='translate(480 130) rotate(-20) scale(1)' d='M0 9Q-13 4-10-5Q0-15 10-5Q13 4 0 9Z' fill='%23d58ba6'/%3E%3Cpath transform='translate(420 300) rotate(18) scale(1.2)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%235fa88a' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(150 260) rotate(15) scale(0.95)' d='M0 9Q-13 4-10-5Q0-15 10-5Q13 4 0 9Z' fill='%23dfbd6e'/%3E%3Cpath transform='translate(520 410) rotate(-10) scale(0.95)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%23d58ba6' stroke='%23d58ba6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath transform='translate(250 440) rotate(-8) scale(1)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%23dfbd6e' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(60 400) rotate(20) scale(0.9)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%235fa88a' stroke='%235fa88a' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='190' cy='130' r='6' fill='none' stroke='%235fa88a' stroke-width='2.5'/%3E%3Ccircle cx='206' cy='112' r='3.5' fill='none' stroke='%235fa88a' stroke-width='2.5'/%3E%3Ccircle cx='350' cy='210' r='5' fill='none' stroke='%23d58ba6' stroke-width='2.5'/%3E%3Ccircle cx='130' cy='470' r='5' fill='none' stroke='%23dfbd6e' stroke-width='2.5'/%3E%3Ccircle cx='400' cy='460' r='4' fill='none' stroke='%235fa88a' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -36,12 +36,12 @@
 /* See-through waves, so the reef pattern continues behind them. */
 .waves { opacity:.24; }
 
-/* Coral paper accents echo the warm tones in the reef pattern. */
-.action-accent {
-  --sheet:#e8a4ab;
+/* Soft gold for program and location buttons. WhatsApp uses the chat palette. */
+.action-gold {
+  --sheet:#ffe49a;
   --edge:#283489;
   color:#202861;
   box-shadow:inset 0 0 0 2px var(--edge);
 }
-.action-accent:hover { --sheet:#f2b9be; }
-.cut .action-accent { box-shadow:none; }
+.action-gold:hover { --sheet:#fff0bc; }
+.cut .action-gold { box-shadow:none; }
