@@ -4,7 +4,7 @@ export const personalProjectsRc = {
   main: "relative min-h-screen overflow-hidden bg-black text-white",
 
   centerWrap:
-    "flex min-h-screen items-center justify-center px-5 sm:px-6 md:px-8 lg:px-10",
+    "flex min-h-screen items-center justify-center px-5 pb-28 pt-24 sm:px-6 md:px-8 lg:px-10",
 
   nav: "w-full max-w-7xl",
 

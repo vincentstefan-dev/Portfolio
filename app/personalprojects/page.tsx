@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { House, Eye, Gamepad2, Clapperboard, Layers, Waves } from "lucide-react";
+import { House, Eye, Gamepad2, Clapperboard, Layers } from "lucide-react";
 import { Space_Mono } from "next/font/google";
 
 import { useThemeMode } from "@/app/components/template/theme/ThemeProvider";
@@ -26,6 +27,23 @@ type MenuItem = {
   /** A static page in /public: opened as a normal link. */
   staticPage?: boolean;
 };
+
+const schwimmenFish = "/schwimmen/img/toon-pez-naranja.webp";
+
+/** The orange fish from the Schwimmen page, sized like the line icons next to it. */
+function FishIcon({ className }: { className?: string }) {
+  return (
+    <span className={className}>
+      <Image
+        src={schwimmenFish}
+        alt=""
+        width={209}
+        height={148}
+        className="h-full w-full scale-[1.35] object-contain"
+      />
+    </span>
+  );
+}
 
 const menuItems: MenuItem[] = [
   {
@@ -66,9 +84,9 @@ const menuItems: MenuItem[] = [
   },
   {
     label: "Schwimmen",
-    icon: Waves,
+    icon: FishIcon,
     href: "/schwimmen/index.html",
-    gif: "/schwimmen/icon.webp",
+    gif: schwimmenFish,
     staticPage: true,
   },
 ];
