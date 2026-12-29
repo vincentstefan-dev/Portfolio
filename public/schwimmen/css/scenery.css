@@ -39,6 +39,7 @@
 .card > .sheet { z-index:0; }
 .card > :not(.sheet):not(.host):not(.hook) { position:relative; z-index:4; }
 .card h3,.card > p:not(.eyebrow),.card .sub-action { --halo:var(--sheet); }
-.hero p:not(.eyebrow),.hero .sub-action,.intro,.footer-inner { --halo:#f6fcfe; }
+.hero p:not(.eyebrow),.hero .sub-action,.intro,.footer-inner { --halo:var(--page); }
+.locations .intro,.footer-inner { --halo:var(--sea-low); }
 .card h3,.card > p:not(.eyebrow),.sub-action,.hero p:not(.eyebrow),.intro,.footer-inner p { text-shadow:1.700px 0 var(--halo),-1.700px 0 var(--halo),0 1.700px var(--halo),0 -1.700px var(--halo),1.200px 1.200px var(--halo),-1.200px 1.200px var(--halo),1.200px -1.200px var(--halo),-1.200px -1.200px var(--halo),0 0 4px var(--halo),0 0 5px var(--halo); }
 .speech { z-index:5; }

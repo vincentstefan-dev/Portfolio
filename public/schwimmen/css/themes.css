@@ -1,0 +1,50 @@
+/* Every colour that changes between day and night. New sections should use these names, never fixed colours. */
+:root {
+  --title:#322882; --text:#1d1a16; --string:#000000;
+  --page:#f7f2e5; --paper:#fcf8ed; --edge:#fdf9ee; --line:#bcb6cc;
+  --aqua:#d2eaf1; --mist:#dcedf0; --lavender:#e3dff0;
+  --soft-yellow:#fbeda1; --soft-red:#f9cdc6;
+  --chat:#a9ddb0; --chat-hover:#90d09b; --chat-text:#0d3a20; /* WhatsApp: soft green paper, bottle-green ink */
+  --map:#a3dceb; --sea-high:#e0eeed; --sea-low:#e9f1ea;
+  --stars:linear-gradient(#0000,#0000);
+}
+
+/* Night: the same paper world at bedtime, under the moon. */
+[data-theme=noche] {
+  color-scheme:dark;
+  --title:#ffe9a8; --text:#efe8d8; --string:#e8dfc6;
+  --page:#1b2150; --paper:#2a3169; --edge:#6b72ad; --line:#5b629d;
+  --aqua:#2f4b86; --mist:#232a5c; --lavender:#443d7d;
+  --soft-yellow:#6e4f1d; --soft-red:#722f43;
+  --chat:#86c795; --chat-hover:#9ad7a7; --chat-text:#08291a;
+  --map:#28518a; --sea-high:#1e2657; --sea-low:#1f2b60;
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='460'%3E%3Cg fill='%23ffe9a8'%3E%3Cpath id='s' d='M60 70l4 11 11 4-11 4-4 11-4-11-11-4 11-4z' opacity='.75'/%3E%3Cpath d='M418 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' opacity='.55'/%3E%3Cpath d='M250 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' opacity='.6'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.5'%3E%3Ccircle cx='190' cy='40' r='1.8'/%3E%3Ccircle cx='330' cy='90' r='1.4'/%3E%3Ccircle cx='110' cy='220' r='1.6'/%3E%3Ccircle cx='470' cy='300' r='1.9'/%3E%3Ccircle cx='370' cy='410' r='1.5'/%3E%3Ccircle cx='40' cy='390' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* The black in the brand stripe needs a thin moonlit rim to be seen on dark paper. */
+[data-theme=noche] .brand-line { filter:drop-shadow(0 0 1px #ffe9a8) drop-shadow(0 0 .5px #ffe9a8); }
+[data-theme=noche] .footer::before { height:10px; top:-5px; background:var(--grain),linear-gradient(#ffe9a8 0 1.5px,#0000 1.5px 8.5px,#ffe9a8 8.5px),linear-gradient(90deg,var(--yellow) 0 33.3%,var(--red) 33.3% 66.6%,var(--ink) 66.6%); clip-path:none; }
+/* Moonlight over the pool, the waves and the photos. */
+.hero-water::after,.waves::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; background:#0f1546; }
+[data-theme=noche] .hero-water::after { opacity:.58; }
+.waves::after { background:linear-gradient(#0f154600 25%,#0f1546 70%); }
+[data-theme=noche] .waves::after { opacity:.72; }
+[data-theme=noche] .slides img { filter:brightness(.8) saturate(.92); }
+[data-theme=noche] .paper-bubble { filter:brightness(.6); }
+/* The logo keeps its own colours on a little piece of light paper. */
+[data-theme=noche] .logo img { padding:3px 4px; border-radius:7px; background:#efe6cf; }
+[data-theme=noche] .island path:nth-child(2) { fill:#cdb876; stroke:#6b72ad; }
+[data-theme=noche] .island path:nth-child(3) { fill:#ab955a; }
+[data-theme=noche] .pennant path:first-child { stroke:#e8dfc6; }
+[data-theme=noche] .map::after { opacity:.22; }
+[data-theme=noche] .hero-photo figcaption { --sheet:#2a3169; }
+[data-theme=noche] .shade { fill:#070a26; opacity:.3; }
+[data-theme=noche] .dialog::backdrop { background:#0a0e30b8; }
+
+/* The sun and moon switch */
+.theme { position:relative; isolation:isolate; flex:none; width:44px; height:44px; margin-left:auto; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:none; --sheet:var(--lavender); transition:transform .28s cubic-bezier(.3,1.7,.5,1); }
+.theme:hover { transform:translateY(-3px) rotate(8deg); }
+.theme span { display:block; width:26px; height:26px; }
+.theme svg:not(.sheet) { display:block; width:100%; height:100%; }
+.theme .sun,[data-theme=noche] .theme .moon { display:none !important; }
+[data-theme=noche] .theme .sun { display:block !important; }
+@media(min-width:701px) { .theme { order:3; margin-left:0; } .header .action { order:4; } }

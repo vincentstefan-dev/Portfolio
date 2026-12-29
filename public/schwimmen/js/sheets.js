@@ -1,5 +1,5 @@
 // Cuts a slightly uneven sheet of paper for each piece. Redrawn only when a piece changes size.
-const PIECES = '.header,.map,.action,.nav a,.menu,.motion,.eyebrow,.card,.dialog,.hero-photo,.hero-photo figcaption,.slide-arrow,.slide-dots';
+const PIECES = '.header,.map,.theme,.action,.nav a,.menu,.motion,.eyebrow,.card,.dialog,.hero-photo,.hero-photo figcaption,.slide-arrow,.slide-dots';
 const template = document.createElement('template');
 template.innerHTML = '<svg class="sheet" aria-hidden="true"><path class="shade" transform="translate(2 2.5)"/>' +
   '<path class="shade" transform="translate(3.500 5)"/><path class="face"/><path class="grain" fill="url(#grain)"/></svg>';
