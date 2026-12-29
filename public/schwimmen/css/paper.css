@@ -48,13 +48,13 @@ h1,.programs h2,.levels h2,.locations h2 { text-shadow:2px 0 var(--page),-2px 0 
   clip-path:polygon(0 12%,9% 0,21% 16%,36% 4%,52% 18%,67% 3%,81% 15%,92% 2%,100% 14%,100% 88%,90% 100%,76% 84%,61% 98%,45% 86%,30% 100%,14% 85%,0 96%); }
 .slide-dots { --sheet:var(--ink); }
 /* Pressed paper belongs to the pills. Larger sheets use the lighter page grain. */
-:is(.action,.nav a,.menu,.motion,.eyebrow,.slide-arrow,.slide-dots) > .sheet .grain {
+:is(.action,.nav a,.menu,.theme-toggle,.motion,.eyebrow,.slide-arrow,.slide-dots) > .sheet .grain {
   fill:url(#pressed-paper);
 }
-.lite :is(.action,.nav a,.menu,.motion,.eyebrow,.slide-arrow,.slide-dots) > .sheet .grain {
+.lite :is(.action,.nav a,.menu,.theme-toggle,.motion,.eyebrow,.slide-arrow,.slide-dots) > .sheet .grain {
   display:inline;
 }
-html:not(.cut) :is(.action,.nav a,.menu,.motion,.eyebrow,.slide-arrow,.slide-dots),
+html:not(.cut) :is(.action,.nav a,.menu,.theme-toggle,.motion,.eyebrow,.slide-arrow,.slide-dots),
 .stop-name,.close {
   background-image:var(--pressed-paper);
   background-size:150px 150px;

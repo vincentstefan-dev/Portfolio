@@ -45,3 +45,108 @@
 }
 .action-gold:hover { --sheet:#fff0bc; }
 .cut .action-gold { box-shadow:none; }
+
+/* The logo colours over Pool blue, with green reserved for WhatsApp. */
+:root[data-theme=dia] {
+  color-scheme:light;
+  --page:#bbdcf1;
+  --paper:#62b7ee;
+  --title:#172a57;
+  --text:#192d48;
+  --string:#28537b;
+  --edge:#436da8;
+  --line:#5378ac;
+  --aqua:#8ac8f3;
+  --mist:#a0cef4;
+  --lavender:#77b7ee;
+  --soft-yellow:#ffda45;
+  --soft-red:#b92e40;
+  --map:#62b8ef;
+  --wave:#3e9de0;
+  --blue:#287ebd;
+  --yellow:#f9cf29;
+  --red:#b92e40;
+  --chat:#68ce70;
+  --chat-hover:#83dc74;
+  --scatter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='500'%3E%3Cg opacity='0.30'%3E%3Cpath transform='translate(70 96) rotate(-14) scale(1.1)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%23b92e40' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(300 60) rotate(12) scale(1)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%23cc9d12' stroke='%23cc9d12' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath transform='translate(480 130) rotate(-20) scale(1)' d='M0 9Q-13 4-10-5Q0-15 10-5Q13 4 0 9Z' fill='%23b92e40'/%3E%3Cpath transform='translate(420 300) rotate(18) scale(1.2)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%23287ebd' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(150 260) rotate(15) scale(0.95)' d='M0 9Q-13 4-10-5Q0-15 10-5Q13 4 0 9Z' fill='%23cc9d12'/%3E%3Cpath transform='translate(520 410) rotate(-10) scale(0.95)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%23b92e40' stroke='%23b92e40' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath transform='translate(250 440) rotate(-8) scale(1)' d='M0 0V-16M0-5Q-8-8-8-17M0-8Q8-11 8-20' fill='none' stroke='%23cc9d12' stroke-width='5' stroke-linecap='round'/%3E%3Cpath transform='translate(60 400) rotate(20) scale(0.9)' d='M0-11L3-4L10-3L5 2L7 9L0 6L-7 9L-5 2L-10-3L-3-4Z' fill='%23287ebd' stroke='%23287ebd' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='190' cy='130' r='6' fill='none' stroke='%23287ebd' stroke-width='2.5'/%3E%3Ccircle cx='206' cy='112' r='3.5' fill='none' stroke='%23287ebd' stroke-width='2.5'/%3E%3Ccircle cx='350' cy='210' r='5' fill='none' stroke='%23b92e40' stroke-width='2.5'/%3E%3Ccircle cx='130' cy='470' r='5' fill='none' stroke='%23cc9d12' stroke-width='2.5'/%3E%3Ccircle cx='400' cy='460' r='4' fill='none' stroke='%23287ebd' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme=dia] .shade { fill:#1f3b61; opacity:.15; }
+[data-theme=dia] .hero-water::after { background:#e9f4fb; opacity:.08; }
+[data-theme=dia] .slides img,[data-theme=dia] .paper-bubble { filter:none; }
+[data-theme=dia] .brand-line { filter:none; }
+[data-theme=dia] :is(h1,.programs h2,.levels h2,.locations h2) {
+  text-shadow:0 2px var(--page),2px 3px #416b923d;
+}
+[data-theme=dia] .logo img { background:var(--page); }
+[data-theme=dia] .nav a[href="#programas"] { --sheet:var(--yellow); }
+[data-theme=dia] .nav a[href="#niveles"] { --sheet:#5daeed; }
+[data-theme=dia] .nav a[href="#sedes"] { --sheet:var(--red); color:#fff5e0; text-decoration-color:#ffeab3; }
+[data-theme=dia] .hero-photo figcaption { --sheet:var(--paper); }
+[data-theme=dia] .map::after { opacity:.34; }
+[data-theme=dia] .map .island path:nth-child(2) { fill:#ffda45; stroke:#fff1b1; }
+[data-theme=dia] .map .island path:nth-child(3) { fill:#d5932c; }
+[data-theme=dia] .pennant path:first-child { stroke:var(--string); }
+[data-theme=dia] .stop[aria-pressed=false] .stop-name { background-color:var(--mist); }
+[data-theme=dia] .waves { opacity:.25; }
+[data-theme=dia] .dialog::backdrop { background:#263d7366; }
+[data-theme=dia] .action-gold { --sheet:#ffce32; }
+[data-theme=dia] .action-gold:hover { --sheet:#ffdf57; }
+
+[data-theme=dia] :is(.methodology-sheet,.location-feature,.faq-sheet) {
+  --title:#172a57;
+  --text:#192d48;
+  --edge:#436da8;
+}
+[data-theme=dia] .methodology-sheet { --sheet:#59ace8; }
+[data-theme=dia] .methodology-points li + li { border-top-color:#28537b80; }
+[data-theme=dia] .location-feature { --sheet:#76c2ef; }
+[data-theme=dia] .location-opening { --sheet:var(--mist); }
+[data-theme=dia] .faq-sheet { --sheet:#74b6ef; }
+[data-theme=dia] .faq-questions details { background-color:#a6d4fb; }
+[data-theme=dia] .faq-questions details[open] > summary,
+[data-theme=dia] .faq-questions details[open] > p { background-color:#b4d9fb; }
+[data-theme=dia] .families-sheet { --sheet:#285b9e; --edge:#214879; }
+[data-theme=dia] .family-postcard { --title:#172a57; --text:#192d48; --postcard:#ffda45; }
+[data-theme=dia] .family-postcard:nth-child(2) { --postcard:#80c4f1; --tape:#287ebd; }
+[data-theme=dia] .family-postcard:nth-child(3) { --postcard:var(--red); --tape:var(--yellow); --title:#fff5e0; --text:#fff5e0; }
+[data-theme=dia] .first-swim-sheet { --sheet:#347fbf; --edge:#285d98; }
+[data-theme=dia] .first-swim-ticket { background-color:#85c9f4; }
+[data-theme=dia] .first-swim-pocket::after { background-color:#285d98; border-top-color:#7ab8ee; }
+[data-theme=dia] :is(.program-card + .program-card,.level-intermedio,.level-avanzado) {
+  --title:#fff5e0;
+  --text:#fff5e0;
+  --blue:#ffe571;
+}
+[data-theme=dia] .level-baby .eyebrow { --sheet:#62b7ee; }
+[data-theme=dia] .level-intermedio .eyebrow { --sheet:var(--yellow); color:var(--ink); }
+[data-theme=dia] .level-avanzado .eyebrow { --sheet:#285b9e; color:#fff5e0; }
+[data-theme=dia] .level-panels::before { background:linear-gradient(#416b9299,#416b9200); }
+
+.theme-toggle {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  --sheet:var(--lavender);
+  background:none;
+  transition:transform .28s cubic-bezier(.3,1.7,.5,1);
+}
+.theme-toggle:hover { --sheet:var(--aqua); transform:translateY(-2px) rotate(7deg); }
+.theme-toggle svg:not(.sheet) { width:25px; height:25px; display:block; }
+.theme-toggle .moon,[data-theme=dia] .theme-toggle .sun { display:none !important; }
+[data-theme=dia] .theme-toggle .moon { display:block !important; }
+
+@media(max-width:800px) {
+  .header-inner { min-height:60px; flex-wrap:wrap; padding-block:6px; gap:6px 10px; }
+  .theme-toggle { margin-left:auto; }
+  .header-inner .action { display:none; }
+  .header-inner .menu { display:block; }
+  .header-inner .nav { display:none; flex-basis:100%; flex-wrap:wrap; gap:8px 17px; padding-bottom:8px; }
+  .header-inner .nav.open { display:flex; }
+}

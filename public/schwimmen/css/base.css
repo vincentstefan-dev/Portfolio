@@ -98,11 +98,6 @@ button { cursor:pointer; }
 .dialog-note { color:var(--muted); font-size:14px; }
 @media(max-width:700px) {
   .bound { width:calc(100% - 30px); }
-  .header-inner { min-height:60px; flex-wrap:wrap; padding-block:6px; gap:6px 10px; }
-  .header-inner .action { display:none; }
-  .menu { display:block; }
-  .nav { display:none; flex-basis:100%; gap:8px 17px; padding-bottom:8px; }
-  .nav.open { display:flex; }
   .hero-layout,.grid-two { grid-template-columns:minmax(0,1fr); }
   h1 { font-size:clamp(33px,9.6vw,58px); }
   .hero-water .curve-wide { display:none; }
@@ -114,7 +109,7 @@ button { cursor:pointer; }
 .location-footer { position:relative; }
 .location-footer > :not(.waves) { position:relative; z-index:2; }
 /* Until the paper sheets are cut, or if scripts never run, pieces are plain coloured shapes. */
-html:not(.cut) .header,html:not(.cut) .map,html:not(.cut) .action,html:not(.cut) .nav a,html:not(.cut) .menu,html:not(.cut) .motion,html:not(.cut) .eyebrow,html:not(.cut) .card,html:not(.cut) .dialog,html:not(.cut) .hero-photo,html:not(.cut) .hero-photo figcaption,html:not(.cut) .slide-arrow,html:not(.cut) .slide-dots { background:var(--sheet); }
+html:not(.cut) .header,html:not(.cut) .map,html:not(.cut) .action,html:not(.cut) .nav a,html:not(.cut) .menu,html:not(.cut) .theme-toggle,html:not(.cut) .motion,html:not(.cut) .eyebrow,html:not(.cut) .card,html:not(.cut) .dialog,html:not(.cut) .hero-photo,html:not(.cut) .hero-photo figcaption,html:not(.cut) .slide-arrow,html:not(.cut) .slide-dots { background:var(--sheet); }
 /* Tablet: keep the menu and the WhatsApp button on one line. */
 @media(min-width:701px) and (max-width:940px) {
   .nav { flex-wrap:nowrap; gap:9px; }
