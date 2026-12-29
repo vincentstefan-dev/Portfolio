@@ -41,7 +41,7 @@ button { cursor:pointer; }
 .menu { display:none; }
 .home-waterway { position:relative; isolation:isolate; overflow-x:clip; }
 .hero-layout,.programs > h2,.programs > .grid-two { position:relative; z-index:2; }
-.hero { position:relative; background:var(--page); }
+.hero { position:relative; }
 .hero-water { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
 .hero-water svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:var(--page); }
 .hero-water .curve-narrow { display:none; height:calc(100% - 44vw); }
@@ -112,7 +112,7 @@ button { cursor:pointer; }
   .footer-inner { align-items:flex-start; }
 }
 
-.location-footer { position:relative; background:linear-gradient(var(--sea-high),var(--sea-low) 76%); }
+.location-footer { position:relative; }
 .location-footer > :not(.waves) { position:relative; z-index:2; }
 /* Until the paper sheets are cut, or if scripts never run, pieces are plain coloured shapes. */
 html:not(.cut) .header,html:not(.cut) .map,html:not(.cut) .action,html:not(.cut) .nav a,html:not(.cut) .menu,html:not(.cut) .motion,html:not(.cut) .eyebrow,html:not(.cut) .card,html:not(.cut) .dialog,html:not(.cut) .hero-photo,html:not(.cut) .hero-photo figcaption,html:not(.cut) .slide-arrow,html:not(.cut) .slide-dots { background:var(--sheet); }
