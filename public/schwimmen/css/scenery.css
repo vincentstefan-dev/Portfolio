@@ -31,3 +31,14 @@
 /* Open lanes for the characters: above the title, under the class cards and under the location cards. */
 .hero-layout { padding-top:clamp(80px,9.8vw,126px); }
 .programs,.locations { padding-bottom:clamp(70px,7.4vw,96px); }
+/* Paper layers, from back to front: card, characters, words. A halo in the paper's colour keeps words
+   readable even when the black orca passes behind them. */
+.hero-layout,.location-footer > :not(.waves) { z-index:auto; }
+.programs > .grid-two { z-index:auto; }
+.hero-layout > div,.programs > h2,.programs > .brand-line,.levels > h2,.levels > .brand-line,.levels > .intro,.locations > h2,.locations > .brand-line,.locations > .intro,.footer-inner > div { position:relative; z-index:4; }
+.card > .sheet { z-index:0; }
+.card > :not(.sheet):not(.host):not(.hook) { position:relative; z-index:4; }
+.card h3,.card > p:not(.eyebrow),.card .sub-action { --halo:var(--sheet); }
+.hero p:not(.eyebrow),.hero .sub-action,.intro,.footer-inner { --halo:#f6fcfe; }
+.card h3,.card > p:not(.eyebrow),.sub-action,.hero p:not(.eyebrow),.intro,.footer-inner p { text-shadow:1.700px 0 var(--halo),-1.700px 0 var(--halo),0 1.700px var(--halo),0 -1.700px var(--halo),1.200px 1.200px var(--halo),-1.200px 1.200px var(--halo),1.200px -1.200px var(--halo),-1.200px -1.200px var(--halo),0 0 4px var(--halo),0 0 5px var(--halo); }
+.speech { z-index:5; }

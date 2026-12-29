@@ -3,6 +3,7 @@
   color-scheme:light;
   --navy:#322882; --ink:#000000; --blue:#2faae0; --pool:#09bce7; --yellow:#fcee04;
   --red:#df0815; --aqua:#e3f6fd; --mist:#e3f6fd; --lavender:#ebe9f7; --white:#ffffff;
+  --soft-yellow:#fff5a6; --soft-red:#ffd3cf;
   --muted:var(--navy);
   --line:#b9b6d5;
   font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;
@@ -75,8 +76,8 @@ button { cursor:pointer; }
 .programs h2,.levels h2,.locations h2 { margin-bottom:15px; }
 .card { border-radius:15px; padding:clamp(15px,2.2vw,25px); }
 .card p { color:var(--ink); margin-block:7px 10px; }
-.program-card { --sheet:var(--aqua); }
-.program-card + .program-card { --sheet:var(--lavender); }
+.program-card { --sheet:var(--soft-yellow); }
+.program-card + .program-card { --sheet:var(--soft-red); }
 .locations { padding-block:clamp(28px,5.5vw,66px) clamp(25px,4vw,48px); }
 .locations h2 { margin-bottom:8px; }
 .locations .intro { margin-bottom:16px; color:var(--muted); }

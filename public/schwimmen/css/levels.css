@@ -23,7 +23,8 @@
 .stop[aria-pressed=true] .stop-name { background:var(--yellow); color:var(--ink); }
 .guide { position:absolute; left:0; top:0; z-index:1; pointer-events:none; will-change:transform; }
 .level-panels { display:grid; gap:16px; margin-top:22px; }
-.level { --sheet:var(--white); }
+.level { --sheet:var(--soft-yellow); }
+.level-intermedio,.level-avanzado { --sheet:var(--soft-red); }
 .level .eyebrow { margin:0 0 10px; }
 .level-baby .eyebrow { --sheet:var(--blue); }
 .level-intermedio .eyebrow { --sheet:var(--red); color:var(--white); }

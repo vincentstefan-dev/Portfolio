@@ -1,13 +1,13 @@
-// The Schwimmen characters. Each one enters from a random side, follows its own random path across the
-// part of the page being read, and leaves. They never fade, so paths that would cover text are avoided.
+// The Schwimmen characters. Each one enters from any side, wanders along its own random path over the part
+// of the page being read, and leaves. Words sit on a layer above them, so they stay readable.
 import { animate, now } from './clock.js';
 import { isLite, onLite } from './quality.js';
 import { createPuppet, load } from './puppet.js';
 import { curve, measure } from './curve.js';
 
 const CAST = ['orca-buceando', 'tiburon-nadando', 'foca-saludando', 'ballena', 'foca-nadando', 'tiburon-saludando', 'orca-sonriente'];
-const TRIES = 36; // random paths compared before each swim
-const STEPS = 72; // points kept per path
+const TRIES = 7; // random paths compared before each swim
+const STEPS = 120; // points kept per path
 // [width, lane across the page, starting phase, seconds to rise]
 const BUBBLES = [[18,.08,.25,7], [25,.89,.62,9], [13,.28,.12,11], [17,.97,.56,8], [23,.51,.91,10], [14,.09,.37,7.5], [26,.77,.75,12], [16,.94,.28,8.5]];
 const between = (low, high) => low + Math.random() * (high - low);
@@ -36,7 +36,7 @@ export function startCharacters() {
   const waterway = world.parentElement;
   const [hero, programs] = ['.hero', '.programs'].map(name => waterway.querySelector(name));
   const text = [...waterway.querySelectorAll(
-    '.eyebrow, .hero h1, .hero p, .actions, .slides, h2, .intro, .card h3, .card p, .card .sub-action, .host, .stop, .footer-inner > div')];
+    '.slides, .host, .stop')];
   let obstacles = [], page = { width:0, height:0, top:0 };
 
   // Two on a phone or in the light scene, three on a wide screen.
@@ -98,35 +98,28 @@ export function startCharacters() {
     return bottom - top > 160 ? [top, bottom] : null;
   };
 
-  // The open strips of page between texts that are tall enough to swim through.
-  function gaps(height, [top, bottom]) {
-    const found = [];
-    let edge = top;
-    for (const [, start, , end] of [...obstacles].sort((a, b) => a[1] - b[1])) {
-      if (end < top || start > bottom) continue;
-      if (start - edge > height) found.push([edge, start]);
-      edge = Math.max(edge, end);
+  // One random swim: in from any side, past a few spots anywhere in view, and out again.
+  // from: start here instead, for a swimmer that is already on screen.
+  function sketch(width, height, [top, bottom], from) {
+    const side = () => {
+      const pick = Math.random(), x = between(0, page.width), y = between(top, bottom);
+      return pick < .33 ? [-width, y] : pick < .66 ? [page.width + width, y] : pick < .83 ? [x, top - height] : [x, bottom + height];
+    };
+    const points = [from || side()], far = Math.min(page.width, bottom - top) * .4;
+    for (let stops = from ? 0 : 2 + Math.floor(Math.random() * 3); stops > 0; stops--) {
+      const last = points[points.length - 1];
+      let spot;
+      for (let i = 0; i < 6; i++) { // a spot too close to the last one would make a knot
+        spot = [between(width * .5, page.width - width * .5), between(top + height * .5, bottom - height * .5)];
+        if (Math.hypot(spot[0] - last[0], spot[1] - last[1]) > far) break;
+      }
+      points.push(spot);
     }
-    if (bottom - edge > height) found.push([edge, bottom]);
-    return found;
-  }
-
-  // One random swim: straight across with bends, or part of the way and back again.
-  function sketch(width, height, [top, bottom]) {
-    const fromLeft = Math.random() < .5, returns = Math.random() < .3;
-    const low = top + height * .5, high = Math.max(low + 1, bottom - height * .5);
-    const xs = returns ? [-.02, between(.2, .4), between(.6, .85), between(.35, .55), -.02] : [0, between(.15, .35), between(.4, .6), between(.65, .85), 1];
-    let y = between(low, high);
-    const bend = Math.min(190, (high - low) * .45) * between(.12, 1); // from nearly straight to very curvy
-    const points = xs.map((share, index) => {
-      if (index) y = clamp(y + between(-1, 1) * bend, low, high);
-      const x = share <= 0 ? -width : share >= 1 ? page.width + width : share * page.width;
-      return [fromLeft ? x : page.width - x, y];
-    });
+    points.push(from ? [from[0] < page.width / 2 ? -width : page.width + width, from[1] + between(-60, 60)] : side());
     return curve(points, STEPS);
   }
 
-  // How much of a path can be seen: clear of text, inside the page, and never where another swimmer will be.
+  // Any path is welcome. Among a few, prefer one that keeps off the photo and stays away from the others.
   function score(path, along, speed, width, height, others) {
     let seen = 0;
     const steps = others.map(() => 0);
@@ -134,19 +127,19 @@ export function startCharacters() {
       const x = path[i * 2], y = path[i * 2 + 1], time = now() + along[i] / speed;
       if (x < 0 || x > page.width) continue;
       let clear = 1;
-      for (const [left, top, right, bottom] of obstacles) { // covering words costs far more than open water earns
-        if (x + width * .45 > left && x - width * .45 < right && y + height * .42 > top && y - height * .42 < bottom) { clear = -4; break; }
+      for (const [left, top, right, bottom] of obstacles) {
+        if (x + width * .45 > left && x - width * .45 < right && y + height * .42 > top && y - height * .42 < bottom) { clear = .3; break; }
       }
       others.forEach((other, index) => {
         const travelled = (time - other.start) * other.speed;
         if (travelled > other.along[STEPS - 1]) return;
         while (other.along[steps[index] + 1] < travelled) steps[index]++;
         const k = steps[index] * 2;
-        if (Math.hypot(other.path[k] - x, other.path[k + 1] - y) < (width + other.puppet.width) * .6) clear = -4;
+        if (Math.hypot(other.path[k] - x, other.path[k + 1] - y) < (width + other.puppet.width) * .6) clear = -5;
       });
       seen += clear;
     }
-    return seen + Math.random() * 4; // a little luck keeps the same lane from always winning
+    return seen / STEPS * 2 + Math.random() * .45; // luck matters as much as tidiness
   }
 
   function retire(swimmer, pause) {
@@ -165,22 +158,28 @@ export function startCharacters() {
     if (swimmer.puppet.name !== name) { swimmer.rest = now() + 2; return; }
     const { width, height } = swimmer.puppet, others = swimmers.filter(other => other !== swimmer && other.path);
     const speed = between(.85, 1.25) * clamp(page.width * .07, 48, 80);
-    const open = gaps(height, area);
-    let best = 4, chosen = null;
+    let best = -Infinity, chosen = null;
     for (let i = 0; i < TRIES; i++) {
-      // Half of the tries roam freely, half aim for an open strip.
-      const strip = i % 2 && open.length ? open[Math.floor(Math.random() * open.length)] : area;
-      const path = sketch(width, height, strip), along = measure(path), points = score(path, along, speed, width, height, others);
+      const path = sketch(width, height, area), along = measure(path), points = score(path, along, speed, width, height, others);
       if (points > best) { best = points; chosen = { path, along }; }
     }
-    if (!chosen) { bag.push(name); swimmer.rest = now() + .8; return; } // no clear way right now: look again soon
     Object.assign(swimmer, chosen, { speed, start:now(), before:now(), step:0, facing:null, beat:between(.55, .85) });
     load(bag[0] || CAST[0]); // have the next character ready
   }
 
   function swim(swimmer, time) {
     const { path, along, puppet } = swimmer, travelled = (time - swimmer.start) * swimmer.speed;
-    if (travelled >= along[STEPS - 1]) { retire(swimmer, between(.4, page.width < 700 ? 1.4 : 3.2)); return; }
+    if (travelled >= along[STEPS - 1]) {
+      // The page may have been scrolled: if the end of the path is in sight, swim on to the nearest side.
+      const seen = view(), { x:lastX, y:lastY } = swimmer;
+      if (seen && lastX > 0 && lastX < page.width && lastY > seen[0] - 40 && lastY < seen[1] + 40) {
+        const onward = sketch(puppet.width, puppet.height, seen, [lastX, lastY]);
+        Object.assign(swimmer, { path:onward, along:measure(onward), start:time, before:time, step:0 });
+        return;
+      }
+      retire(swimmer, between(.4, page.width < 700 ? 1.4 : 3.2));
+      return;
+    }
     while (along[swimmer.step + 1] < travelled) swimmer.step++;
     const i = swimmer.step, k = (travelled - along[i]) / (along[i + 1] - along[i] || 1);
     const dx = path[i * 2 + 2] - path[i * 2], dy = path[i * 2 + 3] - path[i * 2 + 1];
@@ -190,7 +189,8 @@ export function startCharacters() {
     const top = scrollY - page.top;
     if (y < top - 250 || y > top + innerHeight + 250) { retire(swimmer, .3); return; }
 
-    const passed = time - swimmer.before, target = dx < 0 ? 180 : 0;
+    const passed = time - swimmer.before, target = Math.abs(dx) < Math.abs(dy) * .3 && swimmer.facing !== null ? swimmer.target : dx < 0 ? 180 : 0; // no flipping while going up or down
+    swimmer.target = target;
     swimmer.before = time;
     if (swimmer.facing === null) { swimmer.facing = target; swimmer.pitch = 0; }
     swimmer.facing += clamp(target - swimmer.facing, -330 * passed, 330 * passed);
