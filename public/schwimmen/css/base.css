@@ -1,7 +1,7 @@
 /* Layout, type and colour. */
 :root {
   color-scheme:light;
-  --navy:#322882; --pool:#09bce7;
+  --navy:#322882; --pool:#2f8fce;
   --white:#ffffff;
   --muted:var(--title);
   font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;
@@ -42,7 +42,7 @@ button { cursor:pointer; }
 .home-waterway { position:relative; isolation:isolate; overflow-x:clip; }
 .hero-layout,.programs > h2,.programs > .grid-two { position:relative; z-index:2; }
 .hero { position:relative; background:var(--page); }
-.hero-water { background:var(--pool); position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.hero-water { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
 .hero-water svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:var(--page); }
 .hero-water .curve-narrow { display:none; height:calc(100% - 44vw); }
 .brand-line { display:flex; gap:10px; margin-top:18px; max-width:390px; }

@@ -1,4 +1,4 @@
-// Picks the water: a live drawing, or one small drifting picture in the light scene.
+// Picks the water: a live drawing, or a drifting sheet of mosaic in the light scene.
 import { isLite, onLite } from './quality.js';
 import { stop } from './clock.js';
 
@@ -7,18 +7,18 @@ export function startWater() {
   let canvas = null;
   const still = () => {
     if (canvas) { stop(canvas); canvas.remove(); canvas = null; }
-    const picture = new Image();
-    picture.alt = '';
-    picture.decoding = 'async';
-    picture.src = 'img/water-640.webp';
-    pool.prepend(picture);
+    const sheet = document.createElement('div');
+    sheet.className = 'still-pool';
+    pool.prepend(sheet);
   };
   if (isLite()) { still(); return; }
   onLite(still);
-  import('./ripples.js').then(({ drawRipples }) => {
+  const mosaic = new Image();
+  mosaic.src = 'img/mosaic.webp';
+  Promise.all([import('./pool.js'), mosaic.decode()]).then(([{ drawPool }]) => {
     if (isLite()) return;
     canvas = document.createElement('canvas');
     pool.prepend(canvas);
-    if (!drawRipples(canvas)) still();
+    if (!drawPool(canvas, mosaic)) still();
   }).catch(still);
 }

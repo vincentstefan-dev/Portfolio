@@ -2,7 +2,8 @@
 .levels { position:relative; padding-block:48px clamp(70px,7.4vw,96px); }
 .levels .intro { color:var(--muted); margin-bottom:18px; }
 .map { position:relative; isolation:isolate; border-radius:24px; --sheet:var(--map); }
-.map::after { content:""; position:absolute; inset:14px; z-index:-1; border-radius:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150' fill='none' stroke='%23fffdf6' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M22 40q9-10 18 0t18 0t18 0M138 112q9-10 18 0t18 0t18 0'/%3E%3C/svg%3E"); opacity:.5; pointer-events:none; }
+/* The same mosaic as the pool, faint enough for the islands and names to stand out. */
+.map::after { content:""; position:absolute; inset:7px; z-index:-1; border-radius:19px; pointer-events:none; opacity:.42; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150' fill='none' stroke='%23fffdf6' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M22 40q9-10 18 0t18 0t18 0M138 112q9-10 18 0t18 0t18 0'/%3E%3C/svg%3E"),url(../img/mosaic.webp) 0 0/468px; }
 .trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .trail circle { fill:var(--edge); transition:fill .25s; }
 .trail .passed { fill:var(--title); }

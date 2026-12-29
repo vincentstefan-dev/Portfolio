@@ -1,7 +1,8 @@
 /* Water, characters, bunting and waves. Every picture here is already cut out and coloured. */
-.hero-water canvas,.hero-water img { position:absolute; display:block; }
+.hero-water canvas,.still-pool { position:absolute; display:block; }
 .hero-water canvas { left:42%; top:0; width:58%; height:100%; } /* only where the water shows */
-.hero-water img { left:-6%; top:-6%; width:112%; height:112%; object-fit:cover; will-change:transform; animation:drift 7s steps(1,end) infinite; }
+.hero-water { background:var(--pool) url(../img/mosaic.webp) 0 0/468px; }
+.still-pool { inset:-6%; background:linear-gradient(120deg,#bfeaff00 20%,#bfeaff40 34%,#bfeaff00 48%,#0a1c6e33 66%,#bfeaff33 82%,#bfeaff00),url(../img/mosaic.webp) 0 0/468px; will-change:transform; animation:drift 7s ease-in-out infinite; }
 @keyframes drift { 0%,100% { transform:none; } 12% { transform:translate(4px,-3px); } 25% { transform:translate(9px,-4px) scale(1.01); } 37% { transform:translate(12px,1px) scale(1.02); } 50% { transform:translate(8px,6px) scale(1.02); } 62% { transform:translate(1px,8px) scale(1.01); } 75% { transform:translate(-6px,5px); } 87% { transform:translate(-5px,1px); } }
 .hero-water svg { z-index:1; }
 .fish-world { position:absolute; inset:0; z-index:3; overflow:hidden; pointer-events:none; }

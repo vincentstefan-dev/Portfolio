@@ -1,6 +1,5 @@
 import { cutSheets } from './sheets.js';
 import { startMotion } from './motion.js';
-import { startTheme } from './theme.js';
 import { startCarousel } from './carousel.js';
 import { startInquiry } from './inquiry.js';
 import { startHosts } from './hosts.js';
@@ -19,7 +18,6 @@ menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open'))
 nav.addEventListener('click', event => { if (event.target.closest('a')) toggleMenu(false); });
 
 // What the visitor can touch comes first; scenery waits until the page is idle.
-startTheme();
 cutSheets();
 startMotion();
 startCarousel();

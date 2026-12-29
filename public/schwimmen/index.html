@@ -3,22 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fdf7ef">
-<script>(function(d){var t;try{t=localStorage.getItem("schwimmen-theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"noche":"dia")})(document.documentElement)</script>
+<meta name="theme-color" content="#283489">
 <title>Schwimmen | Escuela de natación en Guatemala</title>
 <link rel="icon" href="icon.webp">
-<link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/paper.css">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/scenery.css">
 <link rel="stylesheet" href="css/levels.css">
+<link rel="stylesheet" href="css/theme.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap"></noscript>
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/sheets.js">
-<link rel="modulepreload" href="js/theme.js">
 <link rel="modulepreload" href="js/motion.js">
 <link rel="modulepreload" href="js/carousel.js">
 <link rel="modulepreload" href="js/inquiry.js">
@@ -40,7 +38,6 @@
 <header class="header" id="inicio">
   <div class="bound header-inner">
     <a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="35" height="46">SCHWIMMEN</a>
-    <button class="theme" type="button" aria-label="Cambiar a modo noche"><span><svg class="moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 3A13.500 13.500 0 1 0 29 21A11 11 0 0 1 20 3Z" fill="#fcee04" stroke="#322882" stroke-width="2.500" stroke-linejoin="round"/><path d="M26 6l1 2.600 2.600 1-2.600 1-1 2.600-1-2.600-2.600-1 2.600-1z" fill="#df0815"/></svg><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fcee04" stroke-width="3.500" stroke-linecap="round"><path d="M16 1.500v5" transform="rotate(0 16 16)"/><path d="M16 1.500v5" transform="rotate(45 16 16)"/><path d="M16 1.500v5" transform="rotate(90 16 16)"/><path d="M16 1.500v5" transform="rotate(135 16 16)"/><path d="M16 1.500v5" transform="rotate(180 16 16)"/><path d="M16 1.500v5" transform="rotate(225 16 16)"/><path d="M16 1.500v5" transform="rotate(270 16 16)"/><path d="M16 1.500v5" transform="rotate(315 16 16)"/></g><circle cx="16" cy="16" r="7" fill="#fcee04" stroke="#df0815" stroke-width="2.500"/></svg></span></button>
     <button class="menu" type="button" aria-controls="main-nav" aria-expanded="false">Menú</button>
     <nav class="nav" id="main-nav" aria-label="Principal">
       <a href="#programas">Programas</a><a href="#niveles">Niveles</a><a href="#sedes">Sedes</a>
@@ -119,8 +116,7 @@
       <article class="card location-card"><svg class="hook" viewBox="0 0 150 40" aria-hidden="true" focusable="false"><path d="M8 38L75 7L142 38" fill="none" stroke="#322882" stroke-width="2.5"/><circle cx="75" cy="7" r="6.500" fill="#df0815" stroke="#fffdf6" stroke-width="2"/></svg><h3>Zona 15</h3><p>14 avenida A 3-61, colonia Tecún Umán.</p><button class="sub-action" type="button" data-consult data-site="zona15">Consultar esta sede →</button></article>
       <article class="card location-card"><svg class="hook" viewBox="0 0 150 40" aria-hidden="true" focusable="false"><path d="M8 38L75 7L142 38" fill="none" stroke="#322882" stroke-width="2.5"/><circle cx="75" cy="7" r="6.500" fill="#df0815" stroke="#fffdf6" stroke-width="2"/></svg><h3>Carretera a El Salvador</h3><div><p class="eyebrow">Pronto cerca de ti</p></div><button class="sub-action" type="button" data-consult data-site="carretera">Avísame cuando abra →</button></article>
     </div>
-    <div class="reef reef-sites" aria-hidden="true"><div class="grove left"><svg class="green sway" style="width:74px;height:89px;left:14px;bottom:0px"><use href="#reef-branch"/></svg><svg class="pink sway" style="width:62px;height:74px;left:72px;bottom:0px"><use href="#reef-anemone"/></svg><svg class="" style="width:205px;height:98px;left:-26px;bottom:-10px"><use href="#reef-sand"/></svg><svg class="yellow" style="width:30px;height:36px;left:6px;bottom:2px"><use href="#reef-starfish"/></svg><svg class="yellow sway wide" style="width:70px;height:84px;left:132px;bottom:0px"><use href="#reef-fan"/></svg></div><div class="grove right"><svg class="pink sway" style="width:58px;height:70px;right:12px;bottom:0px"><use href="#reef-tubes"/></svg><svg class="yellow sway" style="width:80px;height:96px;right:54px;bottom:0px"><use href="#reef-fan"/></svg><svg class="" style="width:205px;height:98px;right:-26px;bottom:-10px"><use href="#reef-sand"/></svg><svg class="green sway wide" style="width:56px;height:67px;right:122px;bottom:0px"><use href="#reef-kelp"/></svg><svg class="pink" style="width:28px;height:34px;right:84px;bottom:2px"><use href="#reef-shell"/></svg></div></div>
-  </section>
+    </section>
   <footer class="footer">
     <div class="bound footer-inner">
       <div><a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="35" height="46">SCHWIMMEN</a><p>Escuela de natación · Guatemala</p></div>

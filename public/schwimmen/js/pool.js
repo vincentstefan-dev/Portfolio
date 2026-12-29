@@ -1,14 +1,30 @@
-// Live pool light: the borders between slowly drifting cells, bent by a gentle swell.
+// The pool: the school's mosaic seen through moving water. The tiles are shifted in thin slices, first
+// sideways and then up and down, which bends their lines the way water does. On top goes the pool light:
+// the borders between slowly drifting cells, bent by a gentle swell.
 import { animate, now } from './clock.js';
 
-export function drawRipples(canvas) {
+const TILES = 13; // tiles across the picture before it repeats
+
+export function drawPool(canvas, mosaic) {
   const context = canvas.getContext('2d', { alpha:false });
   if (!context) return false;
   const layers = [
-    { size:1, speed:.55, drift:[9, 4], seed:3, strokes:[[26, .05], [18, .07], [11, .1], [6, .2], [3, .62]] },
-    { size:.62, speed:.75, drift:[-7, 5], seed:11, strokes:[[10, .06], [5, .12], [2.2, .3]] },
+    { size:1, speed:.55, drift:[9, 4], seed:3, strokes:[[9, .13], [3, .42]] },
+    { size:.62, speed:.75, drift:[-7, 5], seed:11, strokes:[[2.4, .22]] },
   ];
   let width = 0, height = 0, ratio = 1, unit = 150;
+  const floor = document.createElement('canvas'), bent = document.createElement('canvas'); // still tiles, and tiles bent sideways
+  const MARGIN = 14;
+  const patches = ['8,26,110,.34', '190,235,255,.3'].map(color => { // painted once, small, and enlarged when used
+    const patch = document.createElement('canvas');
+    patch.width = patch.height = 64;
+    const paint = patch.getContext('2d'), glow = paint.createRadialGradient(32, 32, 0, 32, 32, 32);
+    glow.addColorStop(0, `rgba(${color})`);
+    glow.addColorStop(1, `rgba(${color.replace(/[^,]+$/, '0')})`);
+    paint.fillStyle = glow;
+    paint.fillRect(0, 0, 64, 64);
+    return patch;
+  });
 
   // Neighbours from nearest to farthest, so most far ones can be skipped.
   const around = [];
@@ -84,18 +100,38 @@ export function drawRipples(canvas) {
     return [path, knots];
   }
 
+  function lay() {
+    const margin = MARGIN * ratio, tile = (innerWidth <= 700 ? 27 : 36) * ratio;
+    floor.width = bent.width = Math.ceil(canvas.width + margin * 2);
+    floor.height = bent.height = Math.ceil(canvas.height + margin * 2);
+    const paint = floor.getContext('2d'), pattern = paint.createPattern(mosaic, 'repeat');
+    const size = tile * TILES / mosaic.width;
+    paint.scale(size, size);
+    paint.fillStyle = pattern;
+    paint.fillRect(0, 0, floor.width / size, floor.height / size);
+  }
+
+  function refract(time) {
+    const margin = MARGIN * ratio, wave = unit * ratio, slice = 3, side = bent.getContext('2d');
+    const { width:w, height:h } = floor;
+    for (let y = 0; y < h; y += slice) {
+      const shift = (Math.sin(y / wave * 7.5 + time * 1.5) * .55 + Math.sin(y / wave * 3.1 - time * .9) * .45) * margin * .62;
+      side.drawImage(floor, 0, y, w, slice, shift, y, w, slice);
+    }
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    for (let x = 0; x < canvas.width; x += slice) {
+      const shift = (Math.sin(x / wave * 6.1 - time * 1.2) * .5 + Math.sin(x / wave * 2.7 + time * .8) * .5) * margin * .62;
+      context.drawImage(bent, x + margin, margin + shift, slice, canvas.height, x, 0, slice, canvas.height);
+    }
+  }
+
   function draw(time) {
     time += 8;
+    refract(time);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.fillStyle = '#09bce7';
-    context.fillRect(0, 0, width, height);
-    for (let i = 0; i < 4; i++) { // slow, deeper patches
-      const x = width * (.5 + .5 * Math.sin(time * .11 + i * 1.9)), y = height * (.5 + .5 * Math.cos(time * .13 + i * 2.6));
-      const deep = context.createRadialGradient(x, y, 0, x, y, unit * 2.6);
-      deep.addColorStop(0, '#0596cf66');
-      deep.addColorStop(1, '#0596cf00');
-      context.fillStyle = deep;
-      context.fillRect(0, 0, width, height);
+    for (let i = 0; i < 4; i++) { // wide patches of shade and sunlight that wander over the floor
+      const x = width * (.5 + .55 * Math.sin(time * .13 + i * 1.9)), y = height * (.5 + .5 * Math.cos(time * .16 + i * 2.6)), reach = unit * 2.4;
+      context.drawImage(patches[i % 2], x - reach, y - reach, reach * 2, reach * 2);
     }
     context.lineCap = context.lineJoin = 'round';
     for (const layer of layers) {
@@ -114,10 +150,11 @@ export function drawRipples(canvas) {
     height = canvas.clientHeight;
     if (!width || !height) return;
     const narrow = innerWidth <= 700;
-    ratio = narrow ? .8 : .6; // enlarged by the browser: softer light and much less work
+    ratio = narrow ? 1 : .8; // slightly soft, as things look under water, and less work
     unit = narrow ? 105 : 150;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
+    lay();
     draw(now());
   }).observe(canvas);
   animate(canvas, draw, 2);
