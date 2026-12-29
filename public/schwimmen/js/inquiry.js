@@ -4,16 +4,24 @@ export function startInquiry() {
   const program = dialog.querySelector('[name=program]');
   const site = dialog.querySelector('[name=site]');
   const draft = dialog.querySelector('[data-draft]');
+  const whatsapp = dialog.querySelector('[data-whatsapp]');
+  const number = dialog.dataset.whatsappNumber;
+  const hasWhatsApp = /^\d{8,15}$/.test(number || '');
+  whatsapp.hidden = !hasWhatsApp;
+  dialog.querySelector('.dialog-note').hidden = hasWhatsApp;
   let level = '';
   const render = () => {
-    if (site.value === 'carretera') { // not open yet: ask to be told
+    if (site.value === 'carretera') {
       draft.textContent = 'Hola, Schwimmen. Quisiera que me avisen cuando abra la sede de Carretera a El Salvador. ¡Gracias!';
-      return;
+    } else {
+      const branch = site.value ? ' en la sede de ' + site.selectedOptions[0].textContent : '';
+      const request = program.value === 'orientacion' ? 'recibir orientación para elegir una clase de natación' :
+        'consultar los horarios, precios y cupos de ' + program.selectedOptions[0].textContent + (level && program.value === 'niveles' ? ', nivel ' + level : '');
+      draft.textContent = 'Hola, Schwimmen. Quisiera ' + request + branch + '. ¡Gracias!';
     }
-    const branch = site.value ? ' en la sede de ' + site.selectedOptions[0].textContent : '';
-    const request = program.value === 'orientacion' ? 'recibir orientación para elegir una clase de natación' :
-      'consultar los horarios, precios y cupos de ' + program.selectedOptions[0].textContent + (level && program.value === 'niveles' ? ', nivel ' + level : '');
-    draft.textContent = 'Hola, Schwimmen. Quisiera ' + request + branch + '. ¡Gracias!';
+    if (hasWhatsApp) {
+      whatsapp.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(draft.textContent);
+    }
   };
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-consult]');

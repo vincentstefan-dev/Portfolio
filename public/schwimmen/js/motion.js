@@ -27,11 +27,11 @@ export function startMotion() {
     target.classList.remove('waiting');
     if (!paused()) target.classList.add('unfold');
   }), { threshold:.15 });
-  document.querySelectorAll('.card').forEach(card => {
-    card.classList.add('waiting');
-    popup.observe(card);
+  document.querySelectorAll('.card:not(.level),[data-unfold]').forEach(piece => {
+    piece.classList.add('waiting');
+    popup.observe(piece);
   });
   document.addEventListener('animationend', ({ target, animationName }) => {
-    if (animationName === 'unfold') target.classList.remove('unfold');
+    if (['unfold','level-pull-tab','ticket-rise'].includes(animationName)) target.classList.remove('unfold');
   });
 }

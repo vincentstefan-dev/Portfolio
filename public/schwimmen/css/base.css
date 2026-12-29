@@ -78,7 +78,6 @@ button { cursor:pointer; }
 .program-card + .program-card { --sheet:var(--soft-red); }
 .locations { padding-block:clamp(28px,5.5vw,66px) clamp(25px,4vw,48px); }
 .locations h2 { margin-bottom:8px; }
-.locations .intro { margin-bottom:16px; color:var(--muted); }
 .location-card { --sheet:var(--paper); }
 .footer { border-top:1px solid var(--line); }
 .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:11px 22px; padding-block:20px 28px; }
@@ -90,7 +89,7 @@ button { cursor:pointer; }
 .dialog::backdrop { background:#3228828c; }
 .dialog-header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
 .dialog-header h2 { font-size:clamp(20px,5.6vw,25px); }
-.close { min-width:40px; min-height:40px; border:1px solid var(--line); border-radius:50%; background:var(--lavender); color:var(--title); }
+.close { min-width:40px; min-height:40px; border:1px solid var(--line); border-radius:50%; background-color:var(--lavender); color:var(--title); }
 .dialog label { display:block; font-weight:bold; margin-top:10px; }
 .dialog select { display:block; width:100%; min-height:42px; border:1px solid var(--line); border-radius:8px; background:var(--aqua); color:var(--title); padding:5px 8px; }
 .message { background:var(--mist); border-radius:10px; padding:9px 12px; margin:12px 0; }

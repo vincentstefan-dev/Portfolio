@@ -92,12 +92,13 @@ export function startLevels() {
   }
 
   function choose(index) {
+    const same = index === current;
     stops.forEach((stop, k) => stop.setAttribute('aria-pressed', String(k === index)));
     panels.forEach((panel, k) => {
       panel.hidden = k !== index;
-      if (k === index && !panel.classList.contains('waiting') && !paused()) panel.classList.add('unfold');
+      if (panel.hidden) panel.classList.remove('unfold');
+      else if (!same && !paused()) panel.classList.add('unfold');
     });
-    const same = index === current;
     current = index;
     if (paused()) { // no swimming while paused: be there at once
       place = moorings[index];

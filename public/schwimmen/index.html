@@ -12,6 +12,11 @@
 <link rel="stylesheet" href="css/scenery.css">
 <link rel="stylesheet" href="css/levels.css">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/methodology.css">
+<link rel="stylesheet" href="css/locations.css">
+<link rel="stylesheet" href="css/faq.css">
+<link rel="stylesheet" href="css/families.css">
+<link rel="stylesheet" href="css/first-swim.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap"></noscript>
@@ -34,13 +39,13 @@
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="grain" width="128" height="128" patternUnits="userSpaceOnUse"><image href="img/grain.webp" width="128" height="128"/></pattern></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="grain" width="128" height="128" patternUnits="userSpaceOnUse"><image href="img/grain.webp" width="128" height="128"/></pattern><pattern id="pressed-paper" width="150" height="150" patternUnits="userSpaceOnUse"><image href="img/pressed-paper.webp" width="150" height="150"/></pattern></defs></svg>
 <header class="header" id="inicio">
   <div class="bound header-inner">
     <a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="35" height="46">SCHWIMMEN</a>
     <button class="menu" type="button" aria-controls="main-nav" aria-expanded="false">Menú</button>
     <nav class="nav" id="main-nav" aria-label="Principal">
-      <a href="#programas">Programas</a><a href="#niveles">Niveles</a><a href="#sedes">Sedes</a>
+      <a href="#programas">Programas</a><a href="#niveles">Niveles</a><a href="#metodologia">Metodología</a><a href="#sedes">Sedes</a>
     </nav>
     <button class="action" type="button" data-consult><span class="long">Consultar por</span> WhatsApp <span aria-hidden="true">↗</span></button>
   </div>
@@ -61,7 +66,7 @@
       <figure class="hero-photo" role="region" aria-roledescription="carrusel" aria-label="Fotos de Schwimmen">
         <div class="slides" tabindex="0">
           <div class="slide" role="group" aria-label="1 de 4"><img src="img/photo-800.webp" srcset="img/photo-480.webp 480w, img/photo-800.webp 800w, img/photo-1080.webp 1080w" sizes="(max-width:700px) calc(100vw - 30px), (max-width:1166px) 46vw, 530px" width="4" height="3" alt="Imagen ilustrativa de una persona adulta con un bebé en la piscina" fetchpriority="high"></div>
-          <div class="slide" role="group" aria-label="2 de 4"><img data-srcset="img/piscina-480.webp 480w, img/piscina-720.webp 720w" sizes="(max-width:700px) calc(100vw - 30px), (max-width:1166px) 46vw, 530px" width="4" height="3" alt="Vista a lo largo de la piscina techada de Schwimmen, con banderines y carriles" decoding="async"></div>
+          <div class="slide" role="group" aria-label="2 de 4"><img data-srcset="img/piscina-480.webp 480w, img/piscina-800.webp 800w, img/piscina-990.webp 990w" sizes="(max-width:700px) calc(100vw - 30px), (max-width:1166px) 46vw, 530px" width="4" height="3" alt="Piscina techada de Schwimmen vacía, con la bandera de Guatemala, banderines y carriles al fondo" decoding="async"></div>
           <div class="slide" role="group" aria-label="3 de 4"><img data-srcset="img/practica-480.webp 480w, img/practica-800.webp 800w, img/practica-1080.webp 1080w" sizes="(max-width:700px) calc(100vw - 30px), (max-width:1166px) 46vw, 530px" width="4" height="3" alt="Grupo practicando un ejercicio con una tabla dentro de la piscina" decoding="async"></div>
           <div class="slide" role="group" aria-label="4 de 4"><img data-srcset="img/equipo-480.webp 480w, img/equipo-720.webp 720w" sizes="(max-width:700px) calc(100vw - 30px), (max-width:1166px) 46vw, 530px" width="4" height="3" alt="Grupo conversando dentro de la piscina durante una práctica" decoding="async"></div>
         </div>
@@ -103,18 +108,144 @@
       <article class="card level level-avanzado"><p class="eyebrow">Tercer nivel</p><h3>Avanzado</h3><p>Técnica: perfeccionar los estilos y ganar resistencia.</p><button class="sub-action" type="button" data-consult="niveles" data-level="avanzado">Consultar este nivel →</button></article>
     </div>
     </section>
+  <section class="bound methodology" id="metodologia" aria-labelledby="methodology-title">
+    <div class="card methodology-sheet">
+      <div class="methodology-heading">
+        <p class="methodology-kicker">Así aprendemos en Schwimmen</p>
+        <h2 id="methodology-title">Cada chapuzón,<br>un pequeño logro.</h2>
+        <div class="brand-line short" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="methodology-grid">
+        <div class="methodology-album" aria-label="Momentos en la piscina de Schwimmen">
+          <figure class="scrapbook-print methodology-print-main">
+            <img src="img/practica-800.webp" srcset="img/practica-480.webp 480w, img/practica-800.webp 800w, img/practica-1080.webp 1080w" sizes="(max-width:760px) 80vw, 460px" width="800" height="600" alt="Grupo realizando una práctica acuática con una tabla" loading="lazy" decoding="async">
+            <figcaption>Aprendemos en el agua</figcaption>
+          </figure>
+          <figure class="scrapbook-print methodology-print-small">
+            <img src="img/equipo-480.webp" srcset="img/equipo-480.webp 480w, img/equipo-720.webp 720w" sizes="(max-width:760px) 44vw, 210px" width="480" height="360" alt="Grupo compartiendo un momento durante una práctica en la piscina" loading="lazy" decoding="async">
+            <figcaption>Juntos, paso a paso</figcaption>
+          </figure>
+          <img class="methodology-mascot" src="img/toon-foca-saludando.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
+        <div class="methodology-copy">
+          <p class="methodology-lead">Desde el primer contacto con el agua hasta aprender a nadar con soltura, acompañamos cada etapa del aprendizaje.</p>
+          <ul class="methodology-points">
+            <li><span class="methodology-mark" aria-hidden="true"></span><div><h3>Confianza en el agua</h3><p>Los primeros ejercicios ayudan a familiarizarse con el agua, a su propio ritmo.</p></div></li>
+            <li><span class="methodology-mark" aria-hidden="true"></span><div><h3>Aprendizaje progresivo</h3><p>Cada nivel desarrolla nuevas habilidades, desde la flotación hasta la técnica de nado.</p></div></li>
+            <li><span class="methodology-mark" aria-hidden="true"></span><div><h3>Acompañamiento</h3><p>En Baby Schwimmen, mamá o papá comparte los primeros descubrimientos en la piscina.</p></div></li>
+          </ul>
+          <button class="action action-accent methodology-action" type="button" data-consult="orientacion">Encuentra el programa adecuado <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <div class="location-footer">
   <div class="waves" aria-hidden="true"><div><img class="wave-distant" src="img/wave-distant.webp" alt="" loading="lazy" decoding="async"><img class="wave-light" src="img/wave-light.webp" alt="" loading="lazy" decoding="async"><img class="wave-medium" src="img/wave-medium.webp" alt="" loading="lazy" decoding="async"><img class="wave-dark" src="img/wave-dark.webp" alt="" loading="lazy" decoding="async"><img class="wave-chip" src="img/wave-chip.webp" alt="" loading="lazy" decoding="async"></div></div>
   <section class="bound locations" id="sedes" aria-labelledby="locations-title">
     <h2 id="locations-title">Encuentra tu sede</h2>
     <div class="brand-line short" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="intro">Consulta los programas y horarios de la sede que prefieras.</p>
-    <div class="grid-two">
-      <article class="card location-card"><svg class="hook" viewBox="0 0 150 40" aria-hidden="true" focusable="false"><path d="M8 38L75 7L142 38" fill="none" stroke="#322882" stroke-width="2.5"/><circle cx="75" cy="7" r="6.500" fill="#df0815" stroke="#fffdf6" stroke-width="2"/></svg><h3>Zona 15</h3><p>14 avenida A 3-61, colonia Tecún Umán.</p><button class="sub-action" type="button" data-consult data-site="zona15">Consultar esta sede →</button></article>
-      <article class="card location-card"><svg class="hook" viewBox="0 0 150 40" aria-hidden="true" focusable="false"><path d="M8 38L75 7L142 38" fill="none" stroke="#322882" stroke-width="2.5"/><circle cx="75" cy="7" r="6.500" fill="#df0815" stroke="#fffdf6" stroke-width="2"/></svg><h3>Carretera a El Salvador</h3><div><p class="eyebrow">Pronto cerca de ti</p></div><button class="sub-action" type="button" data-consult data-site="carretera">Avísame cuando abra →</button></article>
+    <article class="card location-feature" aria-labelledby="zona15-title">
+      <figure class="scrapbook-print location-photo">
+        <img src="img/piscina-800.webp"
+             srcset="img/piscina-480.webp 480w, img/piscina-800.webp 800w, img/piscina-990.webp 990w"
+             sizes="(max-width:760px) calc(100vw - 90px), (max-width:1166px) 50vw, 615px"
+             width="990" height="742" alt="Piscina techada con carriles, banderines y la bandera de Guatemala"
+             loading="lazy" decoding="async">
+        <figcaption>Piscina Schwimmen · Zona 15</figcaption>
+      </figure>
+      <div class="location-copy">
+        <h3 id="zona15-title">Conoce la piscina de Zona 15</h3>
+        <p>14 avenida A 3-61, colonia Tecún Umán, zona 15, Ciudad de Guatemala.</p>
+        <div class="actions location-actions">
+          <button class="action action-accent" type="button" data-consult data-site="zona15">Consultar esta sede <span aria-hidden="true">↗</span></button>
+          <a class="sub-action" href="https://www.google.com/maps/dir/?api=1&amp;destination=14%20avenida%20A%203-61%2C%20colonia%20Tec%C3%BAn%20Um%C3%A1n%2C%20zona%2015%2C%20Ciudad%20de%20Guatemala">Cómo llegar <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card location-card location-opening">
+      <svg class="hook" viewBox="0 0 150 40" aria-hidden="true" focusable="false">
+        <path d="M8 38L75 7L142 38" fill="none" stroke="#322882" stroke-width="2.5"/>
+        <circle cx="75" cy="7" r="6.5" fill="#df0815" stroke="#fffdf6" stroke-width="2"/>
+      </svg>
+      <div>
+        <h3>Carretera a El Salvador</h3>
+        <p>Próxima apertura</p>
+      </div>
+      <button class="sub-action" type="button" data-consult data-site="carretera">Avísame cuando abra <span aria-hidden="true">→</span></button>
+    </article>
+  </section>
+  <section class="bound faq" id="preguntas-frecuentes" aria-labelledby="faq-title">
+    <div class="card faq-sheet">
+      <div class="faq-heading">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <div class="brand-line short" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Lo que necesitas saber antes de la primera clase de tu peque.</p>
+        <div class="faq-mascot" data-unfold aria-hidden="true">
+          <img src="img/toon-ballena.webp" width="302" height="134" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="faq-content">
+        <div class="faq-questions">
+          <details name="schwimmen-faq" open>
+            <summary><span>¿Desde qué edad puede empezar mi bebé?</span><i aria-hidden="true"></i></summary>
+            <p>Baby Schwimmen empieza a partir de los 6 meses. En clase, tu bebé explora el agua con juegos y a su propio ritmo.</p>
+          </details>
+          <details name="schwimmen-faq">
+            <summary><span>¿Tengo que entrar al agua con mi bebé?</span><i aria-hidden="true"></i></summary>
+            <p>Sí. En Baby Schwimmen, mamá o papá entra al agua para acompañar al bebé durante la clase.</p>
+          </details>
+          <details name="schwimmen-faq">
+            <summary><span>¿Y si mi hijo nunca ha nadado?</span><i aria-hidden="true"></i></summary>
+            <p>Puede empezar en el nivel principiante, donde se familiariza con el agua y practica flotación, respiración y las primeras patadas. Si ya tiene experiencia, puedes <a href="#niveles">explorar el mapa de niveles</a>.</p>
+          </details>
+          <details name="schwimmen-faq">
+            <summary><span>¿Qué debemos llevar a la primera clase?</span><i aria-hidden="true"></i></summary>
+            <p>Prepara traje de baño, toalla y una muda de ropa. Si vas a entrar con tu bebé, lleva también tu traje de baño. Consulta con la sede qué tipo de pañal de natación o equipo necesita tu peque.</p>
+          </details>
+          <details name="schwimmen-faq">
+            <summary><span>¿Cómo consulto horarios, precios y cupos?</span><i aria-hidden="true"></i></summary>
+            <p>Abre la consulta por WhatsApp y selecciona el programa y la sede que te interesan. Si todavía tienes dudas, elige «Necesito orientación» y cuéntanos la edad de tu peque y si ya ha tomado clases.</p>
+          </details>
+        </div>
+        <button class="action action-accent faq-action" type="button" data-consult="orientacion">Consulta por WhatsApp <span aria-hidden="true">↗</span></button>
+      </div>
     </div>
-    </section>
+  </section>
+  <section class="bound families" id="familias" aria-labelledby="families-title">
+    <div class="card families-sheet">
+      <h2 id="families-title">Familias Schwimmen</h2>
+      <div class="brand-line short" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="families-intro">Próximamente compartiremos historias de nuestras familias.</p>
+      <div class="families-postcards">
+        <article class="family-postcard">
+          <h3>Su primera clase</h3>
+          <p>Un espacio para contar cómo vivió una familia su primera clase de Baby Schwimmen.</p>
+        </article>
+        <article class="family-postcard">
+          <h3>Confianza en el agua</h3>
+          <p>Un espacio para la historia de un peque que fue ganando confianza en la piscina.</p>
+        </article>
+        <article class="family-postcard">
+          <h3>Un logro en la piscina</h3>
+          <p>Un espacio para recordar un momento en que una familia notó el progreso de su peque.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="bound first-swim" id="primer-chapuzon" aria-labelledby="first-swim-title">
+    <div class="card first-swim-sheet">
+      <div class="first-swim-pocket">
+        <div class="first-swim-ticket" data-unfold>
+          <h2 id="first-swim-title">¿Listos para el primer chapuzón?</h2>
+          <p>Cuéntanos la edad de tu peque y te ayudamos a elegir su primera clase.</p>
+          <div class="first-swim-stub">
+            <button class="action action-accent" type="button" data-consult="orientacion">Consulta por tu primera clase <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <footer class="footer">
     <div class="bound footer-inner">
       <div><a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="35" height="46">SCHWIMMEN</a><p>Escuela de natación · Guatemala</p></div>
@@ -123,11 +254,12 @@
   </footer>
 </div>
 </div>
-<dialog class="dialog" aria-labelledby="inquiry-title">
+<dialog class="dialog" aria-labelledby="inquiry-title" data-whatsapp-number="50223692951">
   <div class="dialog-header"><h2 id="inquiry-title">Consulta por WhatsApp</h2><button class="close" type="button" aria-label="Cerrar">×</button></div>
   <label>Programa<select name="program"><option value="baby">Baby Schwimmen</option><option value="niveles">Natación por niveles</option><option value="orientacion">Necesito orientación</option></select></label>
   <label>Sede de preferencia<select name="site"><option value="">Sin preferencia</option><option value="zona15">Zona 15</option><option value="carretera">Carretera a El Salvador (pronto)</option></select></label>
   <div class="message"><strong>Vista previa del mensaje</strong><p data-draft aria-live="polite"></p></div>
+  <a class="action" data-whatsapp target="_blank" rel="noopener" hidden>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
   <p class="dialog-note">Vista previa del mockup. No se envían mensajes.</p>
 </dialog>
 </body>

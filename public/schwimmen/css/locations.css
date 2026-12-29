@@ -1,0 +1,33 @@
+/* The Zona 15 pool photo uses the same taped print as Metodología. */
+.location-feature {
+  --sheet:#373d78;
+  --edge:#8797cc;
+  --title:#fff0c9;
+  --text:#fff5e0;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,4vw,48px);
+  margin-top:clamp(22px,3vw,34px);
+  padding:clamp(22px,4vw,45px);
+}
+.location-photo { transform:rotate(-1.5deg); }
+.location-copy { min-width:0; }
+.location-copy h3 { font-size:clamp(25px,3vw,38px); text-wrap:balance; }
+.location-copy p { margin-block:12px 0; }
+.location-actions .action { text-align:center; }
+.location-opening {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 24px;
+  margin-top:50px;
+}
+.location-opening .hook circle { fill:var(--red); }
+.location-opening p { margin-block:6px 0; }
+
+@media(max-width:760px) {
+  .location-feature { grid-template-columns:minmax(0,1fr); }
+}

@@ -20,10 +20,33 @@
 .stop .host-seat { bottom:0; }
 .pennant { position:absolute; right:-14px; bottom:88px; width:50px; overflow:visible; filter:var(--shadow); }
 .pennant text { font:400 15px "Alfa Slab One",Rockwell,serif; }
-.stop-name { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); white-space:nowrap; padding:5px 13px; border-radius:18px; background:var(--paper); font:600 18px/1.15 "Barlow Semi Condensed",Arial,sans-serif; box-shadow:2px 3px 1px #3c281430; transition:background .2s; }
-.stop[aria-pressed=true] .stop-name { background:var(--yellow); color:var(--ink); }
+.stop-name { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); white-space:nowrap; padding:5px 13px; border-radius:18px; background-color:var(--paper); font:600 18px/1.15 "Barlow Semi Condensed",Arial,sans-serif; box-shadow:2px 3px 1px #3c281430; transition:background .2s; }
+.stop[aria-pressed=true] .stop-name { background-color:var(--yellow); color:var(--ink); }
 .guide { position:absolute; left:0; top:0; z-index:1; pointer-events:none; will-change:transform; }
 .level-panels { display:grid; gap:16px; margin-top:22px; }
+.map.ready + .level-panels {
+  position:relative;
+  isolation:isolate;
+  margin-top:-3px;
+  padding-top:7px;
+}
+/* The fixed shadow at the mouth of the paper pocket stays put as the card slides. */
+.map.ready + .level-panels::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:1px 9px auto;
+  height:10px;
+  border-radius:50%;
+  background:linear-gradient(#101943c9,#10194300);
+  pointer-events:none;
+}
+.level.unfold { animation:level-pull-tab .42s cubic-bezier(.2,.72,.26,1) both; }
+.level.unfold:focus-within { animation-duration:1ms; }
+@keyframes level-pull-tab {
+  from { transform:translateY(-100%); clip-path:inset(100% -12px -14px); }
+  to { transform:translateY(0); clip-path:inset(0 -12px -14px); }
+}
 .level { --sheet:var(--soft-yellow); }
 .level-intermedio,.level-avanzado { --sheet:var(--soft-red); }
 .level .eyebrow { margin:0 0 10px; }

@@ -1,0 +1,70 @@
+.families { padding-bottom:clamp(38px,6vw,72px); }
+.families-sheet {
+  --sheet:#304780;
+  --edge:#8797cc;
+  --title:#fff0c9;
+  --text:#fff5e0;
+  isolation:isolate;
+  padding:clamp(22px,4vw,48px);
+  color:var(--text);
+}
+.families-sheet .brand-line.short { margin:13px 0; }
+.families-intro { font-size:clamp(17px,1.5vw,20px); }
+.families-postcards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.4vw,28px);
+  margin-top:clamp(30px,4vw,48px);
+}
+.family-postcard {
+  --title:#283489;
+  --text:#272d4f;
+  --postcard:#f5e9cf;
+  --tape:var(--yellow);
+  --tilt:-1.6deg;
+  position:relative;
+  padding:24px clamp(15px,2vw,24px) 20px;
+  border:1px solid #fff5dc;
+  border-radius:4px 7px 5px 4px;
+  background:var(--grain),var(--postcard);
+  box-shadow:3px 4px 0 #18235068,5px 7px 9px #111b4055;
+  transform:rotate(var(--tilt));
+}
+.family-postcard:nth-child(2) {
+  --postcard:#e1eaf9;
+  --tape:#a8d9e5;
+  --tilt:1.2deg;
+}
+.family-postcard:nth-child(3) {
+  --postcard:#f3e5e4;
+  --tape:#e8a4ab;
+  --tilt:-1deg;
+}
+.family-postcard::before {
+  content:"";
+  position:absolute;
+  top:-11px;
+  left:50%;
+  width:clamp(65px,36%,108px);
+  height:22px;
+  transform:translateX(-50%) rotate(-5deg);
+  pointer-events:none;
+  background:var(--pressed-paper) center / 150px 150px,var(--tape);
+  clip-path:polygon(0 0,98% 4%,100% 32%,97% 60%,100% 100%,2% 96%,0 74%,3% 43%);
+}
+.families-sheet .family-postcard h3 { font-size:clamp(20px,2.2vw,27px); text-shadow:none; }
+.family-postcard p { margin-block:9px 0; }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .family-postcard { transition:transform .24s ease-out,box-shadow .24s ease-out; }
+  body:not(.motion-paused) .family-postcard:hover {
+    transform:translateY(-5px) rotate(0);
+    box-shadow:4px 7px 0 #18235050,7px 11px 14px #111b4065;
+  }
+}
+@media (max-width:760px) {
+  .families-postcards {
+    grid-template-columns:minmax(0,1fr);
+    gap:25px;
+  }
+}

@@ -35,3 +35,13 @@
 .long { margin-right:-4px; }
 /* See-through waves, so the reef pattern continues behind them. */
 .waves { opacity:.24; }
+
+/* Coral paper accents echo the warm tones in the reef pattern. */
+.action-accent {
+  --sheet:#e8a4ab;
+  --edge:#283489;
+  color:#202861;
+  box-shadow:inset 0 0 0 2px var(--edge);
+}
+.action-accent:hover { --sheet:#f2b9be; }
+.cut .action-accent { box-shadow:none; }
