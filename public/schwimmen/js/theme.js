@@ -1,6 +1,6 @@
 // Day and night. The page starts with the visitor's last choice, or with what their device prefers
 // (a short script in index.html sets that before anything is painted). The button switches and remembers.
-const COLORS = { dia:'#fcf8ed', noche:'#2a3169' }; // the browser bar around the page
+const COLORS = { dia:'#fdf7ef', noche:'#2a3169' }; // the browser bar around the page
 
 export function startTheme() {
   const root = document.documentElement;

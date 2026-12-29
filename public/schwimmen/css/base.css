@@ -1,8 +1,8 @@
 /* Layout, type and colour. */
 :root {
   color-scheme:light;
-  --navy:#322882; --ink:#000000; --blue:#2faae0; --pool:#09bce7; --yellow:#fcee04;
-  --red:#df0815; --white:#ffffff;
+  --navy:#322882; --pool:#09bce7;
+  --white:#ffffff;
   --muted:var(--title);
   font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;
   color:var(--text); background:var(--page);

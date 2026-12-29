@@ -1,6 +1,6 @@
 /* ---------- Paper look: light from the upper left, so every shadow falls right and down ---------- */
 :root { --grain:url(../img/grain.webp); --shadow:drop-shadow(3px 4px 2px #3c281438); }
-body { background:var(--stars),var(--grain),var(--page); }
+body { background:var(--scatter),var(--grain),var(--page); }
 .header,.action,.nav a,.menu,.motion,.eyebrow,.card { position:relative; }
 .header { z-index:4; }
 .nav a { display:inline-block; }
