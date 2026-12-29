@@ -4,6 +4,7 @@ import { startCarousel } from './carousel.js';
 import { startInquiry } from './inquiry.js';
 import { startHosts } from './hosts.js';
 import { startLevels } from './levels.js';
+import { startSpeech } from './speech.js';
 import { startCharacters } from './characters.js';
 import { startWater } from './water.js';
 
@@ -22,5 +23,6 @@ startMotion();
 startCarousel();
 startInquiry();
 startLevels();
+startSpeech();
 const whenIdle = window.requestIdleCallback || (task => setTimeout(task, 200));
 whenIdle(() => { startWater(); startHosts(); startCharacters(); }, { timeout:1500 });

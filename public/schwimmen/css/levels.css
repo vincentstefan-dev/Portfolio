@@ -21,8 +21,7 @@
 .pennant text { font:400 15px "Alfa Slab One",Rockwell,serif; }
 .stop-name { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); white-space:nowrap; padding:5px 13px; border-radius:18px; background:var(--edge); font:600 18px/1.15 "Barlow Semi Condensed",Arial,sans-serif; box-shadow:2px 3px 1px #3c281430; transition:background .2s; }
 .stop[aria-pressed=true] .stop-name { background:var(--yellow); color:var(--ink); }
-.boat { position:absolute; left:0; top:0; pointer-events:none; overflow:visible; will-change:transform; }
-.map:not(.ready) .boat { display:none; }
+.guide { position:absolute; left:0; top:0; z-index:1; pointer-events:none; will-change:transform; }
 .level-panels { display:grid; gap:16px; margin-top:22px; }
 .level { --sheet:var(--white); }
 .level .eyebrow { margin:0 0 10px; }
@@ -36,3 +35,35 @@
 .narrow .pennant { width:32px; bottom:66px; right:-7px; }
 .narrow .stop-name { font-size:15px; padding:4px 9px; }
 .lite .pennant { filter:none; }
+/* The orange fish is a paper puppet on a craft stick. */
+.stick { position:absolute; left:50%; bottom:0; width:9px; height:72%; margin-left:-4.500px; border-radius:5px 5px 2px 2px; border:1.500px solid #8a5a26;
+  background:linear-gradient(90deg,#f0cd8e 0 35%,#dfb36c 35% 72%,#c79550 72%); }
+.puppet { position:relative; z-index:1; }
+.narrow .stick { width:7px; margin-left:-3.500px; }
+.guide { transform-origin:50% calc(100% + 20px); }
+.guide .stick { bottom:-20px; height:calc(55% + 20px); }
+.wake { position:absolute; left:50%; bottom:-25px; width:34px; height:11px; margin-left:-17px; border:2.500px solid var(--edge); border-radius:50%; }
+/* Storybook speech bubbles in the brand colours: yellow paper, black crayon and letters, red for what matters.
+   Black on yellow is the strongest pair (17:1). The brand red is only 4:1 on yellow, so words use a deeper red (6:1). */
+.speech { position:absolute; z-index:4; width:max-content; max-width:min(292px,calc(100% - 16px)); padding:19px 25px 21px; pointer-events:none; transform-origin:var(--tail,50%) 112%; animation:speak .45s cubic-bezier(.3,1.8,.5,1); }
+.speech svg { position:absolute; left:0; top:0; z-index:-1; overflow:visible; }
+.speech .paper { fill:var(--yellow); }
+.speech .scribble { fill:none; stroke:var(--white); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; opacity:.5; }
+.speech .line { fill:none; stroke:var(--ink); stroke-width:5; stroke-linejoin:round; }
+.speech .edge { fill:none; stroke:var(--red); stroke-width:12; stroke-linejoin:round; }
+.speech .shade { fill:#3c2814; opacity:.13; }
+.speech .take { animation:take .64s steps(1,end) infinite; }
+.speech .take + .take { animation-delay:-.32s; }
+@keyframes take { 0% { opacity:1; } 50%,100% { opacity:0; } }
+.speech p { margin:0; font:700 20px/1.22 Grandstander,"Baloo 2","Comic Sans MS",cursive; color:var(--ink); }
+.speech b { font-weight:700; color:#b8000d; }
+.word { display:inline-block; white-space:nowrap; }
+.word i { display:inline-block; font-style:normal; opacity:0; transform:rotate(var(--lean)) translateY(var(--hop)); }
+.word .on { opacity:1; animation:hop .3s cubic-bezier(.3,1.9,.5,1); }
+@keyframes hop { from { opacity:0; transform:translateY(-13px) scale(.3) rotate(-25deg); } }
+.speech-full { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@keyframes speak { from { opacity:0; transform:scale(.25) rotate(-14deg); } }
+.motion-paused .take + .take,.lite .take + .take { display:none; }
+.lite .take,.lite .word .on { animation:none; }
+.lite .take { opacity:1; }
+@media(max-width:700px) { .speech { padding:15px 21px 17px; } .speech p.speech-typed { font-size:18px; } }

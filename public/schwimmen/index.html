@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="css/scenery.css">
 <link rel="stylesheet" href="css/levels.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Alfa+Slab+One&amp;family=Grandstander:wght@700&amp;display=swap"></noscript>
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/sheets.js">
 <link rel="modulepreload" href="js/motion.js">
@@ -23,6 +23,9 @@
 <link rel="modulepreload" href="js/hosts.js">
 <link rel="modulepreload" href="js/levels.js">
 <link rel="modulepreload" href="js/curve.js">
+<link rel="modulepreload" href="js/speech.js">
+<link rel="modulepreload" href="js/lines.js">
+<link rel="modulepreload" href="js/bubble.js">
 <link rel="modulepreload" href="js/characters.js">
 <link rel="modulepreload" href="js/water.js">
 <link rel="modulepreload" href="js/clock.js">
@@ -80,7 +83,7 @@
   <section class="bound levels" id="niveles" aria-labelledby="levels-title">
     <h2 id="levels-title">El mapa de niveles</h2>
     <div class="brand-line short" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="intro">Toca una parada y navega hasta ella.</p>
+    <p class="intro">Toca una parada y ¡a nadar!</p>
     <div class="map">
       <svg class="trail" aria-hidden="true" focusable="false"></svg>
       <ol class="stops">
@@ -89,7 +92,7 @@
         <li><button class="stop" type="button" aria-pressed="false"><svg class="island" viewBox="0 0 170 84" aria-hidden="true" focusable="false"><path d="M12 55Q22 33 52 34Q82 22 112 32Q150 32 159 53Q150 73 108 71Q72 79 44 70Q16 71 12 55Z" fill="#3c2814" opacity=".16" transform="translate(4 6)"/><path d="M12 55Q22 33 52 34Q82 22 112 32Q150 32 159 53Q150 73 108 71Q72 79 44 70Q16 71 12 55Z" fill="#fff1a8" stroke="#fffdf6" stroke-width="4"/><path d="M12 55Q16 71 44 70Q72 79 108 71Q150 73 159 53Q140 64 108 61Q72 68 44 60Q22 62 12 55Z" fill="#f3d873"/></svg><span class="host" data-character="tiburon-saludando" data-scale="0.98" aria-hidden="true"><span class="host-seat"></span></span><svg class="pennant" viewBox="0 0 44 74" aria-hidden="true" focusable="false"><path d="M7 72V5" stroke="#000" stroke-width="3.500" stroke-linecap="round"/><path d="M8 6L42 17L8 31Z" fill="#df0815" stroke="#fffdf6" stroke-width="2.500" stroke-linejoin="round"/><text x="17" y="22.500" text-anchor="middle" fill="#fffdf6">3</text></svg><span class="stop-name">Intermedio</span></button></li>
         <li><button class="stop" type="button" aria-pressed="false"><svg class="island" viewBox="0 0 170 84" aria-hidden="true" focusable="false"><path d="M12 55Q22 33 52 34Q82 22 112 32Q150 32 159 53Q150 73 108 71Q72 79 44 70Q16 71 12 55Z" fill="#3c2814" opacity=".16" transform="translate(4 6)"/><path d="M12 55Q22 33 52 34Q82 22 112 32Q150 32 159 53Q150 73 108 71Q72 79 44 70Q16 71 12 55Z" fill="#fff1a8" stroke="#fffdf6" stroke-width="4"/><path d="M12 55Q16 71 44 70Q72 79 108 71Q150 73 159 53Q140 64 108 61Q72 68 44 60Q22 62 12 55Z" fill="#f3d873"/></svg><span class="host" data-character="orca-sonriente" data-scale="0.92" aria-hidden="true"><span class="host-seat"></span></span><svg class="pennant" viewBox="0 0 44 74" aria-hidden="true" focusable="false"><path d="M7 72V5" stroke="#000" stroke-width="3.500" stroke-linecap="round"/><path d="M8 6L42 17L8 31Z" fill="#000" stroke="#fffdf6" stroke-width="2.500" stroke-linejoin="round"/><text x="17" y="22.500" text-anchor="middle" fill="#fcee04">4</text></svg><span class="stop-name">Avanzado</span></button></li>
       </ol>
-      <svg class="boat" viewBox="0 0 80 66" aria-hidden="true" focusable="false"><path d="M39 5L61 41H17Z" fill="#fffdf6" stroke="#322882" stroke-width="2.500" stroke-linejoin="round"/><path d="M39 5V41H17Z" fill="#dfe6f2"/><path d="M3 35L20 60H60L77 35L58 42H22Z" fill="#fffdf6" stroke="#322882" stroke-width="2.500" stroke-linejoin="round"/><path d="M12 48H68L65 52H15Z" fill="#fcee04"/><path d="M15 52H65L62.500 56H17.500Z" fill="#df0815"/><path d="M17.500 56H62.500L60 59.500H20Z" fill="#000"/></svg>
+      <div class="guide" aria-hidden="true"></div>
     </div>
     <!-- Textos de los niveles: borrador, confirmar con Schwimmen. -->
     <div class="level-panels" aria-live="polite">

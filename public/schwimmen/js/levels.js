@@ -1,13 +1,16 @@
-// The level map: tap a stop and the paper boat sails there along the dotted path.
+// The level map: tap a stop and the orange fish swims there along the dotted path.
 import { animate } from './clock.js';
 import { curve, measure } from './curve.js';
+import { onLite } from './quality.js';
+import { createPuppet } from './puppet.js';
 
-// Drawn in map units. stops: where each island sits. route: the boat's path; the marked points are its moorings.
-const WIDE = { width:1100, height:420, boat:72, stops:[[168,288], [432,196], [706,304], [966,196]],
+// Drawn in map units. stops: where each island sits. route: the guide's path; the marked points are its moorings.
+const WIDE = { width:1100, height:420, guide:92, stops:[[168,288], [432,196], [706,304], [966,196]],
   route:[[-60,360], [46,308,1], [178,392], [310,216,1], [440,298], [584,324,1], [712,404], [844,216,1]] };
-const NARROW = { width:360, height:436, boat:42, stops:[[104,138], [276,138], [276,336], [104,336]],
-  route:[[-40,70], [25,148,1], [104,218], [187,148,1], [196,246], [187,346,1], [104,414], [25,346,1]] };
+const NARROW = { width:360, height:474, guide:58, stops:[[104,176], [276,176], [276,374], [104,374]],
+  route:[[-40,108], [25,186,1], [104,256], [187,186,1], [196,284], [187,384,1], [104,452], [25,384,1]] };
 const STEPS = 180;
+const STICK = 20; // how much of the fish's stick shows above the water
 const ease = k => k * k * (3 - 2 * k);
 
 export function startLevels() {
@@ -15,10 +18,12 @@ export function startLevels() {
   const stops = [...map.querySelectorAll('.stop')];
   const panels = [...document.querySelectorAll('.level')];
   const trail = map.querySelector('.trail');
-  const boat = map.querySelector('.boat');
+  const guide = map.querySelector('.guide');
+  const fish = createPuppet(guide);
+  guide.insertAdjacentHTML('afterbegin', '<span class="stick"></span><span class="wake"></span>');
   const paused = () => document.body.classList.contains('motion-paused');
   let layout = null, scale = 1, path, along, moorings = [], dots = [];
-  let current = 0, place = 0, from = 0, began = null, facing = 0, clock = 0;
+  let current = 0, place = 0, from = 0, began = null, facing = 0, heading = 0, lean = 0, clock = 0;
 
   function lay() {
     layout = map.clientWidth < 640 ? NARROW : WIDE;
@@ -45,7 +50,7 @@ export function startLevels() {
       trail.append(dot);
       dots.push({ dot, distance, passed:false });
     }
-    boat.style.width = layout.boat * Math.min(1.4, Math.max(scale, .75)) + 'px';
+    fish.dress('pez-naranja', layout.guide * Math.min(1.4, Math.max(scale, .75)) / .72).then(() => draw(clock));
     place = moorings[current];
     began = null;
     draw(clock);
@@ -61,20 +66,25 @@ export function startLevels() {
   function draw(time) {
     const passed = Math.min(.1, Math.max(0, time - clock));
     clock = time;
-    let target = 0, tilt = Math.sin(time * 2.2) * 4;
+    let target = 0, tilt = Math.sin(time * 1.8) * 2, swimming = false;
     if (began !== null) {
       const goal = moorings[current], length = Math.abs(goal - from);
       const share = Math.min(1, (time - began) / (.7 + length / layout.width * 1.5));
       const before = place;
       place = from + (goal - from) * ease(share);
-      const ahead = at(place)[0] - at(before)[0];
-      target = ahead < -.2 ? 180 : ahead > .2 ? 0 : facing;
-      tilt += Math.sin(time * 9) * 5 * (1 - share);
-      if (share === 1) began = null;
+      const start = at(before), end = at(place), dx = end[0] - start[0], dy = end[1] - start[1];
+      swimming = true;
+      if (Math.abs(dx) > .2) heading = dx < 0 ? 180 : 0;
+      target = heading;
+      tilt = .7 * Math.max(-22, Math.min(22, Math.atan2(dy, Math.abs(dx) || .01) * 180 / Math.PI));
+      if (share === 1) { began = null; heading = 0; }
     }
     facing += Math.max(-420 * passed, Math.min(420 * passed, target - facing));
     const [x, y] = at(place);
-    boat.style.transform = `translate(${(x * scale).toFixed(1)}px,${(y * scale + Math.sin(time * 2.6) * 2).toFixed(1)}px) translate(-50%,-80%) perspective(500px) rotateY(${facing.toFixed(0)}deg) rotate(${tilt.toFixed(1)}deg)`;
+    lean += (tilt * (target ? -1 : 1) - lean) * Math.min(1, passed * 6);
+    fish.turn(facing);
+    fish.fold(time, swimming ? { speed:1.5, strength:1.25 } : { speed:.6 });
+    guide.style.transform = `translate(${(x * scale - fish.width / 2).toFixed(1)}px,${(y * scale - fish.height - STICK + Math.sin(time * 2.2) * 2).toFixed(1)}px) rotate(${lean.toFixed(1)}deg)`;
     for (const item of dots) {
       const reached = item.distance <= place + 1;
       if (reached !== item.passed) item.dot.classList.toggle('passed', item.passed = reached);
@@ -87,11 +97,16 @@ export function startLevels() {
       panel.hidden = k !== index;
       if (k === index && !panel.classList.contains('waiting') && !paused()) panel.classList.add('unfold');
     });
-    if (index === current) return;
+    const same = index === current;
     current = index;
-    from = place;
-    began = clock;
-    if (paused()) { place = moorings[index]; began = null; draw(clock); }
+    if (paused()) { // no swimming while paused: be there at once
+      place = moorings[index];
+      began = null;
+      draw(clock);
+    } else if (!same) {
+      from = place;
+      began = clock;
+    }
   }
 
   stops.forEach((stop, index) => stop.addEventListener('click', () => choose(index)));
@@ -102,6 +117,7 @@ export function startLevels() {
     width = map.clientWidth;
     lay();
   }).observe(map);
+  onLite(lay);
   lay();
   choose(0);
   animate(map, draw);
